@@ -9,12 +9,36 @@ import workVideo6Chicken from '../assets/images/work_video_6_chicken.jpg';
 
 export type Language = 'ar' | 'en';
 
-export type PortfolioCategory = 'all' | 'products' | 'bakery' | 'beauty' | 'restaurants';
+export type PortfolioCategory =
+  | 'all'
+  | 'products'
+  | 'bakery'
+  | 'beauty'
+  | 'restaurants'
+  | 'stories'
+  | 'animation3d'
+  | 'reels';
 
-export type PortfolioContentType = 'all' | 'tiktok-ads' | 'brand-identity' | 'ugc-content';
+export type EditingTypeId =
+  | 'storytelling'
+  | 'creative'
+  | 'animation3d'
+  | 'cinematic'
+  | 'ads'
+  | 'reels';
+
+export type PortfolioContentType =
+  | 'all'
+  | 'tiktok-ads'
+  | 'brand-identity'
+  | 'ugc-content'
+  | 'story-content'
+  | '3d-animation'
+  | 'short-reels';
 
 export interface PortfolioWork {
   id: string;
+  editingType: EditingTypeId;
   category: Exclude<PortfolioCategory, 'all'>;
   categoryLabel: Record<Language, string>;
   contentTypes: Exclude<PortfolioContentType, 'all'>[];
@@ -29,6 +53,8 @@ export interface PortfolioWork {
   video: string;
   videoFileName: string;
   poster: string;
+  externalUrl?: string;
+  externalPlatform?: Record<Language, string>;
   imageAlt: Record<Language, string>;
   featured?: boolean;
   summary: Record<Language, string>;
@@ -142,6 +168,9 @@ export const PORTFOLIO_CONTENT_TYPES: {
   { id: 'tiktok-ads', label: { ar: 'إعلانات تيك توك', en: 'TikTok Ads' } },
   { id: 'brand-identity', label: { ar: 'هوية بصرية', en: 'Visual Identity' } },
   { id: 'ugc-content', label: { ar: 'محتوى UGC', en: 'UGC Content' } },
+  { id: 'story-content', label: { ar: 'ستوريتلينج', en: 'Storytelling' } },
+  { id: '3d-animation', label: { ar: 'أنيميشن 3D', en: '3D Animation' } },
+  { id: 'short-reels', label: { ar: 'ريلز', en: 'Reels' } },
 ];
 
 export const PORTFOLIO_CATEGORIES: { id: PortfolioCategory; label: Record<Language, string> }[] = [
@@ -150,11 +179,80 @@ export const PORTFOLIO_CATEGORIES: { id: PortfolioCategory; label: Record<Langua
   { id: 'bakery', label: { ar: 'مخابز وحلويات', en: 'Bakery & Desserts' } },
   { id: 'beauty', label: { ar: 'العطور والجمال', en: 'Fragrance & Beauty' } },
   { id: 'restaurants', label: { ar: 'مطاعم وكافيهات', en: 'Restaurants & Cafes' } },
+  { id: 'stories', label: { ar: 'قصص ودراما', en: 'Stories & Drama' } },
+  { id: 'animation3d', label: { ar: 'أنيميشن 3D', en: '3D Animation' } },
+  { id: 'reels', label: { ar: 'ريلز قصيرة', en: 'Short Reels' } },
+];
+
+export interface EditingSection {
+  id: EditingTypeId;
+  number: string;
+  title: Record<Language, string>;
+  subtitle: Record<Language, string>;
+}
+
+// The portfolio is grouped by type of editing. Order follows Fatma's own list.
+export const EDITING_SECTIONS: EditingSection[] = [
+  {
+    id: 'storytelling',
+    number: '01',
+    title: { ar: 'قصص (ستوريتلينج)', en: 'Storytelling' },
+    subtitle: {
+      ar: 'حلقات متسلسلة بمونتاج درامي من سلسلتي «وقعت في حبها» — ترتيب المشاهد، انتقالات، وتوقيت الصوت على الإيقاع.',
+      en: 'Serialized drama edits from my own series — scene order, transitions, and sound timed to the beat.',
+    },
+  },
+  {
+    id: 'creative',
+    number: '02',
+    title: { ar: 'مونتاج كرياتيف', en: 'Creative Editing' },
+    subtitle: {
+      ar: 'مونتاج الفكرة قبل المنتج: قطع وإيقاع وفكرة بصرية بتخلي المشاهد يفتكر الشغل.',
+      en: 'Idea-first cutting: rhythm, pacing and a visual concept that makes the piece stick.',
+    },
+  },
+  {
+    id: 'animation3d',
+    number: '03',
+    title: { ar: 'أنيميشن 3D', en: '3D Animation' },
+    subtitle: {
+      ar: 'مشاهد كرتون 3D من إنتاجي: حركة الشخصيات، إضاءة، ومونتاج على الإيقاع.',
+      en: '3D cartoon scenes I produced: character motion, lighting and beat-cut editing.',
+    },
+  },
+  {
+    id: 'cinematic',
+    number: '04',
+    title: { ar: 'سينمائي', en: 'Cinematic' },
+    subtitle: {
+      ar: 'لقطات مقربة وإضاءة وحركة كاميرا بإحساس الفيلم، جوّه إعلان رأسي قصير.',
+      en: 'Close-up framing, lighting and camera movement with a film feel, inside a short vertical ad.',
+    },
+  },
+  {
+    id: 'ads',
+    number: '05',
+    title: { ar: 'إعلانات', en: 'Ads' },
+    subtitle: {
+      ar: 'إعلانات منتجات وخدمات جاهزة للنشر على السوشيال، بأطوال وأفكار مختلفة.',
+      en: 'Product and service commercials ready for social feeds, in different lengths and ideas.',
+    },
+  },
+  {
+    id: 'reels',
+    number: '06',
+    title: { ar: 'ريلز', en: 'Reels' },
+    subtitle: {
+      ar: 'ريلز قصيرة سريعة: الهوك في أول ثانية، والقفلة في الآخر.',
+      en: 'Short, fast reels: hook in the first second, payoff at the end.',
+    },
+  },
 ];
 
 export const PORTFOLIO_WORKS: PortfolioWork[] = [
   {
     id: 'wadi-coffee-ad',
+    editingType: 'cinematic',
     category: 'products',
     categoryLabel: { ar: 'منتجات', en: 'Products' },
     contentTypes: ['tiktok-ads', 'brand-identity'],
@@ -164,8 +262,8 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
       en: 'Client Work · Wadi El-Bon',
     },
     title: {
-      ar: '01. إعلان قهوة — وادي البن البرازيلي',
-      en: '01. Coffee Commercial — Wadi El-Bon',
+      ar: 'إعلان قهوة — وادي البن البرازيلي',
+      en: 'Coffee Commercial — Wadi El-Bon',
     },
     client: { ar: 'وادي البن البرازيلي', en: 'Wadi El-Bon Al-Brazili' },
     year: '2026',
@@ -196,14 +294,15 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
   },
   {
     id: 'luxury-desserts-ad',
+    editingType: 'ads',
     category: 'bakery',
     categoryLabel: { ar: 'مخابز وحلويات', en: 'Bakery & Desserts' },
     contentTypes: ['tiktok-ads', 'ugc-content'],
     contentTypeLabel: { ar: 'إعلانات تيك توك · محتوى UGC', en: 'TikTok Ads · UGC Content' },
     badge: { ar: 'نموذج إعلاني', en: 'Ad Sample' },
     title: {
-      ar: '02. إعلان حلويات فاخرة',
-      en: '02. Luxury Desserts Commercial',
+      ar: 'إعلان حلويات فاخرة',
+      en: 'Luxury Desserts Commercial',
     },
     client: { ar: 'نموذج إعلاني بالذكاء الاصطناعي', en: 'AI Commercial Sample' },
     year: '2026',
@@ -233,14 +332,15 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
   },
   {
     id: 'strawberry-jam-ad',
+    editingType: 'creative',
     category: 'products',
     categoryLabel: { ar: 'منتجات غذائية', en: 'Food Products' },
     contentTypes: ['ugc-content', 'tiktok-ads'],
     contentTypeLabel: { ar: 'محتوى UGC · إعلانات تيك توك', en: 'UGC Content · TikTok Ads' },
     badge: { ar: 'نموذج إعلاني', en: 'Ad Sample' },
     title: {
-      ar: '03. إعلان مربى الفراولة الإبداعي',
-      en: '03. Strawberry Jam Creative Ad',
+      ar: 'إعلان مربى الفراولة الإبداعي',
+      en: 'Strawberry Jam Creative Ad',
     },
     client: { ar: 'نموذج إعلاني بالذكاء الاصطناعي', en: 'AI Commercial Sample' },
     year: '2026',
@@ -270,14 +370,15 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
   },
   {
     id: 'bakery-pastries-ad',
+    editingType: 'creative',
     category: 'bakery',
     categoryLabel: { ar: 'مخابز وحلويات', en: 'Bakery & Desserts' },
     contentTypes: ['brand-identity', 'ugc-content'],
     contentTypeLabel: { ar: 'هوية بصرية · محتوى UGC', en: 'Visual Identity · UGC Content' },
     badge: { ar: 'نموذج إعلاني', en: 'Ad Sample' },
     title: {
-      ar: '04. إعلان مخبز ومعجنات فاخرة',
-      en: '04. Bakery & Pastries Story Ad',
+      ar: 'إعلان مخبز ومعجنات فاخرة',
+      en: 'Bakery & Pastries Story Ad',
     },
     client: { ar: 'نموذج إعلاني بالذكاء الاصطناعي', en: 'AI Commercial Sample' },
     year: '2026',
@@ -307,14 +408,15 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
   },
   {
     id: 'luxury-perfume-ad',
+    editingType: 'cinematic',
     category: 'beauty',
     categoryLabel: { ar: 'العطور والجمال', en: 'Fragrance & Beauty' },
     contentTypes: ['brand-identity'],
     contentTypeLabel: { ar: 'هوية بصرية', en: 'Visual Identity' },
     badge: { ar: 'نموذج إعلاني', en: 'Ad Sample' },
     title: {
-      ar: '05. إعلان عطر فاخر — Laurence Gold',
-      en: '05. Luxury Perfume — Laurence Gold',
+      ar: 'إعلان عطر فاخر — Laurence Gold',
+      en: 'Luxury Perfume — Laurence Gold',
     },
     client: { ar: 'نموذج إعلاني بالذكاء الاصطناعي', en: 'AI Commercial Sample' },
     year: '2026',
@@ -344,14 +446,15 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
   },
   {
     id: 'fried-chicken-ad',
+    editingType: 'ads',
     category: 'restaurants',
     categoryLabel: { ar: 'مطاعم وكافيهات', en: 'Restaurants & Cafes' },
     contentTypes: ['tiktok-ads', 'ugc-content'],
     contentTypeLabel: { ar: 'إعلانات تيك توك · محتوى UGC', en: 'TikTok Ads · UGC Content' },
     badge: { ar: 'نموذج إعلاني', en: 'Ad Sample' },
     title: {
-      ar: '06. إعلان مطعم فراخ مقلية',
-      en: '06. Fried Chicken Restaurant Ad',
+      ar: 'إعلان مطعم فراخ مقلية',
+      en: 'Fried Chicken Restaurant Ad',
     },
     client: { ar: 'نموذج إعلاني بالذكاء الاصطناعي', en: 'AI Commercial Sample' },
     year: '2026',
@@ -376,6 +479,487 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     execution: {
       ar: 'لقطات سريعة الإيقاع من القلي حتى التقديم مع إبراز البخار والتوابل والقرمشة.',
       en: 'Produced dynamic kitchen-to-table cuts emphasizing steam, seasoning, and golden crunch.',
+    },
+    serviceKey: 'ai-commercials',
+  },
+  {
+    id: 'love-fell-ep1',
+    editingType: 'storytelling',
+    category: 'stories',
+    categoryLabel: { ar: 'قصص ودراما', en: 'Stories & Drama' },
+    contentTypes: ['story-content'],
+    contentTypeLabel: { ar: 'ستوريتلينج · دراما', en: 'Storytelling · Drama' },
+    badge: { ar: 'من سلسلتي · وقعت في حبها', en: 'My Own Series' },
+    title: { ar: 'الحلقة الأولى — قبل السقوط', en: 'Episode 1 — Before the Fall' },
+    client: { ar: 'سلسلة «وقعت في حبها»', en: 'My series «وقعت في حبها»' },
+    year: '2026',
+    format: '9:16 Vertical',
+    duration: 'Short',
+    platform: 'YouTube Shorts',
+    video: '',
+    videoFileName: '',
+    poster: 'https://i.ytimg.com/vi/yepaFexx-4w/oar2.jpg',
+    externalUrl: 'https://youtube.com/shorts/yepaFexx-4w',
+    externalPlatform: { ar: 'شاهد على يوتيوب', en: 'Watch on YouTube' },
+    imageAlt: {
+      ar: 'لقطة من الحلقة الأولى من سلسلة وقعت في حبها',
+      en: 'Frame from episode one of the «وقعت في حبها» series',
+    },
+    summary: {
+      ar: 'افتتاحية السلسلة: اللحظة اللي اتغيّرت فيها حياة آدم، بترتيب مشاهد هادي وانتقالات ناعمة.',
+      en: 'The series opener: the moment Adam\'s life turns, cut with calm pacing and soft transitions.',
+    },
+    challenge: {
+      ar: 'تأسيس عالم السلسلة وشخصياتها في دقيقة قصيرة من غير ما يتلخبط المشاهد.',
+      en: 'Establish the series world and its characters inside one short minute without losing the viewer.',
+    },
+    execution: {
+      ar: 'ترتيب المشاهد على الإيقاع، انتقالات ناعمة، وتوقيت الصوت على اللحظات المهمة.',
+      en: 'Beat-ordered scenes, soft transitions, and sound timed to the key moments.',
+    },
+    serviceKey: 'ai-commercials',
+  },
+  {
+    id: 'love-fell-ep2',
+    editingType: 'storytelling',
+    category: 'stories',
+    categoryLabel: { ar: 'قصص ودراما', en: 'Stories & Drama' },
+    contentTypes: ['story-content'],
+    contentTypeLabel: { ar: 'ستوريتلينج · دراما', en: 'Storytelling · Drama' },
+    badge: { ar: 'من سلسلتي · وقعت في حبها', en: 'My Own Series' },
+    title: { ar: 'الحلقة الثانية — حريق المصنع', en: 'Episode 2 — The Factory Fire' },
+    client: { ar: 'سلسلة «وقعت في حبها»', en: 'My series «وقعت في حبها»' },
+    year: '2026',
+    format: '9:16 Vertical',
+    duration: 'Short',
+    platform: 'YouTube Shorts',
+    video: '',
+    videoFileName: '',
+    poster: 'https://i.ytimg.com/vi/YE6bkyxSaqE/oar2.jpg',
+    externalUrl: 'https://youtube.com/shorts/YE6bkyxSaqE',
+    externalPlatform: { ar: 'شاهد على يوتيوب', en: 'Watch on YouTube' },
+    imageAlt: {
+      ar: 'لقطة من الحلقة الثانية من سلسلة وقعت في حبها — حريق المصنع',
+      en: 'Frame from episode two — the factory fire',
+    },
+    summary: {
+      ar: 'حلقة الحركة: حريق المصنع وقلب واحد بين النار والنجاة، بمونتاج مشاهد متوازية.',
+      en: 'The action episode: the factory fire and one heart between the flames and escape, cut in parallel.',
+    },
+    challenge: {
+      ar: 'توصيل إحساس الخطر في ثواني مع الحفاظ على وضوح الحكاية.',
+      en: 'Carry the sense of danger in seconds while keeping the story clear.',
+    },
+    execution: {
+      ar: 'قطع سريع بين المشاهد، مؤثرات صوتية على اللحظات، وانتقالات بتوصل التوتر.',
+      en: 'Fast intercutting, sound hits on key moments, and transitions that carry the tension.',
+    },
+    serviceKey: 'ai-commercials',
+  },
+  {
+    id: 'love-fell-ep5',
+    editingType: 'storytelling',
+    category: 'stories',
+    categoryLabel: { ar: 'قصص ودراما', en: 'Stories & Drama' },
+    contentTypes: ['story-content'],
+    contentTypeLabel: { ar: 'ستوريتلينج · دراما', en: 'Storytelling · Drama' },
+    badge: { ar: 'من سلسلتي · وقعت في حبها', en: 'My Own Series' },
+    title: { ar: 'الحلقة الخامسة', en: 'Episode 5' },
+    client: { ar: 'سلسلة «وقعت في حبها»', en: 'My series «وقعت في حبها»' },
+    year: '2026',
+    format: '9:16 Vertical',
+    duration: '1:40',
+    platform: 'YouTube Shorts',
+    video: '',
+    videoFileName: '',
+    poster: 'https://i.ytimg.com/vi/2HPrbRrktzg/oar2.jpg',
+    externalUrl: 'https://youtube.com/shorts/2HPrbRrktzg',
+    externalPlatform: { ar: 'شاهد على يوتيوب', en: 'Watch on YouTube' },
+    imageAlt: {
+      ar: 'لقطة من الحلقة الخامسة من سلسلة وقعت في حبها',
+      en: 'Frame from episode five of the series',
+    },
+    summary: {
+      ar: 'حلقة آدم ونور: مشاهد حوارية قصيرة ومونتاج هادي بيمشي على إحساس المشهد.',
+      en: 'The Adam and Noor episode: short dialogue scenes cut calmly to follow the emotion.',
+    },
+    challenge: {
+      ar: 'الحفاظ على إيقاع هادي من غير ما الحلقة تفقد انتباه المشاهد.',
+      en: 'Keep a calm rhythm without losing the viewer\'s attention.',
+    },
+    execution: {
+      ar: 'قطع على ردود الفعل، لقطات قريبة في لحظات الحوار، وتوقيت موسيقى هادي.',
+      en: 'Cutting on reactions, close-ups in dialogue beats, and quiet music timing.',
+    },
+    serviceKey: 'ai-commercials',
+  },
+  {
+    id: 'love-fell-ep7',
+    editingType: 'storytelling',
+    category: 'stories',
+    categoryLabel: { ar: 'قصص ودراما', en: 'Stories & Drama' },
+    contentTypes: ['story-content'],
+    contentTypeLabel: { ar: 'ستوريتلينج · دراما', en: 'Storytelling · Drama' },
+    badge: { ar: 'من سلسلتي · وقعت في حبها', en: 'My Own Series' },
+    title: { ar: 'الحلقة السابعة — سر اختفاء التقرير', en: 'Episode 7 — The Missing Report' },
+    client: { ar: 'سلسلة «وقعت في حبها»', en: 'My series «وقعت في حبها»' },
+    year: '2026',
+    format: '9:16 Vertical',
+    duration: 'Short',
+    platform: 'YouTube Shorts',
+    video: '',
+    videoFileName: '',
+    poster: 'https://i.ytimg.com/vi/3WgPIajdsHQ/oar2.jpg',
+    externalUrl: 'https://youtube.com/shorts/3WgPIajdsHQ',
+    externalPlatform: { ar: 'شاهد على يوتيوب', en: 'Watch on YouTube' },
+    imageAlt: {
+      ar: 'لقطة من الحلقة السابعة من سلسلة وقعت في حبها',
+      en: 'Frame from episode seven of the series',
+    },
+    summary: {
+      ar: 'حلقة الكشف: آدم عرف سر اختفاء التقرير، والمونتاج بيبني التوتر لحد القفلة.',
+      en: 'The reveal episode: Adam learns why the report vanished, cut to build tension into the payoff.',
+    },
+    challenge: {
+      ar: 'توصيل معلومة كبيرة في وقت قصير من غير حرق الحلقة.',
+      en: 'Land a big reveal in a short runtime without giving the episode away.',
+    },
+    execution: {
+      ar: 'بناء توتر بالقطع واللقطات القريبة، وصوت على لحظة الكشف.',
+      en: 'Tension built through cutting and close-ups, with a sound hit on the reveal.',
+    },
+    serviceKey: 'ai-commercials',
+  },
+  {
+    id: 'love-fell-ep10',
+    editingType: 'storytelling',
+    category: 'stories',
+    categoryLabel: { ar: 'قصص ودراما', en: 'Stories & Drama' },
+    contentTypes: ['story-content'],
+    contentTypeLabel: { ar: 'ستوريتلينج · دراما', en: 'Storytelling · Drama' },
+    badge: { ar: 'من سلسلتي · وقعت في حبها', en: 'My Own Series' },
+    title: { ar: 'الحلقة العاشرة — نور اختفت', en: 'Episode 10 — Noor Is Gone' },
+    client: { ar: 'سلسلة «وقعت في حبها»', en: 'My series «وقعت في حبها»' },
+    year: '2026',
+    format: '9:16 Vertical',
+    duration: '2:33',
+    platform: 'YouTube Shorts',
+    video: '',
+    videoFileName: '',
+    poster: 'https://i.ytimg.com/vi/I2fOewx1A4E/oar2.jpg',
+    externalUrl: 'https://youtube.com/shorts/I2fOewx1A4E',
+    externalPlatform: { ar: 'شاهد على يوتيوب', en: 'Watch on YouTube' },
+    imageAlt: {
+      ar: 'لقطة من الحلقة العاشرة من سلسلة وقعت في حبها',
+      en: 'Frame from episode ten of the series',
+    },
+    summary: {
+      ar: 'أحدث حلقة: اختفاء نور وقرار أبوها، بمونتاج سريع في اللحظات الحرجة وهدوء في المشاهد العاطفية.',
+      en: 'The latest episode: Noor disappears and her father decides, cut fast in the critical beats and quiet in the emotional ones.',
+    },
+    challenge: {
+      ar: 'لمّ خيوط الحكاية كلها في حلقة واحدة من غير ما تفقد الإيقاع.',
+      en: 'Pull the whole storyline together in one episode without losing pace.',
+    },
+    execution: {
+      ar: 'تبديل بين مشاهد التوتر والمشاهد العاطفية، وانتقالات بتوصل الإحساس بالخطر.',
+      en: 'Alternating tense and emotional scenes, with transitions that carry the sense of danger.',
+    },
+    serviceKey: 'ai-commercials',
+  },
+  {
+    id: 'ml-mahshi-war',
+    editingType: 'animation3d',
+    category: 'animation3d',
+    categoryLabel: { ar: 'أنيميشن 3D', en: '3D Animation' },
+    contentTypes: ['3d-animation'],
+    contentTypeLabel: { ar: 'أنيميشن 3D · كوميدي', en: '3D Animation · Comedy' },
+    badge: { ar: 'ماما ولوكا · 3D', en: 'Mama & Luca · 3D' },
+    title: { ar: 'أمي وحماتي… والمحشي بقى حرب', en: 'My Mother, My Mother-in-Law… and the Mahshi War' },
+    client: { ar: 'سلسلة ماما ولوكا', en: 'Mama & Luca series' },
+    year: '2026',
+    format: '9:16 Vertical',
+    duration: 'Short',
+    platform: 'YouTube Shorts',
+    video: '',
+    videoFileName: '',
+    poster: 'https://i.ytimg.com/vi/Lo-PESpg9O0/oar2.jpg',
+    externalUrl: 'https://youtube.com/shorts/Lo-PESpg9O0',
+    externalPlatform: { ar: 'شاهد على يوتيوب', en: 'Watch on YouTube' },
+    imageAlt: {
+      ar: 'مشهد كرتون 3D من ماما ولوكا في المطبخ',
+      en: '3D cartoon scene of Mama and Luca in the kitchen',
+    },
+    summary: {
+      ar: 'مشهد مطبخ بين الأم والحماتي: تعبيرات كرتون 3D، إيقاع كوميدي، ومونتاج على الضحك.',
+      en: 'A kitchen scene between a mother and her mother-in-law: 3D cartoon expressions, comedy rhythm, cut on the laugh.',
+    },
+    challenge: {
+      ar: 'إظهار كوميديا الموقف من غير كلام، بالتعبيرات والحركة.',
+      en: 'Sell the comedy without dialogue, through expressions and motion.',
+    },
+    execution: {
+      ar: 'اختيار اللقطات اللي فيها ردود فعل، وقطع على اللحظة الكوميدية، وإضاءة مطبخ دافئة.',
+      en: 'Selecting reaction shots, cutting on the comedic beat, and warm kitchen lighting.',
+    },
+    serviceKey: 'ai-commercials',
+  },
+  {
+    id: 'ml-sabiha',
+    editingType: 'animation3d',
+    category: 'animation3d',
+    categoryLabel: { ar: 'أنيميشن 3D', en: '3D Animation' },
+    contentTypes: ['3d-animation'],
+    contentTypeLabel: { ar: 'أنيميشن 3D · دراما', en: '3D Animation · Drama' },
+    badge: { ar: 'ماما ولوكا · 3D', en: 'Mama & Luca · 3D' },
+    title: { ar: 'فرحة صبيحة', en: 'Sabiha\'s Celebration' },
+    client: { ar: 'سلسلة ماما ولوكا', en: 'Mama & Luca series' },
+    year: '2026',
+    format: '9:16 Vertical',
+    duration: 'Short',
+    platform: 'YouTube Shorts',
+    video: '',
+    videoFileName: '',
+    poster: 'https://i.ytimg.com/vi/zME7C7YM_2I/oar2.jpg',
+    externalUrl: 'https://youtube.com/shorts/zME7C7YM_2I',
+    externalPlatform: { ar: 'شاهد على يوتيوب', en: 'Watch on YouTube' },
+    imageAlt: {
+      ar: 'مشهد كرتون 3D من ماما ولوكا — فرحة صبيحة',
+      en: '3D cartoon scene — Sabiha\'s celebration',
+    },
+    summary: {
+      ar: 'مشهد فرح درامي في عالم ماما ولوكا: إضاءة، حركة كاميرا، وقطع هادي يبني الإحساس.',
+      en: 'A celebratory drama scene in the Mama & Luca world: lighting, camera movement and a calm, emotional cut.',
+    },
+    challenge: {
+      ar: 'خلط الفرح بالحزن في مشهد واحد قصير.',
+      en: 'Mix joy and heartbreak in one short scene.',
+    },
+    execution: {
+      ar: 'تبديل بين لقطات واسعة وقريبة، وإضاءة دافئة، وصوت بيوصل الحالة.',
+      en: 'Switching between wide and close shots, warm lighting, and sound that carries the mood.',
+    },
+    serviceKey: 'ai-commercials',
+  },
+  {
+    id: 'ml-forged-paper',
+    editingType: 'animation3d',
+    category: 'animation3d',
+    categoryLabel: { ar: 'أنيميشن 3D', en: '3D Animation' },
+    contentTypes: ['3d-animation'],
+    contentTypeLabel: { ar: 'أنيميشن 3D · أكشن كوميدي', en: '3D Animation · Comedy Action' },
+    badge: { ar: 'ماما ولوكا · 3D', en: 'Mama & Luca · 3D' },
+    title: { ar: 'من ورقة مزوّرة لفرح اتقلب مطاردة', en: 'From a Forged Paper to a Wedding Chase' },
+    client: { ar: 'سلسلة ماما ولوكا', en: 'Mama & Luca series' },
+    year: '2026',
+    format: '9:16 Vertical',
+    duration: 'Short',
+    platform: 'YouTube Shorts',
+    video: '',
+    videoFileName: '',
+    poster: 'https://i.ytimg.com/vi/CVu4a7PiyXA/oar2.jpg',
+    externalUrl: 'https://youtube.com/shorts/CVu4a7PiyXA',
+    externalPlatform: { ar: 'شاهد على يوتيوب', en: 'Watch on YouTube' },
+    imageAlt: {
+      ar: 'مشهد مطاردة كرتون 3D من ماما ولوكا',
+      en: '3D cartoon chase scene from Mama & Luca',
+    },
+    summary: {
+      ar: 'مشهد أكشن كوميدي: فرح اتقلب فضيحة ومطاردة في الشوارع، بمونتاج سريع ومؤثرات حركة.',
+      en: 'A comedy action scene: a wedding turns into a scandal and a street chase, cut fast with motion effects.',
+    },
+    challenge: {
+      ar: 'الحفاظ على وضوح المطاردة وهي سريعة ومليانة تفاصيل.',
+      en: 'Keep the chase readable while it moves fast and stays busy.',
+    },
+    execution: {
+      ar: 'قطع سريع على الحركة، اتجاه واضح للحركة على الشاشة، ومؤثرات صوتية.',
+      en: 'Fast cutting on movement, a clear on-screen direction of travel, and sound effects.',
+    },
+    serviceKey: 'ai-commercials',
+  },
+  {
+    id: 'ml-tears',
+    editingType: 'animation3d',
+    category: 'animation3d',
+    categoryLabel: { ar: 'أنيميشن 3D', en: '3D Animation' },
+    contentTypes: ['3d-animation'],
+    contentTypeLabel: { ar: 'أنيميشن 3D · عاطفي', en: '3D Animation · Emotional' },
+    badge: { ar: 'ماما ولوكا · 3D', en: 'Mama & Luca · 3D' },
+    title: { ar: 'لوكا مسحت دموع ماما', en: 'Luca Wipes Mama\'s Tears' },
+    client: { ar: 'سلسلة ماما ولوكا', en: 'Mama & Luca series' },
+    year: '2026',
+    format: '9:16 Vertical',
+    duration: 'Short',
+    platform: 'YouTube Shorts',
+    video: '',
+    videoFileName: '',
+    poster: 'https://i.ytimg.com/vi/tpd9m-5GOxw/oar2.jpg',
+    externalUrl: 'https://youtube.com/shorts/tpd9m-5GOxw',
+    externalPlatform: { ar: 'شاهد على يوتيوب', en: 'Watch on YouTube' },
+    imageAlt: {
+      ar: 'مشهد كرتون 3D عاطفي بين ماما ولوكا',
+      en: 'Emotional 3D cartoon scene of Mama and Luca',
+    },
+    summary: {
+      ar: 'مشهد عاطفي هادي: لقطة قريبة على الوشوش ومونتاج بطيء بيسيب الإحساس يوصل.',
+      en: 'A quiet emotional scene: close framing on faces and a slow cut that lets the feeling land.',
+    },
+    challenge: {
+      ar: 'توصيل الإحساس في ثواني من غير حوار.',
+      en: 'Carry the emotion in seconds without dialogue.',
+    },
+    execution: {
+      ar: 'لقطات قريبة، إيقاع بطيء، وموسيقى هادية تحت المشهد.',
+      en: 'Close shots, slow pacing, and soft music under the scene.',
+    },
+    serviceKey: 'ai-commercials',
+  },
+  {
+    id: 'reel-payoff-cut',
+    editingType: 'reels',
+    category: 'reels',
+    categoryLabel: { ar: 'ريلز قصيرة', en: 'Short Reels' },
+    contentTypes: ['short-reels'],
+    contentTypeLabel: { ar: 'ريل · قطع سريع', en: 'Reel · Fast Cut' },
+    badge: { ar: 'ريل قصير', en: 'Short Reel' },
+    title: { ar: 'القفلة اللي هتصدمك', en: 'The Payoff You Won\'t See Coming' },
+    client: { ar: 'محتوى سلسلتي', en: 'My series content' },
+    year: '2026',
+    format: '9:16 Vertical',
+    duration: 'Short',
+    platform: 'YouTube Shorts',
+    video: '',
+    videoFileName: '',
+    poster: 'https://i.ytimg.com/vi/slfYTozKzuA/oar2.jpg',
+    externalUrl: 'https://youtube.com/shorts/slfYTozKzuA',
+    externalPlatform: { ar: 'شاهد على يوتيوب', en: 'Watch on YouTube' },
+    imageAlt: {
+      ar: 'لقطة من ريل قصير بعنوان القفلة اللي هتصدمك',
+      en: 'Frame from the short reel "The Payoff"',
+    },
+    summary: {
+      ar: 'ريل مبني على القفلة: هوك من أول ثانية، تصعيد سريع، وقطع في اللحظة الصح.',
+      en: 'A payoff-driven reel: hook in the first second, quick build, and a cut on the right beat.',
+    },
+    challenge: {
+      ar: 'شد المشاهد في أول ثانية والحفاظ عليه لحد القفلة.',
+      en: 'Grab the viewer in the first second and hold them to the payoff.',
+    },
+    execution: {
+      ar: 'اختيار أقوى لقطة كافتتاحية، تقصير المشاهد، وقطع على الصوت.',
+      en: 'Picking the strongest frame to open, trimming scenes short, and cutting on the sound.',
+    },
+    serviceKey: 'ai-commercials',
+  },
+  {
+    id: 'reel-next-episode-teaser',
+    editingType: 'reels',
+    category: 'reels',
+    categoryLabel: { ar: 'ريلز قصيرة', en: 'Short Reels' },
+    contentTypes: ['short-reels'],
+    contentTypeLabel: { ar: 'ريل · تيزر', en: 'Reel · Teaser' },
+    badge: { ar: 'ريل قصير', en: 'Short Reel' },
+    title: { ar: 'تيزر الحلقة القادمة', en: 'Next Episode Teaser' },
+    client: { ar: 'محتوى سلسلتي', en: 'My series content' },
+    year: '2026',
+    format: '9:16 Vertical',
+    duration: 'Short',
+    platform: 'YouTube Shorts',
+    video: '',
+    videoFileName: '',
+    poster: 'https://i.ytimg.com/vi/XVWslM2u_Fo/oar2.jpg',
+    externalUrl: 'https://youtube.com/shorts/XVWslM2u_Fo',
+    externalPlatform: { ar: 'شاهد على يوتيوب', en: 'Watch on YouTube' },
+    imageAlt: {
+      ar: 'لقطة من تيزر الحلقة القادمة',
+      en: 'Frame from the next-episode teaser',
+    },
+    summary: {
+      ar: 'تيزر تشويقي: لقطات سريعة من الحلقة الجاية، صوت واحد، وقفلة بتسيب سؤال.',
+      en: 'A teaser: quick frames from the next episode, one sound bed, and an ending that leaves a question.',
+    },
+    challenge: {
+      ar: 'تشويق من غير حرق أحداث الحلقة.',
+      en: 'Tease without spoiling the episode.',
+    },
+    execution: {
+      ar: 'لقطات مختارة بسرعة، مؤثر صوتي واحد، ونص قصير في الآخر.',
+      en: 'Fast selected frames, one sound hit, and a short closing line.',
+    },
+    serviceKey: 'ai-commercials',
+  },
+  {
+    id: 'reel-hair-tie',
+    editingType: 'reels',
+    category: 'reels',
+    categoryLabel: { ar: 'ريلز قصيرة', en: 'Short Reels' },
+    contentTypes: ['short-reels'],
+    contentTypeLabel: { ar: 'ريل · كوميدي', en: 'Reel · Comedy' },
+    badge: { ar: 'ريل قصير', en: 'Short Reel' },
+    title: { ar: 'دورت على التوكة في البيت كله', en: 'Searching the Whole House for the Hair Tie' },
+    client: { ar: 'سلسلة ماما ولوكا', en: 'Mama & Luca series' },
+    year: '2026',
+    format: '9:16 Vertical',
+    duration: 'Short',
+    platform: 'YouTube Shorts',
+    video: '',
+    videoFileName: '',
+    poster: 'https://i.ytimg.com/vi/9-WZpIb5o7Y/oar2.jpg',
+    externalUrl: 'https://youtube.com/shorts/9-WZpIb5o7Y',
+    externalPlatform: { ar: 'شاهد على يوتيوب', en: 'Watch on YouTube' },
+    imageAlt: {
+      ar: 'لقطة من ريل كوميدي قصير عن التوكة',
+      en: 'Frame from the short comedy reel about the hair tie',
+    },
+    summary: {
+      ar: 'ريل كوميدي قصير: الهوك في أول ثانية، والقفلة في آخر لقطة من غير أي كلام.',
+      en: 'A short comedy reel: hook in the first second, payoff on the last frame, no dialogue.',
+    },
+    challenge: {
+      ar: 'ضحكة في ثواني قليلة من غير حوار.',
+      en: 'A laugh in a few seconds, without dialogue.',
+    },
+    execution: {
+      ar: 'افتتاحية على اللقطة الأوضح، تقصير كل مشهد لثانية أو اتنين، وقفلة على الوش.',
+      en: 'Opening on the clearest frame, trimming each scene to a second or two, and closing on the face.',
+    },
+    serviceKey: 'ai-commercials',
+  },
+  {
+    id: 'dental-clinic-ad',
+    editingType: 'ads',
+    category: 'products',
+    categoryLabel: { ar: 'إعلان خدمي', en: 'Service Ad' },
+    contentTypes: ['tiktok-ads'],
+    contentTypeLabel: { ar: 'فيديو طبي · إعلان', en: 'Medical Video · Ad' },
+    badge: { ar: 'نموذج طبي', en: 'Medical Sample' },
+    title: { ar: 'إعلان عيادة أسنان — فيديو طبي', en: 'Dental Clinic Ad — Medical Video' },
+    client: { ar: 'عيادة أسنان', en: 'Dental clinic' },
+    year: '2026',
+    format: '9:16 Vertical',
+    duration: 'AI Ad',
+    platform: 'Behance',
+    video: '',
+    videoFileName: '',
+    poster: 'https://mir-s3-cdn-cf.behance.net/projects/max_808/e753aa256753527.Y3JvcCwxMDgwLDg0NCwwLDExNw.jpg',
+    externalUrl: 'https://www.behance.net/gallery/256753527/Dental-Clinic-Social-Media-Campaign',
+    externalPlatform: { ar: 'شاهد على Behance', en: 'Watch on Behance' },
+    imageAlt: {
+      ar: 'لقطة من إعلان عيادة أسنان بإضاءة سينمائية',
+      en: 'Frame from a dental clinic ad with cinematic lighting',
+    },
+    summary: {
+      ar: 'إعلان رأسي لعيادة أسنان: طبيب وطفاية في عيادة حديثة، ألوان أبيض وأزرق، وإضاءة سينمائية ناعمة.',
+      en: 'A vertical dental clinic ad: a dentist and a patient in a modern clinic, white and blue palette, soft cinematic lighting.',
+    },
+    challenge: {
+      ar: 'إعلان خدمي يبني ثقة من غير ما يبان إعلان.',
+      en: 'A service ad that builds trust without feeling like an ad.',
+    },
+    execution: {
+      ar: 'لقطات هادية وحركة كاميرا ناعمة وإضاءة طبية نظيفة، مع مساحة لنص الإعلان في الآخر.',
+      en: 'Calm framing, smooth camera movement and clean medical lighting, with space left for the ad copy.',
     },
     serviceKey: 'ai-commercials',
   },
@@ -864,12 +1448,15 @@ export const UI_COPY = {
     },
   },
   portfolio: {
-    kicker: { ar: 'من أحدث أعمالنا', en: 'Selected Video Works' },
-    title: { ar: 'فيديوهات إعلانية مصممة بالذكاء الاصطناعي', en: 'Six AI-crafted commercial video productions.' },
+    kicker: { ar: 'أعمالي', en: 'My Work' },
+    title: { ar: 'نماذج من شغلي — حسب نوع المونتاج', en: 'My work, grouped by type of editing.' },
     subtitle: {
-      ar: 'أعمال حقيقية لعملائنا ونماذج إعلانية متنوعة صُنعت بالذكاء الاصطناعي — اضغط لتشغيل المعاينة أو اطلب إعلاناً مشابهاً.',
-      en: 'Client campaigns and bespoke AI commercial samples — play each vertical reel or request a similar production.',
+      ar: 'قصص، مونتاج كرياتيف، أنيميشن 3D، سينمائي، إعلانات، وريلز. اضغط أي نموذج تشوفه، أو اطلب شغلاً مشابهاً.',
+      en: 'Stories, creative editing, 3D animation, cinematic, ads and reels. Open any piece, or request a similar edit.',
     },
+    sectionsLabel: { ar: 'أقسام المونتاج', en: 'Editing types' },
+    watchLabel: { ar: 'شاهد الفيديو', en: 'Watch the video' },
+    worksCount: { ar: 'أعمال', en: 'works' },
     viewDetails: { ar: 'عرض التفاصيل', en: 'View Details' },
     requestSimilar: { ar: 'اطلب مثله', en: 'Request Similar' },
     challengeLabel: { ar: 'الفكرة والهدف', en: 'Concept & Goal' },
