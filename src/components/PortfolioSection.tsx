@@ -73,7 +73,6 @@ const PortfolioVideoPlayer: React.FC<PortfolioVideoPlayerProps> = ({
   const [isPlaying, setIsPlaying] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const isRtl = lang === 'ar';
-  const localWorks = PORTFOLIO_WORKS.filter((w) => !w.externalUrl);
   const activeSrc = localUrl || work.video;
   const showFallbackPoster = Boolean(hasFailed && !localUrl);
 
@@ -256,6 +255,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
   const localVideoUrlsRef = useRef<Record<string, string>>({});
 
   const isRtl = lang === 'ar';
+  const localWorks = PORTFOLIO_WORKS.filter((w) => !w.externalUrl);
 
   useEffect(() => {
     localVideoUrlsRef.current = localVideoUrls;
