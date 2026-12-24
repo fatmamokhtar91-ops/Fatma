@@ -524,8 +524,8 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
             <span>
               {loadedCount === localWorks.length
                 ? isRtl
-                  ? 'جميع الفيديوهات الستة مفعّلة بالصوت والصورة.'
-                  : 'All six commercial reels active with full audio.'
+                  ? 'كل فيديوهات المعرض مفعّلة بالصوت والصورة.'
+                  : 'All gallery reels are active with full audio.'
                 : isRtl
                   ? 'اختر أي فيديو لتشغيل المعاينة التفاعلية أو تعيين ملف MP4 لكل عمل بالاسم.'
                   : 'Select any reel to play the preview or assign an MP4 file directly by project name.'}
