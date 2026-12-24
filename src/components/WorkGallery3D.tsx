@@ -82,7 +82,10 @@ const STAGE_STYLES = `
   .wg3d-plate--r{transform:translate(-50%,-50%) translateX(120px) rotateY(-26deg) rotateZ(6deg) translateZ(-30px)}
 }
 .wg3d-float{animation:wg3d-float 9s ease-in-out infinite}
-@keyframes wg3d-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-7px,0)}}
+@keyframes wg3d-float{
+  0%,100%{transform:translate(-50%,-50%) translateZ(30px)}
+  50%{transform:translate(-50%,-50%) translateZ(30px) translateY(-7px)}
+}
 .wg3d-frame{position:relative;border-radius:18px;overflow:hidden;background:#141413}
 .wg3d-frame:after{
   z-index:1;content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
@@ -145,10 +148,11 @@ const TiltCard: React.FC<{ className?: string; children: React.ReactNode }> = ({
 interface WorkCardProps {
   work: PortfolioWork;
   lang: Language;
+  wide?: boolean;
   onOpen: (work: PortfolioWork) => void;
 }
 
-const WorkCard: React.FC<WorkCardProps> = ({ work, lang, onOpen }) => {
+const WorkCard: React.FC<WorkCardProps> = ({ work, lang, wide = false, onOpen }) => {
   const isRtl = lang === 'ar';
   const badge = work.badge?.[lang];
 
@@ -163,7 +167,11 @@ const WorkCard: React.FC<WorkCardProps> = ({ work, lang, onOpen }) => {
             isRtl ? `افتحي ${work.title.ar}` : `Open ${work.title.en}`
           }
         >
-          <div className="relative aspect-[9/16] overflow-hidden">
+          <div
+            className={`relative overflow-hidden ${
+              wide ? 'aspect-[4/5] md:aspect-[9/16]' : 'aspect-[9/16]'
+            }`}
+          >
             <img
               src={work.poster}
               alt={work.imageAlt[lang]}
@@ -421,7 +429,12 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ lang, onRequestSim
                           delay={Math.min(index, 4) * 0.05}
                           className={works.length === 1 ? 'col-span-2 md:col-span-1' : undefined}
                         >
-                          <WorkCard work={work} lang={lang} onOpen={setActiveWork} />
+                          <WorkCard
+                            work={work}
+                            lang={lang}
+                            wide={works.length === 1}
+                            onOpen={setActiveWork}
+                          />
                         </Reveal>
                       ))}
 
