@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import {
+  EDITING_SECTIONS,
   Language,
   PORTFOLIO_CATEGORIES,
   PORTFOLIO_CONTENT_TYPES,
@@ -455,6 +456,14 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
     setSelectedWork(list[nextIdx]);
   };
 
+  const openWork = (work: PortfolioWork) => {
+    if (work.externalUrl) {
+      window.open(work.externalUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    setSelectedWork(work);
+  };
+
   return (
     <section id="portfolio" className="py-16 lg:py-24 border-t border-[#E6E1D6] bg-white">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
@@ -476,99 +485,34 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
             <div className="flex items-center gap-3 text-xs sm:text-sm text-[#52504B] shrink-0">
               <span className="tabular-nums font-medium text-[#121211]">
                 {isRtl
-                  ? `عرض ${filteredWorks.length} من ${PORTFOLIO_WORKS.length} أعمال`
-                  : `Showing ${filteredWorks.length} of ${PORTFOLIO_WORKS.length} works`}
+                  ? `${PORTFOLIO_WORKS.length} عمل في ${EDITING_SECTIONS.length} أقسام`
+                  : `${PORTFOLIO_WORKS.length} works in ${EDITING_SECTIONS.length} sections`}
               </span>
-              {hasActiveFilter && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <button
-                    type="button"
-                    onClick={resetFilters}
-                    className="font-semibold text-[#121211] hover:underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    {isRtl ? 'إعادة ضبط الفلترة' : 'Reset Filters'}
-                  </button>
-                </>
-              )}
             </div>
           </div>
         </Reveal>
 
         {/* Dedicated Video Filter Bar (By Content Type & Industry Sector) */}
         <div className="mt-7 bg-[#FAF8F4] border border-[#E6E1D6] rounded-xl p-4 sm:p-5 space-y-4">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            {/* Primary Filter: Video / Content Type */}
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#121211] whitespace-nowrap shrink-0">
-                <SlidersHorizontal className="w-3.5 h-3.5 text-[#121211]" aria-hidden="true" />
-                <span>{isRtl ? 'تصفية حسب النوع:' : 'Filter by Type:'}</span>
-              </div>
-
-              <div
-                role="tablist"
-                aria-label={isRtl ? 'تصفية الفيديوهات حسب النوع' : 'Filter videos by content type'}
-                className="flex flex-wrap items-center gap-1.5 p-1 bg-[#EFECE4] rounded-lg"
-              >
-                {PORTFOLIO_CONTENT_TYPES.map((typeOption) => {
-                  const isActive = activeContentType === typeOption.id;
-                  const count =
-                    typeOption.id === 'all'
-                      ? PORTFOLIO_WORKS.length
-                      : PORTFOLIO_WORKS.filter((w) =>
-                          w.contentTypes.includes(typeOption.id as Exclude<PortfolioContentType, 'all'>)
-                        ).length;
-
-                  return (
-                    <button
-                      key={typeOption.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => setActiveContentType(typeOption.id)}
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] text-xs sm:text-sm font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
-                        isActive
-                          ? 'bg-[#121211] text-[#DFB962]'
-                          : 'text-[#52504B] hover:text-[#121211] hover:bg-white/75'
-                      }`}
-                    >
-                      <span>{typeOption.label[lang]}</span>
-                      <span
-                        className={`text-[11px] tabular-nums ${
-                          isActive ? 'text-[#DFB962]/85' : 'text-[#6E695E]'
-                        }`}
-                      >
-                        ({count})
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+          {/* Editing-type navigation */}
+          <div className="flex flex-col gap-3">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#121211]">
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#121211]" aria-hidden="true" />
+              <span>{UI_COPY.portfolio.sectionsLabel[lang]}</span>
             </div>
 
-            {/* Secondary Filter: Industry / Sector */}
-            <div
-              role="tablist"
-              aria-label={isRtl ? 'تصفية الأعمال حسب المجال' : 'Filter portfolio by sector'}
-              className="flex flex-wrap items-center gap-1.5 p-1 bg-[#EFECE4] rounded-lg self-start lg:self-auto"
-            >
-              {PORTFOLIO_CATEGORIES.map((category) => {
-                const isActive = activeCategory === category.id;
+            <div className="flex flex-wrap items-center gap-1.5">
+              {EDITING_SECTIONS.map((section) => {
+                const count = PORTFOLIO_WORKS.filter((w) => w.editingType === section.id).length;
                 return (
-                  <button
-                    key={category.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveCategory(category.id)}
-                    className={`px-3 py-2 min-h-[40px] text-xs font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
-                      isActive
-                        ? 'bg-[#121211] text-white'
-                        : 'text-[#52504B] hover:text-[#121211] hover:bg-white/75'
-                    }`}
+                  <a
+                    key={section.id}
+                    href={`#portfolio-${section.id}`}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] text-xs sm:text-sm font-medium rounded-md bg-[#EFECE4] text-[#52504B] hover:text-[#121211] hover:bg-[#DFB962]/45 transition-colors duration-150 whitespace-nowrap shrink-0"
                   >
-                    {category.label[lang]}
-                  </button>
+                    <span>{section.title[lang]}</span>
+                    <span className="text-[11px] tabular-nums text-[#6E695E]">({count})</span>
+                  </a>
                 );
               })}
             </div>
@@ -651,7 +595,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
 
               {/* Per-Work Explicit Assignment Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                {PORTFOLIO_WORKS.map((work) => {
+                {PORTFOLIO_WORKS.filter((w) => !w.externalUrl).map((work) => {
                   const isAssigned = Boolean(localVideoUrls[work.id] || readyVideos[work.id]);
                   return (
                     <div
@@ -723,103 +667,103 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
           )}
         </div>
 
-        {/* 6 Vertical 9:16 Video Commercial Works Grid */}
-        {filteredWorks.length === 0 ? (
-          <div className="mt-10 bg-[#FAF8F4] border border-[#E6E1D6] rounded-xl p-10 text-center space-y-4">
-            <p className="text-base font-semibold text-[#121211]">
-              {isRtl
-                ? 'لا توجد أعمال تطابق هذا التصنيف المزدوج حالياً.'
-                : 'No video works match this combined filter yet.'}
-            </p>
-            <p className="text-sm text-[#52504B]">
-              {isRtl
-                ? 'يمكنك إعادة ضبط الفلترة لعرض جميع الفيديوهات الستة.'
-                : 'Reset filters to browse all six commercial video works.'}
-            </p>
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-[#121211] hover:bg-[#DFB962] hover:text-[#121211] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              {isRtl ? 'عرض جميع الأعمال' : 'Show All Works'}
-            </button>
-          </div>
-        ) : (
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
-            {filteredWorks.map((work, idx) => (
-              <Reveal key={work.id} delay={(idx % 3) * 0.06} className="flex">
-                <article
-                  className="w-full group flex flex-col justify-between bg-[#FAF8F4] border border-[#E6E1D6] rounded-xl overflow-hidden transition-colors duration-200 hover:border-[#C5A048]"
-                >
-                  <div>
-                    <PortfolioVideoPlayer
-                      work={work}
-                      lang={lang}
-                      localUrl={localVideoUrls[work.id]}
-                      hasFailed={failedVideos[work.id]}
-                      onVideoError={handleVideoError}
-                      onVideoReady={handleVideoReady}
-                      onSelectLocalVideo={handleSelectLocalVideo}
-                      onOpenLightbox={() => setSelectedWork(work)}
-                    />
-
-                    <div className="p-6">
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6E695E]">
-                        <div className="flex flex-wrap items-center gap-2 min-w-0">
-                          <span
-                            className={
-                              work.featured
-                                ? 'font-semibold text-[#121211]'
-                                : 'font-medium text-[#52504B]'
-                            }
-                          >
-                            {work.badge[lang]}
-                          </span>
-                          <span aria-hidden="true">·</span>
-                          <span className="truncate">{work.contentTypeLabel[lang]}</span>
-                        </div>
-                      </div>
-
-                      <h3 className="mt-2.5 text-lg font-bold leading-[1.38] text-[#121211] line-clamp-1">
-                        <button
-                          type="button"
-                          onClick={() => setSelectedWork(work)}
-                          className="text-start hover:underline underline-offset-4 cursor-pointer w-full truncate"
-                          title={work.title[lang]}
+        {/* Portfolio grouped by type of editing */}
+        <div className="mt-10 space-y-14">
+          {EDITING_SECTIONS.map((section) => {
+            const works = PORTFOLIO_WORKS.filter((w) => w.editingType === section.id);
+            if (works.length === 0) return null;
+            return (
+              <div key={section.id} id={`portfolio-${section.id}`} className="scroll-mt-24">
+                <Reveal>
+                  <div className="flex flex-wrap items-end justify-between gap-3 pb-4 mb-6 border-b border-[#E6E1D6]">
+                    <div className="max-w-xl">
+                      <div className="flex items-baseline gap-2.5">
+                        <span
+                          className="text-xs font-semibold tabular-nums text-[#C5A048]"
+                          style={{ fontFamily: 'var(--font-mono)' }}
                         >
-                          {work.title[lang]}
-                        </button>
-                      </h3>
-
-                      <p className="mt-2 text-sm leading-[1.7] text-[#52504B] line-clamp-2 min-h-[2.975rem]">
-                        {work.summary[lang]}
+                          {section.number}
+                        </span>
+                        <h3 className="text-lg sm:text-2xl font-bold tracking-tight text-[#121211]">
+                          {section.title[lang]}
+                        </h3>
+                      </div>
+                      <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#52504B]">
+                        {section.subtitle[lang]}
                       </p>
                     </div>
+                    <span className="text-[11px] sm:text-xs text-[#6E695E] tabular-nums shrink-0">
+                      {works.length} {UI_COPY.portfolio.worksCount[lang]}
+                    </span>
                   </div>
+                </Reveal>
 
-                  <div className="px-6 pb-6 pt-4 border-t border-[#E6E1D6] flex items-center justify-between gap-3">
-                    <button
-                      type="button"
-                      onClick={() => onRequestSimilar(work.serviceKey, work.title[lang])}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#121211] hover:bg-[#DFB962] hover:text-[#121211] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                    >
-                      <span>{UI_COPY.portfolio.requestSimilar[lang]}</span>
-                      {isRtl ? <ArrowLeft className="w-3.5 h-3.5" /> : <ArrowRight className="w-3.5 h-3.5" />}
-                    </button>
+                <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                  {works.map((work, idx) => (
+                    <Reveal key={work.id} delay={(idx % 3) * 0.05} className="flex">
+                      <article className="w-full group flex flex-col bg-[#FAF8F4] border border-[#E6E1D6] rounded-xl overflow-hidden transition-colors duration-200 hover:border-[#C5A048]">
+                        <button
+                          type="button"
+                          onClick={() => openWork(work)}
+                          aria-label={`${UI_COPY.portfolio.watchLabel[lang]} — ${work.title[lang]}`}
+                          className="relative block w-full aspect-[9/16] overflow-hidden bg-[#121211] cursor-pointer"
+                        >
+                          <EditorialImage
+                            src={work.poster}
+                            alt={work.imageAlt[lang]}
+                            fallbackTitle={work.title[lang]}
+                            className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                          />
+                          <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/5 to-black/15" aria-hidden="true" />
+                          <span className="absolute inset-0 flex items-center justify-center">
+                            <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/95 text-[#121211] shadow-sm group-hover:bg-[#DFB962] transition-colors">
+                              <Play className="w-4 h-4 ms-0.5" fill="currentColor" aria-hidden="true" />
+                            </span>
+                          </span>
+                          <span className="absolute bottom-2 start-2 inline-flex items-center gap-1 rounded-full bg-black/65 text-white px-2 py-0.5 text-[10px] font-medium">
+                            {work.externalUrl
+                              ? work.externalPlatform?.[lang] ?? 'YouTube'
+                              : work.format}
+                          </span>
+                        </button>
 
-                    <button
-                      type="button"
-                      onClick={() => setSelectedWork(work)}
-                      className="text-xs font-semibold text-[#52504B] hover:text-[#121211] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                    >
-                      {UI_COPY.portfolio.viewDetails[lang]}
-                    </button>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        )}
+                        <div className="p-3.5 sm:p-5 flex-1">
+                          <p className="text-[11px] font-semibold text-[#121211] truncate">
+                            {work.badge[lang]}
+                          </p>
+                          <h4 className="mt-1.5 text-sm sm:text-base font-bold leading-snug text-[#121211] line-clamp-2">
+                            {work.title[lang]}
+                          </h4>
+                          <p className="mt-1.5 hidden sm:block text-xs leading-relaxed text-[#52504B] line-clamp-2">
+                            {work.summary[lang]}
+                          </p>
+                        </div>
+
+                        <div className="px-3.5 sm:px-5 pb-4 flex items-center justify-between gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedWork(work)}
+                            className="text-[11px] sm:text-xs font-semibold text-[#52504B] hover:text-[#121211] hover:underline underline-offset-4 transition-colors cursor-pointer"
+                          >
+                            {UI_COPY.portfolio.viewDetails[lang]}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => onRequestSimilar(work.serviceKey, work.title[lang])}
+                            className="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-[#121211] hover:text-[#7A5B14] transition-colors cursor-pointer whitespace-nowrap"
+                          >
+                            <span>{UI_COPY.portfolio.requestSimilar[lang]}</span>
+                            {isRtl ? <ArrowLeft className="w-3 h-3" /> : <ArrowRight className="w-3 h-3" />}
+                          </button>
+                        </div>
+                      </article>
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
 
       {/* Fullscreen Vertical Video Lightbox Modal */}
@@ -880,6 +824,30 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
             {/* Modal Scrollable Body */}
             <div className="overflow-y-auto grid grid-cols-1 lg:grid-cols-12">
               <div className="lg:col-span-6 bg-[#121211] flex items-center justify-center p-5 sm:p-7">
+                {selectedWork.externalUrl ? (
+                  <a
+                    href={selectedWork.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group relative block w-full max-w-[300px] aspect-[9/16] rounded-lg overflow-hidden border border-[#DFB962]/25"
+                  >
+                    <EditorialImage
+                      src={selectedWork.poster}
+                      alt={selectedWork.imageAlt[lang]}
+                      fallbackTitle={selectedWork.title[lang]}
+                      className="w-full h-full object-cover"
+                    />
+                    <span className="absolute inset-0 bg-black/40" aria-hidden="true" />
+                    <span className="absolute inset-0 flex flex-col items-center justify-center gap-2.5 text-white">
+                      <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/95 text-[#121211] group-hover:bg-[#DFB962] transition-colors">
+                        <Play className="w-5 h-5 ms-0.5" fill="currentColor" aria-hidden="true" />
+                      </span>
+                      <span className="text-xs font-semibold">
+                        {selectedWork.externalPlatform?.[lang] ?? UI_COPY.portfolio.watchLabel[lang]}
+                      </span>
+                    </span>
+                  </a>
+                ) : (
                 <div className="w-full max-w-[300px] rounded-lg overflow-hidden border border-[#DFB962]/25">
                   <PortfolioVideoPlayer
                     work={selectedWork}
@@ -892,6 +860,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                     compact={false}
                   />
                 </div>
+                )}
               </div>
 
               <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6">
