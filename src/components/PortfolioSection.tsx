@@ -73,6 +73,7 @@ const PortfolioVideoPlayer: React.FC<PortfolioVideoPlayerProps> = ({
   const [isPlaying, setIsPlaying] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const isRtl = lang === 'ar';
+  const localWorks = PORTFOLIO_WORKS.filter((w) => !w.externalUrl);
   const activeSrc = localUrl || work.video;
   const showFallbackPoster = Boolean(hasFailed && !localUrl);
 
@@ -439,7 +440,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
     });
   };
 
-  const loadedCount = PORTFOLIO_WORKS.filter(
+  const loadedCount = localWorks.filter(
     (work) => Boolean(localVideoUrls[work.id] || readyVideos[work.id])
   ).length;
   const savedLocalCount = Object.keys(localVideoUrls).length;
@@ -521,7 +522,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
           {/* Discreet Studio Media Manager Toggle */}
           <div className="pt-3 border-t border-[#E6E1D6] flex flex-wrap items-center justify-between gap-3 text-xs text-[#6E695E]">
             <span>
-              {loadedCount === PORTFOLIO_WORKS.length
+              {loadedCount === localWorks.length
                 ? isRtl
                   ? 'جميع الفيديوهات الستة مفعّلة بالصوت والصورة.'
                   : 'All six commercial reels active with full audio.'
@@ -542,8 +543,8 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                     ? 'إخفاء ربط ملفات الفيديو'
                     : 'Hide Video Slot Manager'
                   : isRtl
-                    ? `ربط وترتيب الفيديوهات (${loadedCount}/${PORTFOLIO_WORKS.length})`
-                    : `Assign & Order Videos (${loadedCount}/${PORTFOLIO_WORKS.length})`}
+                    ? `ربط وترتيب الفيديوهات (${loadedCount}/${localWorks.length})`
+                    : `Assign & Order Videos (${loadedCount}/${localWorks.length})`}
               </span>
             </button>
           </div>
@@ -552,7 +553,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
             <div className="pt-4 border-t border-[#E6E1D6] space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-start gap-2.5 text-xs text-[#52504B] leading-relaxed">
-                  {loadedCount === PORTFOLIO_WORKS.length ? (
+                  {loadedCount === localWorks.length ? (
                     <CheckCircle2 className="w-4 h-4 text-[#121211] shrink-0 mt-0.5" />
                   ) : (
                     <Play className="w-4 h-4 text-[#121211] shrink-0 mt-0.5" />
@@ -720,7 +721,10 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                               <Play className="w-4 h-4 ms-0.5" fill="currentColor" aria-hidden="true" />
                             </span>
                           </span>
-                          <span className="absolute bottom-2 start-2 inline-flex items-center gap-1 rounded-full bg-black/65 text-white px-2 py-0.5 text-[10px] font-medium">
+                          <span
+                            dir={work.externalUrl ? undefined : 'ltr'}
+                            className="absolute bottom-2 start-2 inline-flex items-center gap-1 rounded-full bg-black/65 text-white px-2 py-0.5 text-[10px] font-medium"
+                          >
                             {work.externalUrl
                               ? work.externalPlatform?.[lang] ?? 'YouTube'
                               : work.format}
