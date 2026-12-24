@@ -83,18 +83,18 @@ const STAGE_STYLES = `
 @keyframes wg3d-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-7px,0)}}
 .wg3d-frame{position:relative;border-radius:18px;overflow:hidden;background:#141413}
 .wg3d-frame:after{
-  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  z-index:1;content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -60px 60px -40px rgba(0,0,0,.85);
 }
 .wg3d-play{
-  position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:999px;
+  z-index:3;position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:999px;
   display:flex;align-items:center;justify-content:center;
   background:rgba(10,10,9,.72);border:1px solid rgba(223,185,98,.7);color:#DFB962;
   backdrop-filter:blur(6px);transition:transform .25s ease,background .25s ease,color .25s ease;
 }
 .wg3d-tilt:hover .wg3d-play{transform:scale(1.08);background:#DFB962;color:#121211}
 .wg3d-card-link{display:block;width:100%;text-align:start;cursor:pointer;background:transparent;border:0;padding:0;color:inherit;font:inherit}
-.wg3d-body{position:absolute;inset-inline:0;bottom:0;padding:12px 12px 14px;background:linear-gradient(180deg,transparent,rgba(6,6,6,.55) 35%,rgba(6,6,6,.94))}
+.wg3d-body{position:absolute;inset-inline:0;bottom:0;z-index:3;padding:12px 12px 14px;background:linear-gradient(180deg,transparent,rgba(6,6,6,.55) 35%,rgba(6,6,6,.94))}
 .wg3d-modal-scroll{overflow-y:auto;max-height:100dvh;-webkit-overflow-scrolling:touch}
 @media (prefers-reduced-motion: reduce){
   .wg3d-tilt{transition:none;transform:none}
@@ -143,15 +143,16 @@ const TiltCard: React.FC<{ className?: string; children: React.ReactNode }> = ({
 interface WorkCardProps {
   work: PortfolioWork;
   lang: Language;
+  wide?: boolean;
   onOpen: (work: PortfolioWork) => void;
 }
 
-const WorkCard: React.FC<WorkCardProps> = ({ work, lang, onOpen }) => {
+const WorkCard: React.FC<WorkCardProps> = ({ work, lang, wide = false, onOpen }) => {
   const isRtl = lang === 'ar';
   const badge = work.badge?.[lang];
 
   return (
-    <div className="wg3d-persp">
+    <div className={`wg3d-persp ${wide ? 'col-span-2 md:col-span-1' : ''}`}>
       <TiltCard className="wg3d-frame border border-white/10">
         <button
           type="button"
@@ -173,7 +174,7 @@ const WorkCard: React.FC<WorkCardProps> = ({ work, lang, onOpen }) => {
             <span className="wg3d-shine" />
 
             {badge ? (
-              <span className="absolute top-2.5 start-2.5 inline-flex max-w-[88%] items-center gap-1 rounded-full border border-[#DFB962]/45 bg-black/60 px-2.5 py-1 text-[10px] font-semibold leading-tight text-[#F1DCA6] backdrop-blur-sm">
+              <span className="absolute top-2.5 start-2.5 z-[3] inline-flex max-w-[88%] items-center gap-1 rounded-full border border-[#DFB962]/45 bg-black/60 px-2.5 py-1 text-[10px] font-semibold leading-tight text-[#F1DCA6] backdrop-blur-sm">
                 {badge}
               </span>
             ) : null}
@@ -183,10 +184,10 @@ const WorkCard: React.FC<WorkCardProps> = ({ work, lang, onOpen }) => {
             </span>
 
             <div className="wg3d-body">
-              <p className="text-[13px] font-bold leading-snug text-[#F7F2E6] sm:text-sm">
+              <p className="line-clamp-2 text-[13px] font-bold leading-snug text-[#F7F2E6] sm:text-sm">
                 {work.title[lang]}
               </p>
-              <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10.5px] font-medium text-[#C9C2B2]">
+              <p className="mt-1 flex items-center gap-x-2 truncate text-[10.5px] font-medium text-[#C9C2B2]">
                 <span className="font-mono" dir="ltr">
                   {work.format}
                 </span>
@@ -294,7 +295,7 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ lang, onRequestSim
   const clusterWorks = PORTFOLIO_WORKS.slice(0, 3);
 
   return (
-    <section id="portfolio" className="wg3d-stage relative overflow-hidden py-14 text-[#F6F1E4] sm:py-20">
+    <section id="portfolio" className="wg3d-stage relative scroll-mt-20 overflow-hidden py-14 text-[#F6F1E4] sm:py-20">
       <style>{STAGE_STYLES}</style>
       <div className="wg3d-grid" aria-hidden="true" />
 
@@ -415,7 +416,12 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ lang, onRequestSim
                       ))
                     : works.map((work, index) => (
                         <Reveal key={work.id} delay={Math.min(index, 4) * 0.05}>
-                          <WorkCard work={work} lang={lang} onOpen={setActiveWork} />
+                          <WorkCard
+                            work={work}
+                            lang={lang}
+                            wide={works.length === 1}
+                            onOpen={setActiveWork}
+                          />
                         </Reveal>
                       ))}
 
