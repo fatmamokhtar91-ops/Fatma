@@ -131,10 +131,10 @@ export const STUDIO_INFO = {
 
 export const PROOF_METRICS: { value: string; label: Record<Language, string> }[] = [
   {
-    value: '6',
+    value: '18',
     label: {
-      ar: 'أعمال ونماذج فيديو إعلانية بالذكاء الاصطناعي في المعرض',
-      en: 'AI commercial video reels & samples showcased',
+      ar: 'عمل في المعرض — إعلانات، قصص، أنيميشن 3D وريلز',
+      en: 'works in the gallery — ads, stories, 3D animation & reels',
     },
   },
   {
@@ -923,43 +923,6 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     execution: {
       ar: 'افتتاحية على اللقطة الأوضح، تقصير كل مشهد لثانية أو اتنين، وقفلة على الوش.',
       en: 'Opening on the clearest frame, trimming each scene to a second or two, and closing on the face.',
-    },
-    serviceKey: 'ai-commercials',
-  },
-  {
-    id: 'dental-clinic-ad',
-    editingType: 'ads',
-    category: 'products',
-    categoryLabel: { ar: 'إعلان خدمي', en: 'Service Ad' },
-    contentTypes: ['tiktok-ads'],
-    contentTypeLabel: { ar: 'فيديو طبي · إعلان', en: 'Medical Video · Ad' },
-    badge: { ar: 'نموذج طبي', en: 'Medical Sample' },
-    title: { ar: 'إعلان عيادة أسنان — فيديو طبي', en: 'Dental Clinic Ad — Medical Video' },
-    client: { ar: 'عيادة أسنان', en: 'Dental clinic' },
-    year: '2026',
-    format: '9:16 Vertical',
-    duration: 'AI Ad',
-    platform: 'Behance',
-    video: '',
-    videoFileName: '',
-    poster: 'https://mir-s3-cdn-cf.behance.net/projects/max_808/e753aa256753527.Y3JvcCwxMDgwLDg0NCwwLDExNw.jpg',
-    externalUrl: 'https://www.behance.net/gallery/256753527/Dental-Clinic-Social-Media-Campaign',
-    externalPlatform: { ar: 'شاهد على Behance', en: 'Watch on Behance' },
-    imageAlt: {
-      ar: 'لقطة من إعلان عيادة أسنان بإضاءة سينمائية',
-      en: 'Frame from a dental clinic ad with cinematic lighting',
-    },
-    summary: {
-      ar: 'إعلان رأسي لعيادة أسنان: طبيب وطفاية في عيادة حديثة، ألوان أبيض وأزرق، وإضاءة سينمائية ناعمة.',
-      en: 'A vertical dental clinic ad: a dentist and a patient in a modern clinic, white and blue palette, soft cinematic lighting.',
-    },
-    challenge: {
-      ar: 'إعلان خدمي يبني ثقة من غير ما يبان إعلان.',
-      en: 'A service ad that builds trust without feeling like an ad.',
-    },
-    execution: {
-      ar: 'لقطات هادية وحركة كاميرا ناعمة وإضاءة طبية نظيفة، مع مساحة لنص الإعلان في الآخر.',
-      en: 'Calm framing, smooth camera movement and clean medical lighting, with space left for the ad copy.',
     },
     serviceKey: 'ai-commercials',
   },
