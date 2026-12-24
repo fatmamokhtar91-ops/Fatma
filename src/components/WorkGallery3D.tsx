@@ -62,15 +62,17 @@ const STAGE_STYLES = `
   background:radial-gradient(300px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.20),transparent 62%);
 }
 .wg3d-tilt:hover .wg3d-shine{opacity:1}
-.wg3d-cluster{position:relative;height:200px}
-@media(min-width:640px){.wg3d-cluster{height:260px}}
+.wg3d-cluster{position:relative;height:210px}
+@media(min-width:640px){.wg3d-cluster{height:280px}}
+@media(min-width:1024px){.wg3d-cluster{height:340px}}
 .wg3d-plate{
   position:absolute;top:50%;left:50%;width:112px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;
   border:1px solid rgba(255,255,255,.16);background:#141413;
   box-shadow:0 26px 46px -20px rgba(0,0,0,.95), 0 0 0 1px rgba(0,0,0,.4);
   transition:transform .5s cubic-bezier(.16,1,.3,1);
 }
-@media(min-width:640px){.wg3d-plate{width:140px}}
+@media(min-width:640px){.wg3d-plate{width:132px}}
+@media(min-width:1024px){.wg3d-plate{width:122px}}
 .wg3d-plate img{width:100%;height:100%;object-fit:cover;display:block}
 .wg3d-plate--l{transform:translate(-50%,-50%) translateX(-84px) rotateY(24deg) rotateZ(-6deg) translateZ(-40px);opacity:.85}
 .wg3d-plate--c{transform:translate(-50%,-50%) translateZ(30px);z-index:2}
@@ -143,16 +145,15 @@ const TiltCard: React.FC<{ className?: string; children: React.ReactNode }> = ({
 interface WorkCardProps {
   work: PortfolioWork;
   lang: Language;
-  wide?: boolean;
   onOpen: (work: PortfolioWork) => void;
 }
 
-const WorkCard: React.FC<WorkCardProps> = ({ work, lang, wide = false, onOpen }) => {
+const WorkCard: React.FC<WorkCardProps> = ({ work, lang, onOpen }) => {
   const isRtl = lang === 'ar';
   const badge = work.badge?.[lang];
 
   return (
-    <div className={`wg3d-persp ${wide ? 'col-span-2 md:col-span-1' : ''}`}>
+    <div className="wg3d-persp">
       <TiltCard className="wg3d-frame border border-white/10">
         <button
           type="button"
@@ -415,13 +416,12 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ lang, onRequestSim
                         </Reveal>
                       ))
                     : works.map((work, index) => (
-                        <Reveal key={work.id} delay={Math.min(index, 4) * 0.05}>
-                          <WorkCard
-                            work={work}
-                            lang={lang}
-                            wide={works.length === 1}
-                            onOpen={setActiveWork}
-                          />
+                        <Reveal
+                          key={work.id}
+                          delay={Math.min(index, 4) * 0.05}
+                          className={works.length === 1 ? 'col-span-2 md:col-span-1' : undefined}
+                        >
+                          <WorkCard work={work} lang={lang} onOpen={setActiveWork} />
                         </Reveal>
                       ))}
 
