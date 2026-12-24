@@ -5,7 +5,7 @@ import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
 import { PackagesSection } from './components/PackagesSection';
-import { PortfolioSection } from './components/PortfolioSection';
+import { WorkGallery3D } from './components/WorkGallery3D';
 import { ServicesSection } from './components/ServicesSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { TrustedBySection } from './components/TrustedBySection';
@@ -75,7 +75,7 @@ export default function App() {
 
         <TrustedBySection lang={lang} />
 
-        <PortfolioSection
+        <WorkGallery3D
           lang={lang}
           onRequestSimilar={handleRequestSimilar}
         />
