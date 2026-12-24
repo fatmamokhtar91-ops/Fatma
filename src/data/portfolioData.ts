@@ -6,6 +6,7 @@ import workVideo3Jam from '../assets/images/work_video_3_jam.jpg';
 import workVideo4Bakery from '../assets/images/work_video_4_bakery.jpg';
 import workVideo5Perfume from '../assets/images/work_video_5_perfume.jpg';
 import workVideo6Chicken from '../assets/images/work_video_6_chicken.jpg';
+import workVideo7Dental from '../assets/images/work_video_7_dental.jpg';
 
 export type Language = 'ar' | 'en';
 
@@ -131,10 +132,10 @@ export const STUDIO_INFO = {
 
 export const PROOF_METRICS: { value: string; label: Record<Language, string> }[] = [
   {
-    value: '18',
+    value: '19',
     label: {
-      ar: 'عمل في المعرض — إعلانات، قصص، أنيميشن 3D وريلز',
-      en: 'works in the gallery — ads, stories, 3D animation & reels',
+      ar: 'عمل في المعرض — إعلانات منتجات وأكل، طبي، أنيميشن 3D وسينمائي',
+      en: 'works in the gallery — product, food, clinic, 3D animation & cinematic',
     },
   },
   {
@@ -246,6 +247,157 @@ export const EDITING_SECTIONS: EditingSection[] = [
       ar: 'ريلز قصيرة سريعة: الهوك في أول ثانية، والقفلة في الآخر.',
       en: 'Short, fast reels: hook in the first second, payoff at the end.',
     },
+  },
+];
+
+export type WorkSectionId =
+  | 'product-ads'
+  | 'food-ads'
+  | 'clinic-ads'
+  | 'animation3d'
+  | 'cinematic'
+  | 'reels'
+  | 'digital-projects';
+
+export interface WorkSection {
+  id: WorkSectionId;
+  number: string;
+  title: Record<Language, string>;
+  subtitle: Record<Language, string>;
+}
+
+// The gallery is organised by the type of work itself, in the order Fatma listed them.
+export const WORK_SECTIONS: WorkSection[] = [
+  {
+    id: 'product-ads',
+    number: '01',
+    title: { ar: 'إعلانات منتجات', en: 'AI Product Ads' },
+    subtitle: {
+      ar: 'قهوة وعطور: لقطات مقربة، إضاءة، وإيقاع إعلاني قصير.',
+      en: 'Coffee and perfume: macro frames, lighting and a short ad rhythm.',
+    },
+  },
+  {
+    id: 'food-ads',
+    number: '02',
+    title: { ar: 'إعلانات أكل ومطاعم', en: 'AI Food & Restaurant Ads' },
+    subtitle: {
+      ar: 'مطاعم وحلويات ومخبوزات: شهية ودفء وقصة في نص دقيقة.',
+      en: 'Restaurants, desserts and bakery: appetite, warmth and a story in half a minute.',
+    },
+  },
+  {
+    id: 'clinic-ads',
+    number: '03',
+    title: { ar: 'إعلانات طبية وعيادات', en: 'Clinic & Medical Ads' },
+    subtitle: {
+      ar: 'عيادات وخدمات طبية: إضاءة نظيفة ولغة بصرية تبني ثقة.',
+      en: 'Clinics and medical services: clean light and a visual language that builds trust.',
+    },
+  },
+  {
+    id: 'animation3d',
+    number: '04',
+    title: { ar: 'أنيميشن 3D وشخصيات', en: '3D Animation & Characters' },
+    subtitle: {
+      ar: 'سلسلة «ماما ولوكا»: شخصيات ثابتة، حركة، وإضاءة كرتون.',
+      en: 'The Mama & Luca series: consistent characters, motion and cartoon lighting.',
+    },
+  },
+  {
+    id: 'cinematic',
+    number: '05',
+    title: { ar: 'سينمائي ودراما', en: 'Cinematic & Drama' },
+    subtitle: {
+      ar: 'حلقات «وقعت في حبها»: ترتيب مشاهد، انتقالات، وتوقيت على الإيقاع.',
+      en: 'Episodes from my drama series: scene order, transitions and beat timing.',
+    },
+  },
+  {
+    id: 'reels',
+    number: '06',
+    title: { ar: 'ريلز قصيرة', en: 'Short Reels' },
+    subtitle: {
+      ar: 'هوك في أول ثانية، وقفلة في الآخر.',
+      en: 'Hook in the first second, payoff at the end.',
+    },
+  },
+  {
+    id: 'digital-projects',
+    number: '07',
+    title: { ar: 'منيو QR وصفحات هبوط', en: 'QR Menus & Landing Pages' },
+    subtitle: {
+      ar: 'منيو إلكتروني بمسح كود وطلب على واتساب، وصفحات هبوط سريعة على الموبايل.',
+      en: 'Scan-to-open menus with WhatsApp ordering, and fast mobile landing pages.',
+    },
+  },
+];
+
+export const WORK_SECTION_MAP: Record<string, WorkSectionId> = {
+  'wadi-coffee-ad': 'product-ads',
+  'luxury-perfume-ad': 'product-ads',
+  'fried-chicken-ad': 'food-ads',
+  'luxury-desserts-ad': 'food-ads',
+  'strawberry-jam-ad': 'food-ads',
+  'bakery-pastries-ad': 'food-ads',
+  'dental-clinic-ad': 'clinic-ads',
+  'ml-mahshi-war': 'animation3d',
+  'ml-sabiha': 'animation3d',
+  'ml-forged-paper': 'animation3d',
+  'ml-tears': 'animation3d',
+  'love-fell-ep1': 'cinematic',
+  'love-fell-ep2': 'cinematic',
+  'love-fell-ep5': 'cinematic',
+  'love-fell-ep7': 'cinematic',
+  'love-fell-ep10': 'cinematic',
+  'reel-payoff-cut': 'reels',
+  'reel-next-episode-teaser': 'reels',
+  'reel-hair-tie': 'reels',
+};
+
+export interface StudioProject {
+  id: string;
+  title: Record<Language, string>;
+  summary: Record<Language, string>;
+  tag: Record<Language, string>;
+  url: string;
+  domain: string;
+}
+
+// Live products she builds for restaurants and brands. Both menu links are demos, not client restaurants.
+export const STUDIO_PROJECTS: StudioProject[] = [
+  {
+    id: 'menu-abu-khadija',
+    title: { ar: 'منيو إلكتروني بمسح كود', en: 'Scan-to-open QR Menu' },
+    summary: {
+      ar: 'نموذج تجريبي: أصناف بصور وأسعار، بحث، وسلة طلب.',
+      en: 'Demo build: photo items, prices, search and a cart.',
+    },
+    tag: { ar: 'منيو QR · نموذج تجريبي', en: 'QR Menu · Demo' },
+    url: 'https://restaurant-menu-saas.pages.dev/#/abu-khadija',
+    domain: 'restaurant-menu-saas.pages.dev',
+  },
+  {
+    id: 'menu-home-food',
+    title: { ar: 'منيو أكل بيتي مع لوحة تحكم', en: 'Home Food Menu + Owner Dashboard' },
+    summary: {
+      ar: 'نموذج تجريبي: طلب على واتساب ولوحة تحكم لصاحب المطعم.',
+      en: 'Demo build: WhatsApp ordering and an owner dashboard.',
+    },
+    tag: { ar: 'منيو + لوحة تحكم · نموذج تجريبي', en: 'Menu + Dashboard · Demo' },
+    url: 'https://foodmenu-6sh.pages.dev',
+    domain: 'foodmenu-6sh.pages.dev',
+  },
+  {
+    id: 'landing-services',
+    title: { ar: 'صفحة هبوط للخدمات', en: 'Services Landing Page' },
+    summary: {
+      ar: 'صفحة واحدة تعرض الخدمات والأسعار وزر واتساب مباشر.',
+      en: 'A single page with services, pricing and a direct WhatsApp button.',
+    },
+    tag: { ar: 'صفحة هبوط', en: 'Landing Page' },
+    url: 'https://files.instinct.com/owfs40ox42b4-fatma-aigc-creator',
+    domain: 'fatma-aigc-creator',
   },
 ];
 
@@ -926,6 +1078,43 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     },
     serviceKey: 'ai-commercials',
   },
+  {
+    id: 'dental-clinic-ad',
+    editingType: 'ads',
+    category: 'products',
+    categoryLabel: { ar: 'إعلان خدمي', en: 'Service Ad' },
+    contentTypes: ['tiktok-ads'],
+    contentTypeLabel: { ar: 'فيديو طبي · إعلان', en: 'Medical Video · Ad' },
+    badge: { ar: 'عمل عميل · عيادة أسنان', en: 'Client Work · Dental Clinic' },
+    title: { ar: 'إعلان عيادة أسنان — فيديو طبي', en: 'Dental Clinic Ad — Medical Video' },
+    client: { ar: 'عيادة أسنان', en: 'Dental clinic' },
+    year: '2026',
+    format: '9:16 Vertical',
+    duration: 'AI Ad',
+    platform: 'Behance',
+    video: '',
+    videoFileName: '',
+    poster: workVideo7Dental,
+    externalUrl: 'https://www.behance.net/gallery/256753527/Dental-Clinic-Social-Media-Campaign',
+    externalPlatform: { ar: 'شاهدي على Behance', en: 'Watch on Behance' },
+    imageAlt: {
+      ar: 'لقطة من إعلان عيادة أسنان بإضاءة طبية ناعمة',
+      en: 'Frame from a dental clinic ad with soft medical lighting',
+    },
+    summary: {
+      ar: 'إعلان رأسي لعيادة أسنان: طبيب ومريض في عيادة حديثة، ألوان أبيض وأزرق، وإضاءة طبية ناعمة.',
+      en: 'A vertical dental clinic ad: dentist and patient in a modern clinic, white and blue palette, soft medical lighting.',
+    },
+    challenge: {
+      ar: 'إعلان خدمي يبني ثقة من غير ما يبان إعلان.',
+      en: 'A service ad that builds trust without feeling like an ad.',
+    },
+    execution: {
+      ar: 'لقطات هادية وحركة كاميرا ناعمة وإضاءة طبية نظيفة، مع مساحة لنص الإعلان في الآخر.',
+      en: 'Calm framing, smooth camera movement and clean medical lighting, with space left for the ad copy.',
+    },
+    serviceKey: 'ai-commercials',
+  },
 ];
 
 export const SERVICES: ServiceItem[] = [
@@ -1412,12 +1601,12 @@ export const UI_COPY = {
   },
   portfolio: {
     kicker: { ar: 'أعمالي', en: 'My Work' },
-    title: { ar: 'نماذج من شغلي — حسب نوع المونتاج', en: 'My work, grouped by type of editing.' },
+    title: { ar: 'شغلي مرتب بأقسام — كل قسم نوع شغل', en: 'My work, organised by type of work.' },
     subtitle: {
-      ar: 'قصص، مونتاج كرياتيف، أنيميشن 3D، سينمائي، إعلانات، وريلز. اضغط أي نموذج تشوفه، أو اطلب شغلاً مشابهاً.',
-      en: 'Stories, creative editing, 3D animation, cinematic, ads and reels. Open any piece, or request a similar edit.',
+      ar: 'إعلانات منتجات وأكل، إعلانات طبية، أنيميشن 3D، سينمائي، ريلز، ومنيو QR وصفحات هبوط. اضغطي أي نموذج تشوفيه، أو اطلبي شغلاً مشابهاً.',
+      en: 'Product and food ads, clinic ads, 3D animation, cinematic, reels, and QR menus with landing pages. Open any piece, or request similar work.',
     },
-    sectionsLabel: { ar: 'أقسام المونتاج', en: 'Editing types' },
+    sectionsLabel: { ar: 'أقسام الأعمال', en: 'Work sections' },
     watchLabel: { ar: 'شاهد الفيديو', en: 'Watch the video' },
     worksCount: { ar: 'أعمال', en: 'works' },
     viewDetails: { ar: 'عرض التفاصيل', en: 'View Details' },
