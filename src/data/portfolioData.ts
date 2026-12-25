@@ -5,21 +5,48 @@ import workVideo2Desserts from '../assets/images/work_video_2_desserts.jpg';
 import workVideo3Jam from '../assets/images/work_video_3_jam.jpg';
 import workVideo4Bakery from '../assets/images/work_video_4_bakery.jpg';
 import workVideo5Perfume from '../assets/images/work_video_5_perfume.jpg';
-import workVideo6Chicken from '../assets/images/work_video_6_chicken.jpg';
+import workVideo7Dental from '../assets/images/work_video_7_dental.jpg';
 
 export type Language = 'ar' | 'en';
 
-export type PortfolioCategory = 'all' | 'products' | 'bakery' | 'beauty' | 'restaurants';
+export type PortfolioCategory =
+  | 'all'
+  | 'products'
+  | 'realestate'
+  | 'education'
+  | 'bakery'
+  | 'beauty'
+  | 'restaurants'
+  | 'stories'
+  | 'animation3d'
+  | 'reels';
 
-export type PortfolioContentType = 'all' | 'tiktok-ads' | 'brand-identity' | 'ugc-content';
+export type EditingTypeId =
+  | 'storytelling'
+  | 'creative'
+  | 'animation3d'
+  | 'cinematic'
+  | 'ads'
+  | 'reels';
+
+export type PortfolioContentType =
+  | 'all'
+  | 'tiktok-ads'
+  | 'brand-identity'
+  | 'ugc-content'
+  | 'story-content'
+  | '3d-animation'
+  | 'short-reels';
 
 export interface PortfolioWork {
   id: string;
+  editingType: EditingTypeId;
   category: Exclude<PortfolioCategory, 'all'>;
   categoryLabel: Record<Language, string>;
   contentTypes: Exclude<PortfolioContentType, 'all'>[];
   contentTypeLabel: Record<Language, string>;
   badge: Record<Language, string>;
+  note?: Record<Language, string>;
   title: Record<Language, string>;
   client: Record<Language, string>;
   year: string;
@@ -29,6 +56,8 @@ export interface PortfolioWork {
   video: string;
   videoFileName: string;
   poster: string;
+  externalUrl?: string;
+  externalPlatform?: Record<Language, string>;
   imageAlt: Record<Language, string>;
   featured?: boolean;
   summary: Record<Language, string>;
@@ -105,10 +134,10 @@ export const STUDIO_INFO = {
 
 export const PROOF_METRICS: { value: string; label: Record<Language, string> }[] = [
   {
-    value: '6',
+    value: '10',
     label: {
-      ar: 'أعمال ونماذج فيديو إعلانية بالذكاء الاصطناعي في المعرض',
-      en: 'AI commercial video reels & samples showcased',
+      ar: 'عمل في المعرض — إعلانات منتجات وأكل وعقارات وطبي، أنيميشن 3D وسينمائي وتعليمي',
+      en: 'works in the gallery — product, food, real estate, clinic, 3D animation, cinematic & educational',
     },
   },
   {
@@ -142,6 +171,9 @@ export const PORTFOLIO_CONTENT_TYPES: {
   { id: 'tiktok-ads', label: { ar: 'إعلانات تيك توك', en: 'TikTok Ads' } },
   { id: 'brand-identity', label: { ar: 'هوية بصرية', en: 'Visual Identity' } },
   { id: 'ugc-content', label: { ar: 'محتوى UGC', en: 'UGC Content' } },
+  { id: 'story-content', label: { ar: 'ستوريتلينج', en: 'Storytelling' } },
+  { id: '3d-animation', label: { ar: 'أنيميشن 3D', en: '3D Animation' } },
+  { id: 'short-reels', label: { ar: 'ريلز', en: 'Reels' } },
 ];
 
 export const PORTFOLIO_CATEGORIES: { id: PortfolioCategory; label: Record<Language, string> }[] = [
@@ -149,23 +181,270 @@ export const PORTFOLIO_CATEGORIES: { id: PortfolioCategory; label: Record<Langua
   { id: 'products', label: { ar: 'المنتجات والأغذية', en: 'Products & Food' } },
   { id: 'bakery', label: { ar: 'مخابز وحلويات', en: 'Bakery & Desserts' } },
   { id: 'beauty', label: { ar: 'العطور والجمال', en: 'Fragrance & Beauty' } },
+  { id: 'realestate', label: { ar: 'عقارات', en: 'Real Estate' } },
+  { id: 'education', label: { ar: 'تعليمي', en: 'Educational' } },
   { id: 'restaurants', label: { ar: 'مطاعم وكافيهات', en: 'Restaurants & Cafes' } },
+  { id: 'stories', label: { ar: 'قصص ودراما', en: 'Stories & Drama' } },
+  { id: 'animation3d', label: { ar: 'أنيميشن 3D', en: '3D Animation' } },
+  { id: 'reels', label: { ar: 'ريلز قصيرة', en: 'Short Reels' } },
+];
+
+export interface EditingSection {
+  id: EditingTypeId;
+  number: string;
+  title: Record<Language, string>;
+  subtitle: Record<Language, string>;
+}
+
+// The portfolio is grouped by type of editing. Order follows Fatma's own list.
+export const EDITING_SECTIONS: EditingSection[] = [
+  {
+    id: 'storytelling',
+    number: '01',
+    title: { ar: 'قصص (ستوريتلينج)', en: 'Storytelling' },
+    subtitle: {
+      ar: 'حلقات متسلسلة بمونتاج درامي من سلسلتي «وقعت في حبها» — ترتيب المشاهد، انتقالات، وتوقيت الصوت على الإيقاع.',
+      en: 'Serialized drama edits from my own series — scene order, transitions, and sound timed to the beat.',
+    },
+  },
+  {
+    id: 'creative',
+    number: '02',
+    title: { ar: 'مونتاج كرياتيف', en: 'Creative Editing' },
+    subtitle: {
+      ar: 'مونتاج الفكرة قبل المنتج: قطع وإيقاع وفكرة بصرية بتخلي المشاهد يفتكر الشغل.',
+      en: 'Idea-first cutting: rhythm, pacing and a visual concept that makes the piece stick.',
+    },
+  },
+  {
+    id: 'animation3d',
+    number: '03',
+    title: { ar: 'أنيميشن 3D', en: '3D Animation' },
+    subtitle: {
+      ar: 'مشاهد كرتون 3D من إنتاجي: حركة الشخصيات، إضاءة، ومونتاج على الإيقاع.',
+      en: '3D cartoon scenes I produced: character motion, lighting and beat-cut editing.',
+    },
+  },
+  {
+    id: 'cinematic',
+    number: '04',
+    title: { ar: 'سينمائي', en: 'Cinematic' },
+    subtitle: {
+      ar: 'لقطات مقربة وإضاءة وحركة كاميرا بإحساس الفيلم، جوّه إعلان رأسي قصير.',
+      en: 'Close-up framing, lighting and camera movement with a film feel, inside a short vertical ad.',
+    },
+  },
+  {
+    id: 'ads',
+    number: '05',
+    title: { ar: 'إعلانات', en: 'Ads' },
+    subtitle: {
+      ar: 'إعلانات منتجات وخدمات جاهزة للنشر على السوشيال، بأطوال وأفكار مختلفة.',
+      en: 'Product and service commercials ready for social feeds, in different lengths and ideas.',
+    },
+  },
+  {
+    id: 'reels',
+    number: '06',
+    title: { ar: 'ريلز', en: 'Reels' },
+    subtitle: {
+      ar: 'ريلز قصيرة سريعة: الهوك في أول ثانية، والقفلة في الآخر.',
+      en: 'Short, fast reels: hook in the first second, payoff at the end.',
+    },
+  },
+];
+
+export type WorkSectionId =
+  | 'product-ads'
+  | 'food-ads'
+  | 'real-estate'
+  | 'clinic-ads'
+  | 'animation3d'
+  | 'cinematic'
+  | 'education'
+  | 'tourism'
+  | 'reels'
+  | 'digital-projects';
+
+export interface WorkSection {
+  id: WorkSectionId;
+  number: string;
+  title: Record<Language, string>;
+  subtitle: Record<Language, string>;
+}
+
+// The gallery is organised by the type of work itself, in the order Fatma listed them.
+export const WORK_SECTIONS: WorkSection[] = [
+  {
+    id: 'product-ads',
+    number: '01',
+    title: { ar: 'إعلانات منتجات', en: 'AI Product Ads' },
+    subtitle: {
+      ar: 'قهوة وعطور: لقطات مقربة، إضاءة، وإيقاع إعلاني قصير.',
+      en: 'Coffee and perfume: macro frames, lighting and a short ad rhythm.',
+    },
+  },
+  {
+    id: 'food-ads',
+    number: '02',
+    title: { ar: 'إعلانات أكل ومطاعم', en: 'AI Food & Restaurant Ads' },
+    subtitle: {
+      ar: 'مخبوزات ومعجنات: شهية ودفء وقصة في نص دقيقة.',
+      en: 'Bakery and pastry: appetite, warmth and a story in half a minute.',
+    },
+  },
+  {
+    id: 'real-estate',
+    number: '03',
+    title: { ar: 'إعلانات عقارات', en: 'AI Real Estate Ads' },
+    subtitle: {
+      ar: 'وحدات ومشاريع سكنية: لقطات واسعة وضوء طبيعي في إعلان رأسي قصير.',
+      en: 'Homes and residential projects: wide frames and natural light in a short vertical ad.',
+    },
+  },
+  {
+    id: 'clinic-ads',
+    number: '04',
+    title: { ar: 'إعلانات طبية وعيادات', en: 'Clinic & Medical Ads' },
+    subtitle: {
+      ar: 'عيادات وخدمات طبية: إضاءة نظيفة ولغة بصرية تبني ثقة.',
+      en: 'Clinics and medical services: clean light and a visual language that builds trust.',
+    },
+  },
+  {
+    id: 'animation3d',
+    number: '05',
+    title: { ar: 'أنيميشن 3D وشخصيات', en: '3D Animation & Characters' },
+    subtitle: {
+      ar: 'سلسلة «ماما ولوكا»: شخصيات ثابتة، حركة، وإضاءة كرتون.',
+      en: 'The Mama & Luca series: consistent characters, motion and cartoon lighting.',
+    },
+  },
+  {
+    id: 'cinematic',
+    number: '06',
+    title: { ar: 'سينمائي ودراما', en: 'Cinematic & Drama' },
+    subtitle: {
+      ar: 'مشهد من حلقة «نور اختفت»: ترتيب مشاهد، انتقالات، وتوقيت على الإيقاع.',
+      en: 'A scene from the «Nour Disappeared» episode: scene order, transitions and beat timing.',
+    },
+  },
+  {
+    id: 'education',
+    number: '07',
+    title: { ar: 'تعليمي', en: 'Educational' },
+    subtitle: {
+      ar: 'أفلام تعليمية درامية لمنصات التعليم: قصة تشرح الفكرة.',
+      en: 'Drama-style educational films for learning platforms: a story that explains the idea.',
+    },
+  },
+  {
+    id: 'tourism',
+    number: '08',
+    title: { ar: 'سياحة وسفر', en: 'Tourism & Travel' },
+    subtitle: {
+      ar: 'فنادق وشركات سياحة: مشاهد واسعة وإيقاع هادي يبيع المكان.',
+      en: 'Hotels and travel operators: wide frames and a calm rhythm that sells the place.',
+    },
+  },
+  {
+    id: 'reels',
+    number: '09',
+    title: { ar: 'ريلز قصيرة', en: 'Short Reels' },
+    subtitle: {
+      ar: 'هوك في أول ثانية، وقفلة في الآخر.',
+      en: 'Hook in the first second, payoff at the end.',
+    },
+  },
+  {
+    id: 'digital-projects',
+    number: '10',
+    title: { ar: 'منيو QR وصفحات هبوط', en: 'QR Menus & Landing Pages' },
+    subtitle: {
+      ar: 'منيو إلكتروني بمسح كود وطلب على واتساب، وصفحات هبوط سريعة على الموبايل.',
+      en: 'Scan-to-open menus with WhatsApp ordering, and fast mobile landing pages.',
+    },
+  },
+];
+
+export const WORK_SECTION_MAP: Record<string, WorkSectionId> = {
+  'wadi-coffee-ad': 'product-ads',
+  'luxury-perfume-ad': 'product-ads',
+  'bakery-pastries-ad': 'food-ads',
+  'real-estate-ad': 'real-estate',
+  'dental-clinic-ad': 'clinic-ads',
+  'ugc-medical-video': 'clinic-ads',
+  'ml-mahshi-war': 'animation3d',
+  'love-fell-ep10': 'cinematic',
+  'tabea-court-film': 'education',
+  'reel-hair-tie': 'reels',
+};
+
+export interface StudioProject {
+  id: string;
+  title: Record<Language, string>;
+  summary: Record<Language, string>;
+  tag: Record<Language, string>;
+  url: string;
+  domain: string;
+}
+
+// Live products she builds for restaurants and brands. Both menu links are demos, not client restaurants.
+export const STUDIO_PROJECTS: StudioProject[] = [
+  {
+    id: 'menu-abu-khadija',
+    title: { ar: 'منيو إلكتروني بمسح كود', en: 'Scan-to-open QR Menu' },
+    summary: {
+      ar: 'نموذج تجريبي: أصناف بصور وأسعار، بحث، وسلة طلب.',
+      en: 'Demo build: photo items, prices, search and a cart.',
+    },
+    tag: { ar: 'منيو QR · نموذج تجريبي', en: 'QR Menu · Demo' },
+    url: 'https://restaurant-menu-saas.pages.dev/#/abu-khadija',
+    domain: 'restaurant-menu-saas.pages.dev',
+  },
+  {
+    id: 'menu-home-food',
+    title: { ar: 'منيو أكل بيتي مع لوحة تحكم', en: 'Home Food Menu + Owner Dashboard' },
+    summary: {
+      ar: 'نموذج تجريبي: طلب على واتساب ولوحة تحكم لصاحب المطعم.',
+      en: 'Demo build: WhatsApp ordering and an owner dashboard.',
+    },
+    tag: { ar: 'منيو + لوحة تحكم · نموذج تجريبي', en: 'Menu + Dashboard · Demo' },
+    url: 'https://foodmenu-6sh.pages.dev',
+    domain: 'foodmenu-6sh.pages.dev',
+  },
+  {
+    id: 'landing-services',
+    title: { ar: 'صفحة هبوط للخدمات', en: 'Services Landing Page' },
+    summary: {
+      ar: 'صفحة واحدة تعرض الخدمات والأسعار وزر واتساب مباشر.',
+      en: 'A single page with services, pricing and a direct WhatsApp button.',
+    },
+    tag: { ar: 'صفحة هبوط', en: 'Landing Page' },
+    url: 'https://files.instinct.com/owfs40ox42b4-fatma-aigc-creator',
+    domain: 'fatma-aigc-creator',
+  },
 ];
 
 export const PORTFOLIO_WORKS: PortfolioWork[] = [
   {
     id: 'wadi-coffee-ad',
+    editingType: 'cinematic',
     category: 'products',
     categoryLabel: { ar: 'منتجات', en: 'Products' },
     contentTypes: ['tiktok-ads', 'brand-identity'],
     contentTypeLabel: { ar: 'إعلانات تيك توك · هوية بصرية', en: 'TikTok Ads · Visual Identity' },
     badge: {
+    note: {
+      ar: 'سكريبت الإعلان، توليد المشاهد بالذكاء الاصطناعي، ومونتاج على الإيقاع.',
+      en: 'Script, AI-generated scenes, and the beat-cut edit.',
+    },
       ar: 'عمل عميل · وادي البن',
       en: 'Client Work · Wadi El-Bon',
     },
     title: {
-      ar: '01. إعلان قهوة — وادي البن البرازيلي',
-      en: '01. Coffee Commercial — Wadi El-Bon',
+      ar: 'إعلان قهوة — وادي البن البرازيلي',
+      en: 'Coffee Commercial — Wadi El-Bon',
     },
     client: { ar: 'وادي البن البرازيلي', en: 'Wadi El-Bon Al-Brazili' },
     year: '2026',
@@ -195,89 +474,20 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     serviceKey: 'ai-commercials',
   },
   {
-    id: 'luxury-desserts-ad',
-    category: 'bakery',
-    categoryLabel: { ar: 'مخابز وحلويات', en: 'Bakery & Desserts' },
-    contentTypes: ['tiktok-ads', 'ugc-content'],
-    contentTypeLabel: { ar: 'إعلانات تيك توك · محتوى UGC', en: 'TikTok Ads · UGC Content' },
-    badge: { ar: 'نموذج إعلاني', en: 'Ad Sample' },
-    title: {
-      ar: '02. إعلان حلويات فاخرة',
-      en: '02. Luxury Desserts Commercial',
-    },
-    client: { ar: 'نموذج إعلاني بالذكاء الاصطناعي', en: 'AI Commercial Sample' },
-    year: '2026',
-    format: '9:16 Vertical',
-    duration: 'AI Ad',
-    platform: 'Reels · TikTok · Snapchat',
-    video: '/videos/video-2.mp4',
-    videoFileName: 'video-2.mp4',
-    poster: workVideo2Desserts,
-    imageAlt: {
-      ar: 'لقطة من إعلان حلويات فاخرة بإضاءة دافئة تبرز قوام الحلوى',
-      en: 'Frame from a luxury desserts commercial with warm lighting highlighting dessert textures',
-    },
-    summary: {
-      ar: 'مشهد دافئ يبرز طبقات الحلوى والسينابون والتفاصيل الشهية بإيقاع يجذب المشاهد.',
-      en: 'Warm cinematic framing highlighting pastry layers, glazes, and immediate appetite appeal.',
-    },
-    challenge: {
-      ar: 'نقل إحساس الملمس الغني والطزاجة في الحلويات الفاخرة عبر شاشة الهاتف بدون تصوير مطبخي مكلف.',
-      en: 'Convey rich texture and freshness for artisanal desserts on mobile screens without costly food-studio overhead.',
-    },
-    execution: {
-      ar: 'إضاءة ذهبية دافئة وزوايا تصوير قريبة مع إيقاع مونتاج سلس يبرز كل طبقة وتفصيلة شهية.',
-      en: 'Crafted warm golden lighting and close-up food motion with smooth pacing that accentuates every layer.',
-    },
-    serviceKey: 'ai-commercials',
-  },
-  {
-    id: 'strawberry-jam-ad',
-    category: 'products',
-    categoryLabel: { ar: 'منتجات غذائية', en: 'Food Products' },
-    contentTypes: ['ugc-content', 'tiktok-ads'],
-    contentTypeLabel: { ar: 'محتوى UGC · إعلانات تيك توك', en: 'UGC Content · TikTok Ads' },
-    badge: { ar: 'نموذج إعلاني', en: 'Ad Sample' },
-    title: {
-      ar: '03. إعلان مربى الفراولة الإبداعي',
-      en: '03. Strawberry Jam Creative Ad',
-    },
-    client: { ar: 'نموذج إعلاني بالذكاء الاصطناعي', en: 'AI Commercial Sample' },
-    year: '2026',
-    format: '9:16 Vertical',
-    duration: 'AI Ad',
-    platform: 'Reels · TikTok · Shorts',
-    video: '/videos/video-3.mp4',
-    videoFileName: 'video-3.mp4',
-    poster: workVideo3Jam,
-    imageAlt: {
-      ar: 'لقطة من إعلان مربى الفراولة الإبداعي على لوحة إعلانية',
-      en: 'Frame from the creative strawberry jam billboard commercial concept',
-    },
-    summary: {
-      ar: 'فكرة بصرية تُخرج المنتج من اللوحة الإعلانية إلى يد المشاهد في لقطة لافتة.',
-      en: 'An inventive visual concept bringing the product from a street billboard into hand.',
-    },
-    challenge: {
-      ar: 'تقديم منتج غذائي يومي بفكرة بصرية غير تقليدية توقف التمرير السريع على تيك توك وإنستغرام.',
-      en: 'Present an everyday food staple with a thumb-stopping visual hook designed for TikTok and Reels.',
-    },
-    execution: {
-      ar: 'تنفيذ خدعة بصرية بالذكاء الاصطناعي تدمج الواقع باللوحة الإعلانية بأسلوب حيوي ومبهج.',
-      en: 'Directed an AI-driven mixed-reality transition seamlessly bridging out-of-home framing with tactile hand interaction.',
-    },
-    serviceKey: 'ai-commercials',
-  },
-  {
     id: 'bakery-pastries-ad',
+    editingType: 'creative',
     category: 'bakery',
     categoryLabel: { ar: 'مخابز وحلويات', en: 'Bakery & Desserts' },
     contentTypes: ['brand-identity', 'ugc-content'],
     contentTypeLabel: { ar: 'هوية بصرية · محتوى UGC', en: 'Visual Identity · UGC Content' },
     badge: { ar: 'نموذج إعلاني', en: 'Ad Sample' },
+    note: {
+      ar: 'قصة من العجن للتقديم: سكريبت، توليد المشاهد، ومونتاج متدرج.',
+      en: 'A story from dough to serve: script, AI-generated scenes, and a staged edit.',
+    },
     title: {
-      ar: '04. إعلان مخبز ومعجنات فاخرة',
-      en: '04. Bakery & Pastries Story Ad',
+      ar: 'إعلان مخبز ومعجنات فاخرة',
+      en: 'Bakery & Pastries Story Ad',
     },
     client: { ar: 'نموذج إعلاني بالذكاء الاصطناعي', en: 'AI Commercial Sample' },
     year: '2026',
@@ -307,14 +517,19 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
   },
   {
     id: 'luxury-perfume-ad',
+    editingType: 'cinematic',
     category: 'beauty',
     categoryLabel: { ar: 'العطور والجمال', en: 'Fragrance & Beauty' },
     contentTypes: ['brand-identity'],
     contentTypeLabel: { ar: 'هوية بصرية', en: 'Visual Identity' },
     badge: { ar: 'نموذج إعلاني', en: 'Ad Sample' },
+    note: {
+      ar: 'سكريبت الإعلان، توليد اللقطات، وإضاءة وحركة دخان في المونتاج.',
+      en: 'Script, AI-generated shots, and the lighting and smoke work in the edit.',
+    },
     title: {
-      ar: '05. إعلان عطر فاخر — Laurence Gold',
-      en: '05. Luxury Perfume — Laurence Gold',
+      ar: 'إعلان عطر فاخر — Laurence Gold',
+      en: 'Luxury Perfume — Laurence Gold',
     },
     client: { ar: 'نموذج إعلاني بالذكاء الاصطناعي', en: 'AI Commercial Sample' },
     year: '2026',
@@ -343,39 +558,283 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     serviceKey: 'ai-commercials',
   },
   {
-    id: 'fried-chicken-ad',
-    category: 'restaurants',
-    categoryLabel: { ar: 'مطاعم وكافيهات', en: 'Restaurants & Cafes' },
-    contentTypes: ['tiktok-ads', 'ugc-content'],
-    contentTypeLabel: { ar: 'إعلانات تيك توك · محتوى UGC', en: 'TikTok Ads · UGC Content' },
-    badge: { ar: 'نموذج إعلاني', en: 'Ad Sample' },
-    title: {
-      ar: '06. إعلان مطعم فراخ مقلية',
-      en: '06. Fried Chicken Restaurant Ad',
+    id: 'love-fell-ep10',
+    editingType: 'storytelling',
+    category: 'stories',
+    categoryLabel: { ar: 'قصص ودراما', en: 'Stories & Drama' },
+    contentTypes: ['story-content'],
+    contentTypeLabel: { ar: 'ستوريتلينج · دراما', en: 'Storytelling · Drama' },
+    badge: { ar: 'من سلسلتي · وقعت في حبها', en: 'My Own Series' },
+    note: {
+      ar: 'ترتيب المشاهد، الانتقالات، وتوقيت الصوت على الإيقاع.',
+      en: 'Scene order, transitions, and sound timed to the beat.',
     },
+    title: { ar: 'الحلقة العاشرة — نور اختفت', en: 'Episode 10 — Noor Is Gone' },
+    client: { ar: 'سلسلة «وقعت في حبها»', en: 'My series «وقعت في حبها»' },
+    year: '2026',
+    format: '9:16 Vertical',
+    duration: '2:33',
+    platform: 'YouTube Shorts',
+    video: '',
+    videoFileName: '',
+    poster: 'https://i.ytimg.com/vi/I2fOewx1A4E/oar2.jpg',
+    externalUrl: 'https://youtube.com/shorts/I2fOewx1A4E',
+    externalPlatform: { ar: 'شاهد على يوتيوب', en: 'Watch on YouTube' },
+    imageAlt: {
+      ar: 'لقطة من الحلقة العاشرة من سلسلة وقعت في حبها',
+      en: 'Frame from episode ten of the series',
+    },
+    summary: {
+      ar: 'أحدث حلقة: اختفاء نور وقرار أبوها، بمونتاج سريع في اللحظات الحرجة وهدوء في المشاهد العاطفية.',
+      en: 'The latest episode: Noor disappears and her father decides, cut fast in the critical beats and quiet in the emotional ones.',
+    },
+    challenge: {
+      ar: 'لمّ خيوط الحكاية كلها في حلقة واحدة من غير ما تفقد الإيقاع.',
+      en: 'Pull the whole storyline together in one episode without losing pace.',
+    },
+    execution: {
+      ar: 'تبديل بين مشاهد التوتر والمشاهد العاطفية، وانتقالات بتوصل الإحساس بالخطر.',
+      en: 'Alternating tense and emotional scenes, with transitions that carry the sense of danger.',
+    },
+    serviceKey: 'ai-commercials',
+  },
+  {
+    id: 'ml-mahshi-war',
+    editingType: 'animation3d',
+    category: 'animation3d',
+    categoryLabel: { ar: 'أنيميشن 3D', en: '3D Animation' },
+    contentTypes: ['3d-animation'],
+    contentTypeLabel: { ar: 'أنيميشن 3D · كوميدي', en: '3D Animation · Comedy' },
+    badge: { ar: 'ماما ولوكا · 3D', en: 'Mama & Luca · 3D' },
+    note: {
+      ar: 'اختيار المشاهد، المونتاج الكوميدي، وإضاءة المشهد.',
+      en: 'Shot selection, the comedy edit, and the scene lighting.',
+    },
+    title: { ar: 'أمي وحماتي… والمحشي بقى حرب', en: 'My Mother, My Mother-in-Law… and the Mahshi War' },
+    client: { ar: 'سلسلة ماما ولوكا', en: 'Mama & Luca series' },
+    year: '2026',
+    format: '9:16 Vertical',
+    duration: 'Short',
+    platform: 'YouTube Shorts',
+    video: '',
+    videoFileName: '',
+    poster: 'https://i.ytimg.com/vi/Lo-PESpg9O0/oar2.jpg',
+    externalUrl: 'https://youtube.com/shorts/Lo-PESpg9O0',
+    externalPlatform: { ar: 'شاهد على يوتيوب', en: 'Watch on YouTube' },
+    imageAlt: {
+      ar: 'مشهد كرتون 3D من ماما ولوكا في المطبخ',
+      en: '3D cartoon scene of Mama and Luca in the kitchen',
+    },
+    summary: {
+      ar: 'مشهد مطبخ بين الأم والحماتي: تعبيرات كرتون 3D، إيقاع كوميدي، ومونتاج على الضحك.',
+      en: 'A kitchen scene between a mother and her mother-in-law: 3D cartoon expressions, comedy rhythm, cut on the laugh.',
+    },
+    challenge: {
+      ar: 'إظهار كوميديا الموقف من غير كلام، بالتعبيرات والحركة.',
+      en: 'Sell the comedy without dialogue, through expressions and motion.',
+    },
+    execution: {
+      ar: 'اختيار اللقطات اللي فيها ردود فعل، وقطع على اللحظة الكوميدية، وإضاءة مطبخ دافئة.',
+      en: 'Selecting reaction shots, cutting on the comedic beat, and warm kitchen lighting.',
+    },
+    serviceKey: 'ai-commercials',
+  },
+  {
+    id: 'reel-hair-tie',
+    editingType: 'reels',
+    category: 'reels',
+    categoryLabel: { ar: 'ريلز قصيرة', en: 'Short Reels' },
+    contentTypes: ['short-reels'],
+    contentTypeLabel: { ar: 'ريل · كوميدي', en: 'Reel · Comedy' },
+    badge: { ar: 'ريل قصير', en: 'Short Reel' },
+    note: {
+      ar: 'افتتاحية على اللقطة الأوضح، تقصير المشاهد، وقفلة على الوش.',
+      en: 'Opening on the clearest shot, trimming each scene, and closing on the face.',
+    },
+    title: { ar: 'دورت على التوكة في البيت كله', en: 'Searching the Whole House for the Hair Tie' },
+    client: { ar: 'سلسلة ماما ولوكا', en: 'Mama & Luca series' },
+    year: '2026',
+    format: '9:16 Vertical',
+    duration: 'Short',
+    platform: 'YouTube Shorts',
+    video: '',
+    videoFileName: '',
+    poster: 'https://i.ytimg.com/vi/9-WZpIb5o7Y/oar2.jpg',
+    externalUrl: 'https://youtube.com/shorts/9-WZpIb5o7Y',
+    externalPlatform: { ar: 'شاهد على يوتيوب', en: 'Watch on YouTube' },
+    imageAlt: {
+      ar: 'لقطة من ريل كوميدي قصير عن التوكة',
+      en: 'Frame from the short comedy reel about the hair tie',
+    },
+    summary: {
+      ar: 'ريل كوميدي قصير: الهوك في أول ثانية، والقفلة في آخر لقطة من غير أي كلام.',
+      en: 'A short comedy reel: hook in the first second, payoff on the last frame, no dialogue.',
+    },
+    challenge: {
+      ar: 'ضحكة في ثواني قليلة من غير حوار.',
+      en: 'A laugh in a few seconds, without dialogue.',
+    },
+    execution: {
+      ar: 'افتتاحية على اللقطة الأوضح، تقصير كل مشهد لثانية أو اتنين، وقفلة على الوش.',
+      en: 'Opening on the clearest frame, trimming each scene to a second or two, and closing on the face.',
+    },
+    serviceKey: 'ai-commercials',
+  },
+  {
+    id: 'real-estate-ad',
+    editingType: 'ads',
+    category: 'realestate',
+    categoryLabel: { ar: 'عقارات', en: 'Real Estate' },
+    contentTypes: ['tiktok-ads'],
+    contentTypeLabel: { ar: 'إعلان عقارات', en: 'Real Estate Ad' },
+    badge: { ar: 'نموذج إعلاني', en: 'Ad Sample' },
+    note: {
+      ar: 'سكريبت ٢٠ ثانية، توليد اللقطات، ومونتاج على الموسيقى.',
+      en: 'A 20-second script, AI-generated shots, and a music-cut edit.',
+    },
+    title: { ar: 'إعلان عقاري بالذكاء الاصطناعي (9:16)', en: 'AI Real Estate Ad (9:16)' },
     client: { ar: 'نموذج إعلاني بالذكاء الاصطناعي', en: 'AI Commercial Sample' },
     year: '2026',
     format: '9:16 Vertical',
-    duration: 'AI Ad',
-    platform: 'TikTok · Reels · Snapchat',
-    video: '/videos/video-6.mp4',
-    videoFileName: 'video-6.mp4',
-    poster: workVideo6Chicken,
+    duration: '0:20',
+    platform: 'Reels · TikTok · Snapchat',
+    video: '/videos/real-estate-ad.mp4',
+    videoFileName: 'real-estate-ad.mp4',
+    poster: '/images/real-estate-poster.jpg',
     imageAlt: {
-      ar: 'لقطة من إعلان مطعم فراخ مقلية يظهر الشيف وصواني الدجاج المقرمش',
-      en: 'Frame from a fried chicken restaurant ad featuring chef and crispy chicken trays',
+      ar: 'لقطة من إعلان عقاري رأسي بالذكاء الاصطناعي',
+      en: 'Frame from a vertical AI real-estate ad',
     },
     summary: {
-      ar: 'لقطات حيوية من المطبخ إلى التقديم تبرز القرمشة والطزاجة وتجذب طلبات المطعم.',
-      en: 'High-energy kitchen-to-table cuts emphasizing golden crispness to drive orders.',
+      ar: 'إعلان رأسي ٢٠ ثانية لوحدة سكنية: لقطات واسعة، ضوء طبيعي، وإيقاع سريع يوصّل المساحة والإحساس.',
+      en: 'A 20-second vertical ad for a residential unit: wide frames, natural light and a fast rhythm that sells space and feel.',
     },
     challenge: {
-      ar: 'إبراز القرمشة والطزاجة السريعة بطريقة ديناميكية تجذب عشاق الوجبات السريعة على السوشيال ميديا.',
-      en: 'Showcase sizzling crunch and freshness with high-tempo visuals tailored for social foodies.',
+      ar: 'إظهار المساحة والموقع في ٢٠ ثانية من غير زحمة لقطات.',
+      en: 'Show space and location in 20 seconds without crowding the frame.',
     },
     execution: {
-      ar: 'لقطات سريعة الإيقاع من القلي حتى التقديم مع إبراز البخار والتوابل والقرمشة.',
-      en: 'Produced dynamic kitchen-to-table cuts emphasizing steam, seasoning, and golden crunch.',
+      ar: 'لقطات واسعة تبدأ من الواجهة وتدخل على المساحات، مع حركة كاميرا هادية وتوقيت على الموسيقى.',
+      en: 'Wide frames moving from the facade into the interiors, calm camera motion cut to the music.',
+    },
+    serviceKey: 'ai-commercials',
+  },
+  {
+    id: 'ugc-medical-video',
+    editingType: 'ads',
+    category: 'products',
+    categoryLabel: { ar: 'إعلان خدمي', en: 'Service Ad' },
+    contentTypes: ['ugc-content'],
+    contentTypeLabel: { ar: 'فيديو UGC', en: 'UGC Video' },
+    badge: { ar: 'نموذج UGC', en: 'UGC Sample' },
+    note: {
+      ar: 'فيديو UGC: سكريبت قصير، إعداد المشهد، ومونتاج مع كابشن.',
+      en: 'UGC video: short script, scene setup, and an edit with on-screen captions.',
+    },
+    title: { ar: 'فيديو UGC طبي — راجل بيتكلم', en: 'UGC Video — Medical' },
+    client: { ar: 'نموذج إعلاني بالذكاء الاصطناعي', en: 'AI Commercial Sample' },
+    year: '2026',
+    format: '9:16 Vertical',
+    duration: '0:10',
+    platform: 'TikTok · Reels',
+    video: '/videos/ugc-medical-video.mp4',
+    videoFileName: 'ugc-medical-video.mp4',
+    poster: '/images/ugc-medical-poster.jpg',
+    imageAlt: {
+      ar: 'لقطة من فيديو UGC طبي — شخص بيتكلم قدام لابتوب',
+      en: 'Frame from a medical UGC video — a person talking in front of a laptop',
+    },
+    summary: {
+      ar: 'فيديو UGC قصير بأسلوب حديث الشخص نفسه: كلام مباشر للكاميرا من غير مؤثرات، مناسب لإعلانات الخدمات الطبية.',
+      en: 'A short UGC-style video with someone talking straight to camera, no effects, made for medical service ads.',
+    },
+    challenge: {
+      ar: 'إعلان خدمي يبان طبيعي مش إعلان.',
+      en: 'A service ad that feels like a real person, not an ad.',
+    },
+    execution: {
+      ar: 'سكريبت قصير، إعداد المشهد والإضاءة، ومونتاج بكابشن على الشاشة.',
+      en: 'Short script, scene and lighting setup, edited with on-screen captions.',
+    },
+    serviceKey: 'ai-commercials',
+  },
+  {
+    id: 'tabea-court-film',
+    editingType: 'cinematic',
+    category: 'education',
+    categoryLabel: { ar: 'تعليمي', en: 'Educational' },
+    contentTypes: ['story-content'],
+    contentTypeLabel: { ar: 'فيلم تعليمي', en: 'Educational Film' },
+    badge: { ar: 'منصة تابع · تعليمي', en: 'Tabea Platform · Educational' },
+    note: {
+      ar: 'فكرة وسكريبت الفيلم، توليد المشاهد، والمونتاج والصوت.',
+      en: 'Concept and script, AI-generated scenes, and the edit and sound.',
+    },
+    title: { ar: 'برومو منصة «تابع» التعليمية — فيلم المحكمة', en: 'Educational Platform Promo — Tabea' },
+    client: { ar: 'منصة «تابع» التعليمية', en: 'Tabea educational platform' },
+    year: '2026',
+    format: '9:16 Vertical',
+    duration: '3:20',
+    platform: 'YouTube · Facebook',
+    video: '/videos/tabea-court-film.mp4',
+    videoFileName: 'tabea-court-film.mp4',
+    poster: '/images/tabea-poster.jpg',
+    imageAlt: {
+      ar: 'لقطة من فيلم المحكمة التعليمي — منصة تابع',
+      en: 'Frame from the court-themed educational film — Tabea platform',
+    },
+    summary: {
+      ar: 'فيلم تعليمي درامي عن جلسة محكمة: مشاهد تمثيلية وقصة بتشرح فكرة قانونية بطريقة تتفرج لآخرها.',
+      en: 'A drama-style educational film set in a courtroom: acted scenes and a story that explains a legal idea to the end.',
+    },
+    challenge: {
+      ar: 'شرح فكرة قانونية في فيلم يتفرج من غير ملل.',
+      en: 'Explain a legal idea inside a film people finish watching.',
+    },
+    execution: {
+      ar: 'كتابة الفكرة والسكريبت، توليد المشاهد، وترتيب القصة على المونتاج مع الصوت.',
+      en: 'Concept and script, scene generation, and story ordering in the edit with sound.',
+    },
+    serviceKey: 'ai-commercials',
+  },
+  {
+    id: 'dental-clinic-ad',
+    editingType: 'ads',
+    category: 'products',
+    categoryLabel: { ar: 'إعلان خدمي', en: 'Service Ad' },
+    contentTypes: ['tiktok-ads'],
+    contentTypeLabel: { ar: 'فيديو طبي · إعلان', en: 'Medical Video · Ad' },
+    badge: { ar: 'عمل عميل · عيادة أسنان', en: 'Client Work · Dental Clinic' },
+    note: {
+      ar: 'سكريبت وإعداد، توليد المشاهد، ومونتاج بإضاءة طبية نظيفة.',
+      en: 'Script and setup, AI-generated scenes, and an edit with clean medical lighting.',
+    },
+    title: { ar: 'إعلان عيادة أسنان — فيديو طبي', en: 'Dental Clinic Ad — Medical Video' },
+    client: { ar: 'عيادة أسنان', en: 'Dental clinic' },
+    year: '2026',
+    format: '9:16 Vertical',
+    duration: '0:21',
+    platform: 'Reels · TikTok',
+    video: '/videos/dental-clinic-ad.mp4',
+    videoFileName: 'dental-clinic-ad.mp4',
+    poster: '/images/dental-poster.jpg',
+    externalUrl: 'https://www.behance.net/gallery/256753527/Dental-Clinic-Social-Media-Campaign',
+    externalPlatform: { ar: 'شاهدي على Behance', en: 'Watch on Behance' },
+    imageAlt: {
+      ar: 'لقطة من إعلان عيادة أسنان بإضاءة طبية ناعمة',
+      en: 'Frame from a dental clinic ad with soft medical lighting',
+    },
+    summary: {
+      ar: 'إعلان رأسي لعيادة أسنان: طبيب ومريض في عيادة حديثة، ألوان أبيض وأزرق، وإضاءة طبية ناعمة.',
+      en: 'A vertical dental clinic ad: dentist and patient in a modern clinic, white and blue palette, soft medical lighting.',
+    },
+    challenge: {
+      ar: 'إعلان خدمي يبني ثقة من غير ما يبان إعلان.',
+      en: 'A service ad that builds trust without feeling like an ad.',
+    },
+    execution: {
+      ar: 'لقطات هادية وحركة كاميرا ناعمة وإضاءة طبية نظيفة، مع مساحة لنص الإعلان في الآخر.',
+      en: 'Calm framing, smooth camera movement and clean medical lighting, with space left for the ad copy.',
     },
     serviceKey: 'ai-commercials',
   },
@@ -864,12 +1323,15 @@ export const UI_COPY = {
     },
   },
   portfolio: {
-    kicker: { ar: 'من أحدث أعمالنا', en: 'Selected Video Works' },
-    title: { ar: 'فيديوهات إعلانية مصممة بالذكاء الاصطناعي', en: 'Six AI-crafted commercial video productions.' },
+    kicker: { ar: 'أعمالي', en: 'My Work' },
+    title: { ar: 'نماذج أعمالنا', en: 'Samples of our work' },
     subtitle: {
-      ar: 'أعمال حقيقية لعملائنا ونماذج إعلانية متنوعة صُنعت بالذكاء الاصطناعي — اضغط لتشغيل المعاينة أو اطلب إعلاناً مشابهاً.',
-      en: 'Client campaigns and bespoke AI commercial samples — play each vertical reel or request a similar production.',
+      ar: 'إعلانات منتجات وأكل، إعلانات طبية، أنيميشن 3D، سينمائي، ريلز، ومنيو QR وصفحات هبوط. اضغطي أي نموذج تشوفيه، أو اطلبي شغلاً مشابهاً.',
+      en: 'Product and food ads, clinic ads, 3D animation, cinematic, reels, and QR menus with landing pages. Open any piece, or request similar work.',
     },
+    sectionsLabel: { ar: 'أقسام الأعمال', en: 'Work sections' },
+    watchLabel: { ar: 'شاهد الفيديو', en: 'Watch the video' },
+    worksCount: { ar: 'أعمال', en: 'works' },
     viewDetails: { ar: 'عرض التفاصيل', en: 'View Details' },
     requestSimilar: { ar: 'اطلب مثله', en: 'Request Similar' },
     challengeLabel: { ar: 'الفكرة والهدف', en: 'Concept & Goal' },
