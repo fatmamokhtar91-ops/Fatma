@@ -737,7 +737,7 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     client: { ar: 'نموذج تجريبي', en: 'Sample' },
     year: '2026',
     format: '9:16 Vertical',
-    duration: '0:10',
+    duration: '0:08',
     platform: 'Reels · TikTok',
     video: '/videos/travel-reel-aurelia.mp4',
     videoFileName: 'travel-reel-aurelia.mp4',
