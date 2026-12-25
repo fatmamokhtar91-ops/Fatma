@@ -18,7 +18,7 @@ export const WhatsAppFab: React.FC<WhatsAppFabProps> = ({ lang }) => {
       rel="noreferrer"
       aria-label={label}
       title={label}
-      className="fixed bottom-5 right-5 z-40 inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white shadow-lg transition-transform duration-150 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16A34A]"
+      className="fixed bottom-[4.75rem] right-5 z-40 inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white shadow-lg transition-transform duration-150 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16A34A]"
     >
       <svg
         viewBox="0 0 24 24"

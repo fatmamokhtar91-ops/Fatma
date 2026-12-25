@@ -617,12 +617,12 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ lang, onRequestSim
             <p className="text-[11px] font-bold tracking-[0.18em] text-[#A9822F]">
               {UI_COPY.portfolio.kicker[lang]}
             </p>
-            <h2
+            <h1
               className="mt-1 text-[#121211]"
               style={{ fontSize: 'clamp(2.3rem, 8.4vw, 4.8rem)', fontWeight: 900, letterSpacing: '-0.05em', lineHeight: 1 }}
             >
               {UI_COPY.portfolio.title[lang]}
-            </h2>
+            </h1>
             <p className="mt-2 text-[12px] font-bold text-[#7A5B14]">
               {isRtl ? 'فاطمة عمر · AI Creator' : 'Fatma Omar · AI Creator'}
             </p>
