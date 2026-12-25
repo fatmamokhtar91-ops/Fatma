@@ -480,7 +480,7 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ lang, onRequestSim
       WORK_SECTIONS.map((section: WorkSection) => ({
         section,
         works: PORTFOLIO_WORKS.filter((work) => WORK_SECTION_MAP[work.id] === section.id),
-      })),
+      })).filter((entry) => entry.section.id === 'digital-projects' || entry.works.length > 0),
     [],
   );
 
