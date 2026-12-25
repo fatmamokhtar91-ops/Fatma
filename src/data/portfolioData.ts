@@ -312,8 +312,17 @@ export const WORK_SECTIONS: WorkSection[] = [
     },
   },
   {
-    id: 'animation3d',
+    id: 'tourism',
     number: '05',
+    title: { ar: 'إعلانات شركات السياحة والسفر', en: 'Travel & Tourism Company Ads' },
+    subtitle: {
+      ar: 'شركات سياحة وعمرة: لقطات طيران ووجهات، وإيقاع هادي يبيع الرحلة.',
+      en: 'Travel and Umrah operators: flight and destination shots with a calm rhythm that sells the trip.',
+    },
+  },
+  {
+    id: 'animation3d',
+    number: '06',
     title: { ar: 'أنيميشن 3D وشخصيات', en: '3D Animation & Characters' },
     subtitle: {
       ar: 'سلسلة «ماما ولوكا»: شخصيات ثابتة، حركة، وإضاءة كرتون.',
@@ -322,7 +331,7 @@ export const WORK_SECTIONS: WorkSection[] = [
   },
   {
     id: 'cinematic',
-    number: '06',
+    number: '07',
     title: { ar: 'سينمائي ودراما', en: 'Cinematic & Drama' },
     subtitle: {
       ar: 'مشهد من حلقة «نور اختفت»: ترتيب مشاهد، انتقالات، وتوقيت على الإيقاع.',
@@ -331,20 +340,11 @@ export const WORK_SECTIONS: WorkSection[] = [
   },
   {
     id: 'education',
-    number: '07',
+    number: '08',
     title: { ar: 'تعليمي', en: 'Educational' },
     subtitle: {
       ar: 'أفلام تعليمية درامية لمنصات التعليم: قصة تشرح الفكرة.',
       en: 'Drama-style educational films for learning platforms: a story that explains the idea.',
-    },
-  },
-  {
-    id: 'tourism',
-    number: '08',
-    title: { ar: 'سياحة وسفر', en: 'Tourism & Travel' },
-    subtitle: {
-      ar: 'فنادق وشركات سياحة: مشاهد واسعة وإيقاع هادي يبيع المكان.',
-      en: 'Hotels and travel operators: wide frames and a calm rhythm that sells the place.',
     },
   },
   {
@@ -378,7 +378,8 @@ export const WORK_SECTION_MAP: Record<string, WorkSectionId> = {
   'love-fell-ep10': 'cinematic',
   'tabea-court-film': 'education',
   'reel-hair-tie': 'reels',
-  'reel-travel-sample': 'reels',
+  'reel-travel-sample': 'tourism',
+  'reel-travel-aurelia': 'tourism',
 };
 
 export interface StudioProject {
@@ -717,6 +718,45 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     execution: {
       ar: 'لقطة طيارة في السحاب، انتقال هادي لوجهة ليلية، وجملة واحدة بخط عربي تقيل بلون ذهبي بتظهر وتختفي.',
       en: 'Aircraft in clouds, a calm transition to a night destination, and one line in a heavy gold Arabic face fading in and out.',
+    },
+    serviceKey: 'ai-commercials',
+  },
+  {
+    id: 'reel-travel-aurelia',
+    editingType: 'reels',
+    category: 'reels',
+    categoryLabel: { ar: 'ريلز قصيرة', en: 'Short Reels' },
+    contentTypes: ['short-reels'],
+    contentTypeLabel: { ar: 'ريل · سفر', en: 'Reel · Travel' },
+    badge: { ar: 'نموذج تجريبي', en: 'Sample' },
+    note: {
+      ar: 'نموذج ريل لشركة سفريات: صالة المطار، كابينة الطيارة، والسحاب فوق المسجد الحرام.',
+      en: 'A sample travel reel: the airport hall, the cabin, and clouds over the Grand Mosque.',
+    },
+    title: { ar: 'ريل سفريات — من المطار للحرم', en: 'Travel Reel — Airport to the Haram' },
+    client: { ar: 'نموذج تجريبي', en: 'Sample' },
+    year: '2026',
+    format: '9:16 Vertical',
+    duration: '0:10',
+    platform: 'Reels · TikTok',
+    video: '/videos/travel-reel-aurelia.mp4',
+    videoFileName: 'travel-reel-aurelia.mp4',
+    poster: '/images/aurelia-travel-poster.jpg',
+    imageAlt: {
+      ar: 'كادر من ريل سفر: طيارة فوق السحاب عند الغروب',
+      en: 'Frame from a travel reel: an aircraft above the clouds at sunset',
+    },
+    summary: {
+      ar: 'ريل ١٠ ثواني لسفريات: من صالة المطار للكابينة، وبعدها لقطة جوية فوق المسجد الحرام.',
+      en: 'A ten-second travel reel: from the airport hall to the cabin, then an aerial shot over the Grand Mosque.',
+    },
+    challenge: {
+      ar: 'توصيل إحساس الرحلة الفاخرة في ١٠ ثواني من غير ما اللقطات تبقى إعلان مزدحم.',
+      en: 'Carry a premium travel feel in ten seconds without turning it into a crowded ad.',
+    },
+    execution: {
+      ar: 'لقطات مرتبة من الأوسع للأقرب: الصالة، الكابينة، السحاب، والوجهة — بإيقاع هادي وموسيقى خفيفة.',
+      en: 'Shots ordered from widest to closest: the hall, the cabin, the clouds and the destination, on a calm rhythm.',
     },
     serviceKey: 'ai-commercials',
   },
