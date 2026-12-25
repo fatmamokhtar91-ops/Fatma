@@ -134,7 +134,7 @@ export const STUDIO_INFO = {
 
 export const PROOF_METRICS: { value: string; label: Record<Language, string> }[] = [
   {
-    value: '11',
+    value: '10',
     label: {
       ar: 'عمل في المعرض — إعلانات منتجات وأكل وعقارات وطبي، أنيميشن 3D وسينمائي وتعليمي',
       en: 'works in the gallery — product, food, real estate, clinic, 3D animation, cinematic & educational',
@@ -289,8 +289,8 @@ export const WORK_SECTIONS: WorkSection[] = [
     number: '02',
     title: { ar: 'إعلانات أكل ومطاعم', en: 'AI Food & Restaurant Ads' },
     subtitle: {
-      ar: 'حلويات ومخبوزات: شهية ودفء وقصة في نص دقيقة.',
-      en: 'Desserts and bakery: appetite, warmth and a story in half a minute.',
+      ar: 'مخبوزات ومعجنات: شهية ودفء وقصة في نص دقيقة.',
+      en: 'Bakery and pastry: appetite, warmth and a story in half a minute.',
     },
   },
   {
@@ -370,7 +370,6 @@ export const WORK_SECTIONS: WorkSection[] = [
 export const WORK_SECTION_MAP: Record<string, WorkSectionId> = {
   'wadi-coffee-ad': 'product-ads',
   'luxury-perfume-ad': 'product-ads',
-  'luxury-desserts-ad': 'food-ads',
   'bakery-pastries-ad': 'food-ads',
   'real-estate-ad': 'real-estate',
   'dental-clinic-ad': 'clinic-ads',
@@ -471,48 +470,6 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     execution: {
       ar: 'مشاهد مقربة بتفاصيل التحميص وحركة سينمائية ناعمة وإضاءة دافئة مصممة للعرض الرأسي على منصات التواصل.',
       en: 'Executed macro roasting shots, smooth cinematic camera movement, and warm directional lighting calibrated for vertical social feeds.',
-    },
-    serviceKey: 'ai-commercials',
-  },
-  {
-    id: 'luxury-desserts-ad',
-    editingType: 'ads',
-    category: 'bakery',
-    categoryLabel: { ar: 'مخابز وحلويات', en: 'Bakery & Desserts' },
-    contentTypes: ['tiktok-ads', 'ugc-content'],
-    contentTypeLabel: { ar: 'إعلانات تيك توك · محتوى UGC', en: 'TikTok Ads · UGC Content' },
-    badge: { ar: 'نموذج إعلاني', en: 'Ad Sample' },
-    note: {
-      ar: 'الفكرة والسكريبت، توليد اللقطات، ومونتاج يبرز كل طبقة.',
-      en: 'Concept and script, AI-generated shots, and an edit that shows every layer.',
-    },
-    title: {
-      ar: 'إعلان حلويات فاخرة',
-      en: 'Luxury Desserts Commercial',
-    },
-    client: { ar: 'نموذج إعلاني بالذكاء الاصطناعي', en: 'AI Commercial Sample' },
-    year: '2026',
-    format: '9:16 Vertical',
-    duration: 'AI Ad',
-    platform: 'Reels · TikTok · Snapchat',
-    video: '/videos/video-2.mp4',
-    videoFileName: 'video-2.mp4',
-    poster: workVideo2Desserts,
-    imageAlt: {
-      ar: 'لقطة من إعلان حلويات فاخرة بإضاءة دافئة تبرز قوام الحلوى',
-      en: 'Frame from a luxury desserts commercial with warm lighting highlighting dessert textures',
-    },
-    summary: {
-      ar: 'مشهد دافئ يبرز طبقات الحلوى والسينابون والتفاصيل الشهية بإيقاع يجذب المشاهد.',
-      en: 'Warm cinematic framing highlighting pastry layers, glazes, and immediate appetite appeal.',
-    },
-    challenge: {
-      ar: 'نقل إحساس الملمس الغني والطزاجة في الحلويات الفاخرة عبر شاشة الهاتف بدون تصوير مطبخي مكلف.',
-      en: 'Convey rich texture and freshness for artisanal desserts on mobile screens without costly food-studio overhead.',
-    },
-    execution: {
-      ar: 'إضاءة ذهبية دافئة وزوايا تصوير قريبة مع إيقاع مونتاج سلس يبرز كل طبقة وتفصيلة شهية.',
-      en: 'Crafted warm golden lighting and close-up food motion with smooth pacing that accentuates every layer.',
     },
     serviceKey: 'ai-commercials',
   },
