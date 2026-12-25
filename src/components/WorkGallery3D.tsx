@@ -157,7 +157,7 @@ const STAGE_STYLES = `
 }
 `;
 
-// Her real photo stays sharp; patches of it break into moving pixels on the edge.
+// Her portrait built out of 3D particles, sampled from the real photo.
 const PORTRAIT_SRC = '/images/fatma-portrait.jpg';
 
 const ParticlePortrait: React.FC = () => {
@@ -174,19 +174,24 @@ const ParticlePortrait: React.FC = () => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let width = 0;
     let height = 0;
+    let unit = 1;
+    let cx = 0;
+    let cy = 0;
     let raf = 0;
     let t = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let curX = 0;
+    let curY = 0;
 
-    interface Pixel {
-      hx: number;
-      hy: number;
-      phase: number;
-      speed: number;
-      size: number;
-      color: string;
-      alpha: number;
-    }
-    let pixels: Pixel[] = [];
+    const GRID = 190;
+    const xs: number[] = [];
+    const ys: number[] = [];
+    const zs: number[] = [];
+    const bs: number[] = [];
+    const phases: number[] = [];
+    const colors: string[] = [];
+    let total = 0;
 
     const resize = () => {
       const rect = wrap.getBoundingClientRect();
@@ -196,54 +201,68 @@ const ParticlePortrait: React.FC = () => {
       canvas.width = Math.max(1, Math.round(width * dpr));
       canvas.height = Math.max(1, Math.round(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      unit = Math.min(width, height) * 0.46;
+      cx = width / 2;
+      cy = height / 2;
     };
 
-    const buildPixels = (img: HTMLImageElement) => {
-      const cols = 110;
-      const rows = Math.round(cols * (img.naturalHeight / img.naturalWidth));
+    const build = (img: HTMLImageElement) => {
       const off = document.createElement('canvas');
-      off.width = cols;
-      off.height = rows;
+      off.width = GRID;
+      off.height = GRID;
       const octx = off.getContext('2d');
       if (!octx) return;
-      octx.drawImage(img, 0, 0, cols, rows);
-      const data = octx.getImageData(0, 0, cols, rows).data;
-      const list: Pixel[] = [];
-      for (let y = 0; y < rows; y += 1) {
-        for (let x = 0; x < cols; x += 1) {
-          const fx = x / cols;
-          const fy = y / rows;
-          const edge = Math.max((fx - 0.58) / 0.42, (fy - 0.82) / 0.18);
-          if (edge <= 0.02) continue;
-          if (Math.random() > 0.18 + edge * 0.75) continue;
-          const i4 = (y * cols + x) * 4;
-          const lum = (data[i4] * 0.3 + data[i4 + 1] * 0.59 + data[i4 + 2] * 0.11) / 255;
-          if (lum < 0.1) continue;
-          list.push({
-            hx: fx,
-            hy: fy,
-            phase: Math.random() * Math.PI * 2,
-            speed: 0.4 + Math.random() * 0.9,
-            size: 1.4 + lum * 2.4,
-            color: 'rgba(' + Math.round(206 + lum * 49) + ',' + Math.round(166 + lum * 60) + ',' + Math.round(70 + lum * 80) + ',',
-            alpha: 0.45 + lum * 0.5,
-          });
+      octx.drawImage(img, 0, 0, GRID, GRID);
+      const data = octx.getImageData(0, 0, GRID, GRID).data;
+      for (let y = 0; y < GRID; y += 1) {
+        for (let x = 0; x < GRID; x += 1) {
+          const i4 = (y * GRID + x) * 4;
+          const r = data[i4];
+          const g = data[i4 + 1];
+          const b = data[i4 + 2];
+          const lum = (r * 0.3 + g * 0.59 + b * 0.11) / 255;
+          if (lum < 0.17) continue;
+          xs.push((x / (GRID - 1) - 0.5) * 2);
+          ys.push((y / (GRID - 1) - 0.5) * 2);
+          bs.push(lum);
+          zs.push(lum * 0.42 + Math.random() * 0.1 - 0.2);
+          phases.push(Math.random() * Math.PI * 2);
+          colors.push(
+            'rgba(' + Math.round(r * 0.62 + 190 * 0.38) + ',' + Math.round(g * 0.62 + 155 * 0.38) + ',' + Math.round(b * 0.62 + 70 * 0.38) + ','
+          );
         }
       }
-      pixels = list;
+      total = xs.length;
     };
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
-      for (let i = 0; i < pixels.length; i += 1) {
-        const px = pixels[i];
-        const wave = Math.sin(t * 0.0011 * px.speed + px.phase);
-        const drift = 1.1 + (px.hx + px.hy - 1) * 3.2;
-        const x = px.hx * width + wave * drift;
-        const y = px.hy * height + Math.cos(t * 0.0009 * px.speed + px.phase) * drift;
-        const fade = 0.35 + 0.65 * Math.abs(Math.sin(t * 0.0008 * px.speed + px.phase));
-        ctx.fillStyle = px.color + (px.alpha * fade).toFixed(3) + ')';
-        ctx.fillRect(x, y, px.size, px.size);
+      curX += (targetX - curX) * 0.07;
+      curY += (targetY - curY) * 0.07;
+      const idle = reduceMotion ? 0 : Math.sin(t * 0.00042) * 0.2;
+      const rotY = curX + idle;
+      const rotX = curY * 0.6;
+      const cosY = Math.cos(rotY);
+      const sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX);
+      const sinX = Math.sin(rotX);
+      for (let i = 0; i < total; i += 1) {
+        const b = bs[i];
+        const drift = reduceMotion ? 0 : Math.sin(t * 0.0011 + phases[i]) * 0.006;
+        const x0 = xs[i];
+        const y0 = ys[i] + drift;
+        const z0 = zs[i];
+        const x1 = x0 * cosY + z0 * sinY;
+        const z1 = -x0 * sinY + z0 * cosY;
+        const y1 = y0 * cosX - z1 * sinX;
+        const z2 = y0 * sinX + z1 * cosX;
+        const persp = 1.7 / (1.7 + z2 * 0.55);
+        const sx = cx + x1 * unit * persp;
+        const sy = cy + y1 * unit * persp;
+        const alpha = Math.min(0.98, (0.34 + b * 0.66) * persp);
+        const size = (0.85 + b * 1.5) * persp;
+        ctx.fillStyle = colors[i] + alpha.toFixed(3) + ')';
+        ctx.fillRect(sx, sy, size, size);
       }
     };
 
@@ -255,31 +274,45 @@ const ParticlePortrait: React.FC = () => {
       raf = window.requestAnimationFrame(loop);
     };
 
-    const img = new Image();
-    img.src = PORTRAIT_SRC;
-    img.onload = () => {
-      resize();
-      buildPixels(img);
-      draw();
-      if (!reduceMotion) raf = window.requestAnimationFrame(loop);
+    const onMove = (event: PointerEvent) => {
+      const rect = wrap.getBoundingClientRect();
+      targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 0.5;
+      targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 0.3;
     };
-
+    const onLeave = () => {
+      targetX = 0;
+      targetY = 0;
+    };
     const onResize = () => {
       resize();
       draw();
     };
+
+    const img = new Image();
+    img.src = PORTRAIT_SRC;
+    img.onload = () => {
+      resize();
+      build(img);
+      draw();
+      if (!reduceMotion) raf = window.requestAnimationFrame(loop);
+    };
+
+    wrap.addEventListener('pointermove', onMove);
+    wrap.addEventListener('pointerleave', onLeave);
     window.addEventListener('resize', onResize);
     return () => {
       window.cancelAnimationFrame(raf);
+      wrap.removeEventListener('pointermove', onMove);
+      wrap.removeEventListener('pointerleave', onLeave);
       window.removeEventListener('resize', onResize);
     };
   }, []);
 
   return (
     <div ref={wrapRef} className="wg3d-portrait">
-      <img src={PORTRAIT_SRC} alt="Fatma Omar" className="wg3d-portrait-img" />
       <span className="wg3d-portrait-glow" aria-hidden="true" />
       <canvas ref={canvasRef} className="wg3d-particle" aria-hidden="true" />
+      <img src={PORTRAIT_SRC} alt="Fatma Omar" className="sr-only" />
     </div>
   );
 };
