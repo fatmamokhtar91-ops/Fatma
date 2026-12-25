@@ -7,7 +7,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
  * the bot button on the right. One sprite, CSS transforms only.
  */
 
-const MASCOT_SIZE = 56;
+const MASCOT_SIZE = 96;
 const LEFT_PAD = 8;
 
 const LINES = [
@@ -77,7 +77,7 @@ const Mascot: React.FC = () => {
   // Stroll back and forth along the bottom edge, clear of the bot on the right.
   useEffect(() => {
     const measure = () => {
-      const max = Math.min(window.innerWidth * 0.5 - MASCOT_SIZE, window.innerWidth - 150);
+      const max = Math.min(window.innerWidth * 0.46 - MASCOT_SIZE, window.innerWidth - 170);
       walkMax.current = Math.max(24, max - LEFT_PAD);
     };
     measure();
@@ -204,12 +204,13 @@ const Mascot: React.FC = () => {
           height:${MASCOT_SIZE}px;
           width:auto;
           transform-origin:50% 92%;
-          animation:mascot-bob .52s ease-in-out infinite;
+          animation:mascot-bob .58s ease-in-out infinite;
         }
         .mascot-btn[data-hi="true"] .mascot-sprite{animation:mascot-hop .6s ease}
         @keyframes mascot-bob{
-          0%,100%{transform:translateY(0) rotate(-2deg)}
-          50%{transform:translateY(-3px) rotate(2deg)}
+          0%,100%{transform:translateY(0) scaleY(.97) rotate(-1.5deg)}
+          45%{transform:translateY(-8px) scaleY(1.03) rotate(1.5deg)}
+          62%{transform:translateY(-5px) scaleY(1) rotate(0deg)}
         }
         @keyframes mascot-hop{
           0%,100%{transform:translateY(0) scale(1)}
@@ -224,7 +225,7 @@ const Mascot: React.FC = () => {
           border:1px solid #C5A048;
           background:#FBF6E9;
           color:#7A5B14;
-          font-size:11px;
+          font-size:12px;
           font-weight:700;
           line-height:1;
           padding:7px 11px;
