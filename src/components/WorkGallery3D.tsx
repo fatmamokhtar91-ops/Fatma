@@ -132,7 +132,7 @@ const STAGE_STYLES = `
 .wg3d-portrait{position:relative;aspect-ratio:1/1;width:100%;overflow:hidden;border-radius:22px;touch-action:pan-y;background:#F7F3EA}
 .wg3d-portrait-img{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
-  opacity:.62;filter:saturate(1.05) contrast(1.02);
+  opacity:1;
 }
 .wg3d-portrait-glow{
   position:absolute;left:50%;top:52%;width:86%;aspect-ratio:1;transform:translate(-50%,-50%);
@@ -183,14 +183,28 @@ const ParticlePortrait: React.FC = () => {
     let curX = 0;
     let curY = 0;
 
-    const GRID = 190;
-    const xs: number[] = [];
-    const ys: number[] = [];
-    const zs: number[] = [];
-    const bs: number[] = [];
-    const phases: number[] = [];
-    const colors: string[] = [];
-    let total = 0;
+    const GRID = 200;
+    const PATCHES: [number, number, number, number][] = [
+      [0.04, 0.26, 0.24, 0.46],
+      [0.69, 0.13, 0.89, 0.33],
+      [0.09, 0.60, 0.27, 0.80],
+    ];
+    interface Cell {
+      cx: number;
+      cy: number;
+      color: string;
+      phase: number;
+      speed: number;
+      size: number;
+    }
+    interface Patch {
+      x0: number;
+      y0: number;
+      x1: number;
+      y1: number;
+      cells: Cell[];
+    }
+    let patches: Patch[] = [];
 
     const resize = () => {
       const rect = wrap.getBoundingClientRect();
@@ -200,9 +214,9 @@ const ParticlePortrait: React.FC = () => {
       canvas.width = Math.max(1, Math.round(width * dpr));
       canvas.height = Math.max(1, Math.round(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      unit = Math.min(width, height) * 0.46;
       cx = width / 2;
       cy = height / 2;
+      unit = Math.min(width, height) * 0.46;
     };
 
     const build = (img: HTMLImageElement) => {
@@ -213,55 +227,58 @@ const ParticlePortrait: React.FC = () => {
       if (!octx) return;
       octx.drawImage(img, 0, 0, GRID, GRID);
       const data = octx.getImageData(0, 0, GRID, GRID).data;
-      for (let y = 0; y < GRID; y += 1) {
-        for (let x = 0; x < GRID; x += 1) {
-          const i4 = (y * GRID + x) * 4;
-          const r = data[i4];
-          const g = data[i4 + 1];
-          const b = data[i4 + 2];
-          const lum = (r * 0.3 + g * 0.59 + b * 0.11) / 255;
-          if (lum < 0.22) continue;
-          xs.push((x / (GRID - 1) - 0.5) * 2);
-          ys.push((y / (GRID - 1) - 0.5) * 2);
-          bs.push(lum);
-          zs.push(lum * 0.42 + Math.random() * 0.1 - 0.2);
-          phases.push(Math.random() * Math.PI * 2);
-          colors.push(
-            'rgba(' + Math.round(r * 0.62 + 190 * 0.38) + ',' + Math.round(g * 0.62 + 155 * 0.38) + ',' + Math.round(b * 0.62 + 70 * 0.38) + ','
-          );
+      patches = PATCHES.map(([x0, y0, x1, y1]) => {
+        const cells: Cell[] = [];
+        const px0 = Math.round(x0 * GRID);
+        const px1 = Math.round(x1 * GRID);
+        const py0 = Math.round(y0 * GRID);
+        const py1 = Math.round(y1 * GRID);
+        for (let y = py0; y < py1; y += 2) {
+          for (let x = px0; x < px1; x += 2) {
+            const i4 = (y * GRID + x) * 4;
+            const r = data[i4];
+            const g = data[i4 + 1];
+            const b = data[i4 + 2];
+            const lum = (r * 0.3 + g * 0.59 + b * 0.11) / 255;
+            cells.push({
+              cx: x / GRID,
+              cy: y / GRID,
+              color: 'rgb(' + r + ',' + g + ',' + b + ')',
+              phase: Math.random() * Math.PI * 2,
+              speed: 0.5 + Math.random() * 1.1,
+              size: 1.6 + lum * 1.4,
+            });
+          }
         }
-      }
-      total = xs.length;
+        return { x0, y0, x1, y1, cells };
+      });
     };
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
-      curX += (targetX - curX) * 0.07;
-      curY += (targetY - curY) * 0.07;
-      const idle = reduceMotion ? 0 : Math.sin(t * 0.00042) * 0.2;
-      const rotY = curX + idle;
-      const rotX = curY * 0.6;
-      const cosY = Math.cos(rotY);
-      const sinY = Math.sin(rotY);
-      const cosX = Math.cos(rotX);
-      const sinX = Math.sin(rotX);
-      for (let i = 0; i < total; i += 1) {
-        const b = bs[i];
-        const drift = reduceMotion ? 0 : Math.sin(t * 0.0011 + phases[i]) * 0.006;
-        const x0 = xs[i];
-        const y0 = ys[i] + drift;
-        const z0 = zs[i];
-        const x1 = x0 * cosY + z0 * sinY;
-        const z1 = -x0 * sinY + z0 * cosY;
-        const y1 = y0 * cosX - z1 * sinX;
-        const z2 = y0 * sinX + z1 * cosX;
-        const persp = 1.7 / (1.7 + z2 * 0.55);
-        const sx = cx + x1 * unit * persp;
-        const sy = cy + y1 * unit * persp;
-        const alpha = Math.min(0.95, (0.22 + b * 0.72) * persp);
-        const size = (0.7 + b * 1.25) * persp;
-        ctx.fillStyle = colors[i] + alpha.toFixed(3) + ')';
-        ctx.fillRect(sx, sy, size, size);
+      for (let p = 0; p < patches.length; p += 1) {
+        const patch = patches[p];
+        const px = patch.x0 * width;
+        const py = patch.y0 * height;
+        const pw = (patch.x1 - patch.x0) * width;
+        const ph = (patch.y1 - patch.y0) * height;
+        // the patch area is eaten away, then rebuilt out of drifting blocks
+        const eat = reduceMotion ? 0.82 : 0.7 + Math.sin(t * 0.0006 + p) * 0.16;
+        ctx.fillStyle = 'rgba(247,243,234,' + eat.toFixed(2) + ')';
+        ctx.fillRect(px, py, pw, ph);
+        for (let i = 0; i < patch.cells.length; i += 1) {
+          const cell = patch.cells[i];
+          const wave = Math.sin(t * 0.0012 * cell.speed + cell.phase);
+          const wave2 = Math.cos(t * 0.0009 * cell.speed + cell.phase);
+          const spread = reduceMotion ? 0 : 7;
+          const x = cell.cx * width + wave * spread;
+          const y = cell.cy * height + wave2 * spread;
+          const alpha = reduceMotion ? 0.85 : 0.25 + 0.75 * Math.abs(Math.sin(t * 0.0011 * cell.speed + cell.phase));
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = cell.color;
+          ctx.fillRect(x, y, cell.size, cell.size);
+        }
+        ctx.globalAlpha = 1;
       }
     };
 
