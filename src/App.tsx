@@ -10,6 +10,7 @@ import { ServicesSection } from './components/ServicesSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { TrustedBySection } from './components/TrustedBySection';
 import { WhatsAppFab } from './components/WhatsAppFab';
+import AssistantBot from './components/AssistantBot';
 import { Language, SERVICES } from './data/portfolioData';
 
 export default function App() {
@@ -100,6 +101,7 @@ export default function App() {
       <Footer lang={lang} onToggleLang={handleToggleLang} />
 
       <WhatsAppFab lang={lang} />
+      <AssistantBot lang={lang} />
     </div>
   );
 }
