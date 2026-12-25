@@ -190,7 +190,7 @@ html{scroll-behavior:smooth}
 `;
 
 // Her portrait built out of 3D particles, sampled from the real photo.
-const PORTRAIT_SRC = '/images/fatma-portrait-circle.jpg';
+const PORTRAIT_SRC = '/images/fatma-portrait-zoom.jpg';
 
 const ParticlePortrait: React.FC = () => {
   const wrapRef = useRef<HTMLDivElement>(null);
