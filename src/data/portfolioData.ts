@@ -681,7 +681,7 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     serviceKey: 'ai-commercials',
   },
   {
-    id: 'reel-travel-qureish',
+    id: 'reel-travel-sample',
     editingType: 'reels',
     category: 'reels',
     categoryLabel: { ar: 'ريلز قصيرة', en: 'Short Reels' },
