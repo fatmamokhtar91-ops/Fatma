@@ -12,6 +12,7 @@ import {
   WorkSection,
   WorkSectionId,
 } from '../data/portfolioData';
+import { AnimatePresence, motion } from 'motion/react';
 import { Reveal } from './Reveal';
 
 interface WorkGallery3DProps {
@@ -27,6 +28,18 @@ const STAGE_STYLES = `
   min-height:calc(100vh - 90px);
   min-height:calc(100svh - 90px);
   padding:4px 0 10px;
+}
+.wg3d-card-link{
+  transition:transform .18s cubic-bezier(.16,1,.3,1),filter .18s ease;
+  will-change:transform;
+}
+.wg3d-card-link:active{transform:scale(.975);filter:brightness(1.04)}
+.wg3d-chip{transition:transform .16s cubic-bezier(.16,1,.3,1)}
+.wg3d-chip:active{transform:scale(.95)}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .wg3d-card-link:active,.wg3d-chip:active{transform:none}
 }
 .wg3d-hero-card{
   width:100%;
@@ -741,15 +754,25 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ lang, onRequestSim
       </div>
 
       {/* Lightbox */}
+      <AnimatePresence>
       {activeWork ? (
-        <div
+        <motion.div
+          key="lightbox"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2, ease: 'easeOut' }}
           className="fixed inset-0 z-[120] flex items-start justify-center overflow-y-auto bg-black/88 p-4 py-8 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-label={activeWork.title[lang]}
           onClick={() => setActiveWork(null)}
         >
-          <div
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.97, y: 10 }}
+            transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
             className="relative w-full max-w-[420px]"
             onClick={(event) => event.stopPropagation()}
           >
@@ -815,9 +838,10 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ lang, onRequestSim
                 </button>
               </div>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       ) : null}
+      </AnimatePresence>
     </section>
   );
 };
