@@ -10,6 +10,7 @@ import { TestimonialsSection } from './components/TestimonialsSection';
 import { TrustedBySection } from './components/TrustedBySection';
 import { WhatsAppFab } from './components/WhatsAppFab';
 import AssistantBot from './components/AssistantBot';
+import Mascot from './components/Mascot';
 import { Language, SERVICES } from './data/portfolioData';
 
 export default function App() {
@@ -95,6 +96,7 @@ export default function App() {
 
       <WhatsAppFab lang={lang} />
       <AssistantBot lang={lang} />
+      <Mascot />
     </div>
   );
 }
