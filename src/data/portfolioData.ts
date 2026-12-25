@@ -134,7 +134,7 @@ export const STUDIO_INFO = {
 
 export const PROOF_METRICS: { value: string; label: Record<Language, string> }[] = [
   {
-    value: '13',
+    value: '11',
     label: {
       ar: 'عمل في المعرض — إعلانات منتجات وأكل وعقارات وطبي، أنيميشن 3D وسينمائي وتعليمي',
       en: 'works in the gallery — product, food, real estate, clinic, 3D animation, cinematic & educational',
@@ -368,8 +368,6 @@ export const WORK_SECTION_MAP: Record<string, WorkSectionId> = {
   'ml-mahshi-war': 'animation3d',
   'love-fell-ep10': 'cinematic',
   'tabea-court-film': 'education',
-  'reel-payoff-cut': 'reels',
-  'reel-next-episode-teaser': 'reels',
   'reel-hair-tie': 'reels',
 };
 
@@ -671,88 +669,6 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     execution: {
       ar: 'اختيار اللقطات اللي فيها ردود فعل، وقطع على اللحظة الكوميدية، وإضاءة مطبخ دافئة.',
       en: 'Selecting reaction shots, cutting on the comedic beat, and warm kitchen lighting.',
-    },
-    serviceKey: 'ai-commercials',
-  },
-  {
-    id: 'reel-payoff-cut',
-    editingType: 'reels',
-    category: 'reels',
-    categoryLabel: { ar: 'ريلز قصيرة', en: 'Short Reels' },
-    contentTypes: ['short-reels'],
-    contentTypeLabel: { ar: 'ريل · قطع سريع', en: 'Reel · Fast Cut' },
-    badge: { ar: 'ريل قصير', en: 'Short Reel' },
-    note: {
-      ar: 'اختيار اللقطة الافتتاحية، تقصير المشاهد، والقطع على الصوت.',
-      en: 'Picking the opening shot, trimming the scenes, and cutting on the sound.',
-    },
-    title: { ar: 'القفلة اللي هتصدمك', en: 'The Payoff You Won\'t See Coming' },
-    client: { ar: 'محتوى سلسلتي', en: 'My series content' },
-    year: '2026',
-    format: '9:16 Vertical',
-    duration: 'Short',
-    platform: 'YouTube Shorts',
-    video: '',
-    videoFileName: '',
-    poster: 'https://i.ytimg.com/vi/slfYTozKzuA/oar2.jpg',
-    externalUrl: 'https://youtube.com/shorts/slfYTozKzuA',
-    externalPlatform: { ar: 'شاهد على يوتيوب', en: 'Watch on YouTube' },
-    imageAlt: {
-      ar: 'لقطة من ريل قصير بعنوان القفلة اللي هتصدمك',
-      en: 'Frame from the short reel "The Payoff"',
-    },
-    summary: {
-      ar: 'ريل مبني على القفلة: هوك من أول ثانية، تصعيد سريع، وقطع في اللحظة الصح.',
-      en: 'A payoff-driven reel: hook in the first second, quick build, and a cut on the right beat.',
-    },
-    challenge: {
-      ar: 'شد المشاهد في أول ثانية والحفاظ عليه لحد القفلة.',
-      en: 'Grab the viewer in the first second and hold them to the payoff.',
-    },
-    execution: {
-      ar: 'اختيار أقوى لقطة كافتتاحية، تقصير المشاهد، وقطع على الصوت.',
-      en: 'Picking the strongest frame to open, trimming scenes short, and cutting on the sound.',
-    },
-    serviceKey: 'ai-commercials',
-  },
-  {
-    id: 'reel-next-episode-teaser',
-    editingType: 'reels',
-    category: 'reels',
-    categoryLabel: { ar: 'ريلز قصيرة', en: 'Short Reels' },
-    contentTypes: ['short-reels'],
-    contentTypeLabel: { ar: 'ريل · تيزر', en: 'Reel · Teaser' },
-    badge: { ar: 'ريل قصير', en: 'Short Reel' },
-    note: {
-      ar: 'لقطات سريعة، مؤثر صوتي واحد، ونص قصير في الآخر.',
-      en: 'Fast cuts, one sound effect, and a short line at the end.',
-    },
-    title: { ar: 'تيزر الحلقة القادمة', en: 'Next Episode Teaser' },
-    client: { ar: 'محتوى سلسلتي', en: 'My series content' },
-    year: '2026',
-    format: '9:16 Vertical',
-    duration: 'Short',
-    platform: 'YouTube Shorts',
-    video: '',
-    videoFileName: '',
-    poster: 'https://i.ytimg.com/vi/XVWslM2u_Fo/oar2.jpg',
-    externalUrl: 'https://youtube.com/shorts/XVWslM2u_Fo',
-    externalPlatform: { ar: 'شاهد على يوتيوب', en: 'Watch on YouTube' },
-    imageAlt: {
-      ar: 'لقطة من تيزر الحلقة القادمة',
-      en: 'Frame from the next-episode teaser',
-    },
-    summary: {
-      ar: 'تيزر تشويقي: لقطات سريعة من الحلقة الجاية، صوت واحد، وقفلة بتسيب سؤال.',
-      en: 'A teaser: quick frames from the next episode, one sound bed, and an ending that leaves a question.',
-    },
-    challenge: {
-      ar: 'تشويق من غير حرق أحداث الحلقة.',
-      en: 'Tease without spoiling the episode.',
-    },
-    execution: {
-      ar: 'لقطات مختارة بسرعة، مؤثر صوتي واحد، ونص قصير في الآخر.',
-      en: 'Fast selected frames, one sound hit, and a short closing line.',
     },
     serviceKey: 'ai-commercials',
   },
