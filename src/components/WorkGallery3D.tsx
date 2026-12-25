@@ -233,8 +233,8 @@ const ParticlePortrait: React.FC = () => {
         const px1 = Math.round(x1 * GRID);
         const py0 = Math.round(y0 * GRID);
         const py1 = Math.round(y1 * GRID);
-        for (let y = py0; y < py1; y += 2) {
-          for (let x = px0; x < px1; x += 2) {
+        for (let y = py0; y < py1; y += 1) {
+          for (let x = px0; x < px1; x += 1) {
             const i4 = (y * GRID + x) * 4;
             const r = data[i4];
             const g = data[i4 + 1];
@@ -246,7 +246,7 @@ const ParticlePortrait: React.FC = () => {
               color: 'rgb(' + r + ',' + g + ',' + b + ')',
               phase: Math.random() * Math.PI * 2,
               speed: 0.5 + Math.random() * 1.1,
-              size: 1.6 + lum * 1.4,
+              size: 2.0 + lum * 1.6,
             });
           }
         }
@@ -263,9 +263,12 @@ const ParticlePortrait: React.FC = () => {
         const pw = (patch.x1 - patch.x0) * width;
         const ph = (patch.y1 - patch.y0) * height;
         // the patch area is eaten away, then rebuilt out of drifting blocks
-        const eat = reduceMotion ? 0.82 : 0.7 + Math.sin(t * 0.0006 + p) * 0.16;
-        ctx.fillStyle = 'rgba(247,243,234,' + eat.toFixed(2) + ')';
-        ctx.fillRect(px, py, pw, ph);
+        const eat = reduceMotion ? 0.55 : 0.42 + Math.sin(t * 0.0006 + p) * 0.12;
+        const grad = ctx.createRadialGradient(px + pw / 2, py + ph / 2, Math.min(pw, ph) * 0.1, px + pw / 2, py + ph / 2, Math.max(pw, ph) * 0.62);
+        grad.addColorStop(0, 'rgba(250,248,244,' + eat.toFixed(2) + ')');
+        grad.addColorStop(1, 'rgba(250,248,244,0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(px - pw * 0.15, py - ph * 0.15, pw * 1.3, ph * 1.3);
         for (let i = 0; i < patch.cells.length; i += 1) {
           const cell = patch.cells[i];
           const wave = Math.sin(t * 0.0012 * cell.speed + cell.phase);
@@ -372,13 +375,6 @@ const TiltCard: React.FC<{ className?: string; children: React.ReactNode }> = ({
 };
 
 // The type of ad, shown as a small label on every card.
-// Preview only: ?hero=a|b|c picks a hero layout so she can compare.
-const HERO_VARIANT: 'a' | 'b' | 'c' = (() => {
-  if (typeof window === 'undefined') return 'b';
-  const value = new URLSearchParams(window.location.search).get('hero');
-  return value === 'a' || value === 'c' ? value : 'b';
-})();
-
 const SECTION_AD_TYPE: Record<WorkSectionId, Record<Language, string>> = {
   'product-ads': { ar: 'إعلان منتج', en: 'Product Ad' },
   'food-ads': { ar: 'إعلان أكل', en: 'Food Ad' },
@@ -576,78 +572,26 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ lang, onRequestSim
           </span>
         </div>
 
-        {HERO_VARIANT === 'a' ? (
-          <div className="relative mt-4 overflow-hidden rounded-3xl border border-[#E6E1D6] bg-[#FAF8F4]">
-            <div className="relative aspect-[4/5] w-full sm:aspect-[16/11]">
-              <ParticlePortrait />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#FAF8F4] via-[#FAF8F4]/85 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
-                <p className="text-[11px] font-bold tracking-[0.18em] text-[#A9822F]">
-                  {UI_COPY.portfolio.kicker[lang]}
-                </p>
-                <h2
-                  className="mt-1 text-[#121211]"
-                  style={{ fontSize: 'clamp(2.3rem, 8.4vw, 4.8rem)', fontWeight: 900, letterSpacing: '-0.05em', lineHeight: 1 }}
-                >
-                  {UI_COPY.portfolio.title[lang]}
-                </h2>
-                <p className="mt-1.5 text-[12px] font-bold text-[#7A5B14]">
-                  {isRtl ? 'فاطمة عمر · AI Creator' : 'Fatma Omar · AI Creator'}
-                </p>
-              </div>
-            </div>
-          </div>
-        ) : null}
-
-        {HERO_VARIANT === 'b' ? (
-          <div className="mt-4 grid grid-cols-12 items-start gap-x-4 gap-y-3 sm:gap-x-6">
-            <div className="col-span-7 lg:col-span-6">
-              <p className="text-[11px] font-bold tracking-[0.16em] text-[#A9822F]">
+        <div className="relative mt-4 overflow-hidden rounded-3xl border border-[#E6E1D6] bg-[#FAF8F4]">
+          <div className="relative aspect-[4/5] w-full sm:aspect-[16/11]">
+            <ParticlePortrait />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#FAF8F4] via-[#FAF8F4]/85 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
+              <p className="text-[11px] font-bold tracking-[0.18em] text-[#A9822F]">
                 {UI_COPY.portfolio.kicker[lang]}
               </p>
               <h2
-                className="mt-2 text-[#121211]"
-                style={{ fontSize: 'clamp(1.7rem, 5.8vw, 3.8rem)', fontWeight: 900, letterSpacing: '-0.045em', lineHeight: 1.05 }}
+                className="mt-1 text-[#121211]"
+                style={{ fontSize: 'clamp(2.3rem, 8.4vw, 4.8rem)', fontWeight: 900, letterSpacing: '-0.05em', lineHeight: 1 }}
               >
                 {UI_COPY.portfolio.title[lang]}
               </h2>
-              <span className="wg3d-rule" aria-hidden="true" />
-              <p className="mt-3 text-[12px] font-bold leading-[1.9] text-[#7A5B14] sm:text-[13.5px]">
-                {isRtl ? 'فاطمة عمر · AI Creator' : 'Fatma Omar · AI Creator'}
-              </p>
-            </div>
-            <div className="col-span-5 lg:col-span-4 lg:col-start-9">
-              <ParticlePortrait />
-              <p className="mt-2 text-center text-[9px] font-bold tracking-[0.18em] text-[#8A8578] sm:text-[10.5px]">
-                FATMA OMAR · AI CREATOR
-              </p>
-            </div>
-          </div>
-        ) : null}
-
-        {HERO_VARIANT === 'c' ? (
-          <div className="mt-4">
-            <p className="text-[11px] font-bold tracking-[0.18em] text-[#A9822F]">
-              {UI_COPY.portfolio.kicker[lang]}
-            </p>
-            <h2
-              className="mt-1 text-[#121211]"
-              style={{ fontSize: 'clamp(2.4rem, 10vw, 5.4rem)', fontWeight: 900, letterSpacing: '-0.055em', lineHeight: 0.95 }}
-            >
-              {UI_COPY.portfolio.title[lang]}
-            </h2>
-            <div className="mt-3 flex items-end gap-4">
-              <div className="w-[38%] max-w-[190px] [perspective:900px]">
-                <div className="rounded-2xl border border-[#E6E1D6] bg-white p-1.5 shadow-[0_28px_50px_-26px_rgba(18,18,17,.5)] [transform:rotateY(-14deg)_rotateZ(-3deg)]">
-                  <ParticlePortrait />
-                </div>
-              </div>
-              <p className="flex-1 pb-2 text-[12px] font-bold leading-[1.9] text-[#7A5B14] sm:text-[13.5px]">
+              <p className="mt-1.5 text-[12px] font-bold text-[#7A5B14]">
                 {isRtl ? 'فاطمة عمر · AI Creator' : 'Fatma Omar · AI Creator'}
               </p>
             </div>
           </div>
-        ) : null}
+        </div>
 
         {/* Stats */}
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-[#E6E1D6] py-3.5 text-xs text-[#52504B]">
