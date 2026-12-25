@@ -21,31 +21,34 @@ interface WorkGallery3DProps {
 const STAGE_STYLES = `
 .wg3d-stage{
   position:relative;
+  border-top:1px solid #E6E1D6;
+  border-bottom:1px solid #E6E1D6;
   background:
-    radial-gradient(1100px 520px at 50% -12%, rgba(223,185,98,.20), transparent 62%),
-    radial-gradient(760px 420px at 88% 8%, rgba(197,160,72,.12), transparent 65%),
-    linear-gradient(180deg,#080807 0%,#0B0B0A 18%,#121110 55%,#0A0A09 100%);
-  background-color:#0A0A09;
+    radial-gradient(880px 420px at 50% -12%, rgba(223,185,98,.22), transparent 66%),
+    radial-gradient(700px 380px at 92% 4%, rgba(197,160,72,.12), transparent 68%),
+    linear-gradient(180deg,#FAF8F4 0%,#F7F3EA 48%,#FAF8F4 100%);
+  background-color:#FAF8F4;
 }
 .wg3d-grid{
-  position:absolute;inset:0;pointer-events:none;opacity:.55;
+  position:absolute;inset:0;pointer-events:none;opacity:.6;
   background-image:
-    linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    linear-gradient(rgba(18,18,17,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(18,18,17,.045) 1px,transparent 1px);
   background-size:58px 58px;
-  -webkit-mask-image:radial-gradient(75% 55% at 50% 0%,#000 0%,transparent 78%);
-  mask-image:radial-gradient(75% 55% at 50% 0%,#000 0%,transparent 78%);
+  -webkit-mask-image:radial-gradient(78% 58% at 50% 0%,#000 0%,transparent 80%);
+  mask-image:radial-gradient(78% 58% at 50% 0%,#000 0%,transparent 80%);
 }
 .wg3d-rail{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:2px}
 .wg3d-rail::-webkit-scrollbar{display:none}
 .wg3d-chip{
   flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
-  padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);
-  background:rgba(255,255,255,.04);color:#D8D2C4;font-size:12px;font-weight:600;line-height:1.4;
-  text-decoration:none;transition:border-color .25s ease,color .25s ease,background .25s ease;
+  padding:7px 12px;border-radius:999px;border:1px solid #E6E1D6;
+  background:#FFFFFF;color:#52504B;font-size:12px;font-weight:600;line-height:1.4;
+  text-decoration:none;box-shadow:0 1px 2px rgba(18,18,17,.04);
+  transition:border-color .25s ease,color .25s ease,background .25s ease,box-shadow .25s ease;
 }
-.wg3d-chip:hover{border-color:rgba(223,185,98,.65);color:#F4E6C2;background:rgba(223,185,98,.10)}
-.wg3d-chip b{font-family:var(--font-mono);font-weight:500;color:#DFB962;font-size:11px}
+.wg3d-chip:hover{border-color:#C5A048;color:#121211;background:#FBF6EA;box-shadow:0 6px 16px -10px rgba(18,18,17,.35)}
+.wg3d-chip b{font-family:var(--font-mono);font-weight:500;color:#A9822F;font-size:11px}
 .wg3d-persp{perspective:1200px}
 .wg3d-tilt{
   transform-style:preserve-3d;
@@ -54,12 +57,12 @@ const STAGE_STYLES = `
   will-change:transform;
 }
 .wg3d-tilt:hover{
-  box-shadow:0 34px 60px -28px rgba(0,0,0,.95), 0 0 0 1px rgba(223,185,98,.35), 0 0 44px -12px rgba(223,185,98,.28);
-  border-color:rgba(223,185,98,.42);
+  box-shadow:0 30px 54px -26px rgba(18,18,17,.45), 0 0 0 1px rgba(197,160,72,.55), 0 0 40px -14px rgba(223,185,98,.35);
+  border-color:#C5A048;
 }
 .wg3d-shine{
   position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease;
-  background:radial-gradient(300px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.20),transparent 62%);
+  background:radial-gradient(300px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.55),transparent 62%);
 }
 .wg3d-tilt:hover .wg3d-shine{opacity:1}
 .wg3d-cluster{position:relative;height:210px}
@@ -67,16 +70,16 @@ const STAGE_STYLES = `
 @media(min-width:1024px){.wg3d-cluster{height:340px}}
 .wg3d-plate{
   position:absolute;top:50%;left:50%;width:112px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;
-  border:1px solid rgba(255,255,255,.16);background:#141413;
-  box-shadow:0 26px 46px -20px rgba(0,0,0,.95), 0 0 0 1px rgba(0,0,0,.4);
+  border:1px solid #E6E1D6;background:#FFFFFF;
+  box-shadow:0 24px 44px -22px rgba(18,18,17,.5), 0 2px 6px rgba(18,18,17,.06);
   transition:transform .5s cubic-bezier(.16,1,.3,1);
 }
 @media(min-width:640px){.wg3d-plate{width:132px}}
 @media(min-width:1024px){.wg3d-plate{width:122px}}
 .wg3d-plate img{width:100%;height:100%;object-fit:cover;display:block}
-.wg3d-plate--l{transform:translate(-50%,-50%) translateX(-84px) rotateY(24deg) rotateZ(-6deg) translateZ(-40px);opacity:.85}
+.wg3d-plate--l{transform:translate(-50%,-50%) translateX(-84px) rotateY(24deg) rotateZ(-6deg) translateZ(-40px);opacity:.95}
 .wg3d-plate--c{transform:translate(-50%,-50%) translateZ(30px);z-index:2}
-.wg3d-plate--r{transform:translate(-50%,-50%) translateX(84px) rotateY(-24deg) rotateZ(6deg) translateZ(-40px);opacity:.85}
+.wg3d-plate--r{transform:translate(-50%,-50%) translateX(84px) rotateY(-24deg) rotateZ(6deg) translateZ(-40px);opacity:.95}
 @media(min-width:640px){
   .wg3d-plate--l{transform:translate(-50%,-50%) translateX(-120px) rotateY(26deg) rotateZ(-6deg) translateZ(-30px)}
   .wg3d-plate--r{transform:translate(-50%,-50%) translateX(120px) rotateY(-26deg) rotateZ(6deg) translateZ(-30px)}
@@ -86,21 +89,20 @@ const STAGE_STYLES = `
   0%,100%{transform:translate(-50%,-50%) translateZ(30px)}
   50%{transform:translate(-50%,-50%) translateZ(30px) translateY(-7px)}
 }
-.wg3d-frame{position:relative;border-radius:18px;overflow:hidden;background:#141413}
+.wg3d-frame{position:relative;border-radius:18px;overflow:hidden;background:#FFFFFF}
 .wg3d-frame:after{
   z-index:1;content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -60px 60px -40px rgba(0,0,0,.85);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5), inset 0 -66px 66px -46px rgba(0,0,0,.75);
 }
 .wg3d-play{
   z-index:3;position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:999px;
   display:flex;align-items:center;justify-content:center;
-  background:rgba(10,10,9,.72);border:1px solid rgba(223,185,98,.7);color:#DFB962;
+  background:rgba(255,255,255,.92);border:1px solid rgba(197,160,72,.85);color:#121211;
   backdrop-filter:blur(6px);transition:transform .25s ease,background .25s ease,color .25s ease;
 }
 .wg3d-tilt:hover .wg3d-play{transform:scale(1.08);background:#DFB962;color:#121211}
 .wg3d-card-link{display:block;width:100%;text-align:start;cursor:pointer;background:transparent;border:0;padding:0;color:inherit;font:inherit}
-.wg3d-body{position:absolute;inset-inline:0;bottom:0;z-index:3;padding:12px 12px 14px;background:linear-gradient(180deg,transparent,rgba(6,6,6,.55) 35%,rgba(6,6,6,.94))}
-.wg3d-modal-scroll{overflow-y:auto;max-height:100dvh;-webkit-overflow-scrolling:touch}
+.wg3d-body{position:absolute;inset-inline:0;bottom:0;z-index:3;padding:12px 12px 14px;background:linear-gradient(180deg,transparent,rgba(6,6,6,.45) 32%,rgba(6,6,6,.9))}
 @media (prefers-reduced-motion: reduce){
   .wg3d-tilt{transition:none;transform:none}
   .wg3d-float{animation:none}
@@ -158,14 +160,12 @@ const WorkCard: React.FC<WorkCardProps> = ({ work, lang, wide = false, onOpen })
 
   return (
     <div className="wg3d-persp">
-      <TiltCard className="wg3d-frame border border-white/10">
+      <TiltCard className="wg3d-frame border border-[#E6E1D6] shadow-[0_18px_38px_-24px_rgba(18,18,17,.4)]">
         <button
           type="button"
           className="wg3d-card-link group"
           onClick={() => onOpen(work)}
-          aria-label={
-            isRtl ? `افتحي ${work.title.ar}` : `Open ${work.title.en}`
-          }
+          aria-label={isRtl ? `افتحي ${work.title.ar}` : `Open ${work.title.en}`}
         >
           <div
             className={`relative overflow-hidden ${
@@ -179,11 +179,11 @@ const WorkCard: React.FC<WorkCardProps> = ({ work, lang, wide = false, onOpen })
               decoding="async"
               className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/5 to-black/25" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/5 to-black/20" />
             <span className="wg3d-shine" />
 
             {badge ? (
-              <span className="absolute top-2.5 start-2.5 z-[3] inline-flex max-w-[88%] items-center gap-1 rounded-full border border-[#DFB962]/45 bg-black/60 px-2.5 py-1 text-[10px] font-semibold leading-tight text-[#F1DCA6] backdrop-blur-sm">
+              <span className="absolute top-2.5 start-2.5 z-[3] inline-flex max-w-[88%] items-center gap-1 rounded-full border border-[#DFB962]/60 bg-black/60 px-2.5 py-1 text-[10px] font-semibold leading-tight text-[#F6E7C2] backdrop-blur-sm">
                 {badge}
               </span>
             ) : null}
@@ -193,10 +193,10 @@ const WorkCard: React.FC<WorkCardProps> = ({ work, lang, wide = false, onOpen })
             </span>
 
             <div className="wg3d-body">
-              <p className="line-clamp-2 text-[13px] font-bold leading-snug text-[#F7F2E6] sm:text-sm">
+              <p className="line-clamp-2 text-[13px] font-bold leading-snug text-[#FFFFFF] sm:text-sm">
                 {work.title[lang]}
               </p>
-              <p className="mt-1 flex items-center gap-x-2 truncate text-[10.5px] font-medium text-[#C9C2B2]">
+              <p className="mt-1 flex items-center gap-x-2 truncate text-[10.5px] font-medium text-[#E4DDCD]">
                 <span className="font-mono" dir="ltr">
                   {work.format}
                 </span>
@@ -221,15 +221,15 @@ const SectionCta: React.FC<{
   onClick: () => void;
 }> = ({ lang, title, body, cta, onClick }) => (
   <div className="wg3d-persp col-span-2 md:col-span-1">
-    <TiltCard className="flex h-full min-h-[180px] flex-col justify-between rounded-[18px] border border-dashed border-[#DFB962]/35 bg-white/[0.03] p-5">
+    <TiltCard className="flex h-full min-h-[180px] flex-col justify-between rounded-[18px] border border-dashed border-[#C5A048]/60 bg-white p-5 shadow-[0_14px_30px_-24px_rgba(18,18,17,.4)]">
       <div>
-        <p className="text-sm font-bold text-[#F3E7C6]">{title[lang]}</p>
-        <p className="mt-2 text-xs leading-relaxed text-[#B7B0A2]">{body[lang]}</p>
+        <p className="text-sm font-bold text-[#121211]">{title[lang]}</p>
+        <p className="mt-2 text-xs leading-relaxed text-[#52504B]">{body[lang]}</p>
       </div>
       <button
         type="button"
         onClick={onClick}
-        className="mt-4 inline-flex items-center gap-2 self-start rounded-md bg-[#DFB962] px-4 py-2 text-xs font-bold text-[#121211] transition-colors hover:bg-[#F0D08C]"
+        className="mt-4 inline-flex items-center gap-2 self-start rounded-md bg-[#121211] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#DFB962] hover:text-[#121211]"
       >
         {cta}
         {lang === 'ar' ? <ArrowLeft className="h-3.5 w-3.5" /> : <ArrowRight className="h-3.5 w-3.5" />}
@@ -240,29 +240,29 @@ const SectionCta: React.FC<{
 
 const ProjectCard: React.FC<{ project: StudioProject; lang: Language }> = ({ project, lang }) => (
   <div className="wg3d-persp">
-    <TiltCard className="h-full rounded-[18px] border border-white/10 bg-[#121110]">
+    <TiltCard className="h-full rounded-[18px] border border-[#E6E1D6] bg-white shadow-[0_18px_38px_-26px_rgba(18,18,17,.4)]">
       <a
         href={project.url}
         target="_blank"
         rel="noopener noreferrer"
         className="flex h-full flex-col overflow-hidden rounded-[18px]"
       >
-        <div className="flex items-center gap-1.5 border-b border-white/10 bg-white/[0.03] px-3 py-2" dir="ltr">
-          <span className="h-2 w-2 rounded-full bg-[#3B3B38]" />
-          <span className="h-2 w-2 rounded-full bg-[#3B3B38]" />
-          <span className="h-2 w-2 rounded-full bg-[#DFB962]/70" />
-          <span className="ms-2 truncate font-mono text-[10px] text-[#8F887B]">{project.domain}</span>
+        <div className="flex items-center gap-1.5 border-b border-[#E6E1D6] bg-[#F7F4EC] px-3 py-2" dir="ltr">
+          <span className="h-2 w-2 rounded-full bg-[#D8D2C4]" />
+          <span className="h-2 w-2 rounded-full bg-[#D8D2C4]" />
+          <span className="h-2 w-2 rounded-full bg-[#C5A048]" />
+          <span className="ms-2 truncate font-mono text-[10px] text-[#8A8578]">{project.domain}</span>
         </div>
         <div className="relative flex flex-1 flex-col justify-between gap-4 p-4">
           <span className="wg3d-shine" />
           <div>
-            <span className="inline-flex rounded-full border border-[#DFB962]/40 bg-[#DFB962]/10 px-2.5 py-1 text-[10px] font-semibold text-[#F1DCA6]">
+            <span className="inline-flex rounded-full border border-[#C5A048]/50 bg-[#FBF3DF] px-2.5 py-1 text-[10px] font-semibold text-[#7A5B14]">
               {project.tag[lang]}
             </span>
-            <h4 className="mt-2.5 text-sm font-bold leading-snug text-[#F7F2E6]">{project.title[lang]}</h4>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#B7B0A2]">{project.summary[lang]}</p>
+            <h4 className="mt-2.5 text-sm font-bold leading-snug text-[#121211]">{project.title[lang]}</h4>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#52504B]">{project.summary[lang]}</p>
           </div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#DFB962]">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#7A5B14]">
             {lang === 'ar' ? 'افتحي الرابط' : 'Open link'}
             <ArrowUpRight className="h-3.5 w-3.5" />
           </span>
@@ -304,18 +304,18 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ lang, onRequestSim
   const clusterWorks = PORTFOLIO_WORKS.slice(0, 3);
 
   return (
-    <section id="portfolio" className="wg3d-stage relative scroll-mt-20 overflow-hidden py-14 text-[#F6F1E4] sm:py-20">
+    <section id="portfolio" className="wg3d-stage relative scroll-mt-20 overflow-hidden py-14 text-[#121211] sm:py-20">
       <style>{STAGE_STYLES}</style>
       <div className="wg3d-grid" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8">
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-[#DFB962]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#DFB962]" />
+          <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-[#7A5B14]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#C5A048]" />
             {UI_COPY.portfolio.kicker[lang]}
           </p>
-          <span className="font-mono text-[11px] tracking-[0.18em] text-[#7E786C]" dir="ltr">
+          <span className="font-mono text-[11px] tracking-[0.18em] text-[#8A8578]" dir="ltr">
             SELECTED WORK · 2026
           </span>
         </div>
@@ -323,12 +323,12 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ lang, onRequestSim
         <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <h2
-              className="font-bold leading-[1.2] text-[#F8F3E7]"
+              className="font-bold leading-[1.2] text-[#121211]"
               style={{ fontSize: 'clamp(1.65rem, 4.6vw, 2.9rem)' }}
             >
               {UI_COPY.portfolio.title[lang]}
             </h2>
-            <p className="mt-3 max-w-[58ch] text-sm leading-[1.85] text-[#BAB3A5] sm:text-[15px]">
+            <p className="mt-3 max-w-[58ch] text-sm leading-[1.85] text-[#52504B] sm:text-[15px]">
               {UI_COPY.portfolio.subtitle[lang]}
             </p>
           </div>
@@ -356,21 +356,21 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ lang, onRequestSim
         </div>
 
         {/* Stats */}
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-white/10 py-3.5 text-xs text-[#A8A194]">
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-[#E6E1D6] py-3.5 text-xs text-[#52504B]">
           <span className="inline-flex items-baseline gap-1.5">
-            <b className="font-mono text-lg font-semibold text-[#F6EBCB]" dir="ltr">
+            <b className="font-mono text-lg font-semibold text-[#121211]" dir="ltr">
               {totalWorks}
             </b>
             {isRtl ? 'عمل في المعرض' : 'works in the gallery'}
           </span>
           <span className="inline-flex items-baseline gap-1.5">
-            <b className="font-mono text-lg font-semibold text-[#F6EBCB]" dir="ltr">
+            <b className="font-mono text-lg font-semibold text-[#121211]" dir="ltr">
               {WORK_SECTIONS.length}
             </b>
             {isRtl ? 'أقسام' : 'sections'}
           </span>
           <span className="inline-flex items-baseline gap-1.5">
-            <b className="font-mono text-lg font-semibold text-[#F6EBCB]" dir="ltr">
+            <b className="font-mono text-lg font-semibold text-[#121211]" dir="ltr">
               9:16
             </b>
             {isRtl ? 'فيديو رأسي للموبايل' : 'vertical video for mobile'}
@@ -394,21 +394,21 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ lang, onRequestSim
             return (
               <div key={section.id} id={`work-${section.id}`} className="scroll-mt-24">
                 <Reveal>
-                  <div className="flex flex-wrap items-end justify-between gap-3 border-b border-white/10 pb-4">
+                  <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#E6E1D6] pb-4">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2.5">
-                        <span className="font-mono text-xs font-medium text-[#DFB962]" dir="ltr">
+                        <span className="font-mono text-xs font-medium text-[#A9822F]" dir="ltr">
                           {section.number}
                         </span>
-                        <h3 className="text-lg font-bold text-[#F8F3E7] sm:text-2xl">
+                        <h3 className="text-lg font-bold text-[#121211] sm:text-2xl">
                           {section.title[lang]}
                         </h3>
                       </div>
-                      <p className="mt-1.5 max-w-[56ch] text-xs leading-relaxed text-[#A8A194] sm:text-[13px]">
+                      <p className="mt-1.5 max-w-[56ch] text-xs leading-relaxed text-[#52504B] sm:text-[13px]">
                         {section.subtitle[lang]}
                       </p>
                     </div>
-                    <span className="shrink-0 rounded-full border border-white/12 px-2.5 py-1 font-mono text-[10.5px] text-[#B7B0A2]">
+                    <span className="shrink-0 rounded-full border border-[#E6E1D6] bg-white px-2.5 py-1 font-mono text-[10.5px] text-[#52504B]">
                       {isProjects
                         ? `${STUDIO_PROJECTS.length} ${isRtl ? 'مشاريع' : 'projects'}`
                         : `${works.length} ${UI_COPY.portfolio.worksCount[lang]}`}
