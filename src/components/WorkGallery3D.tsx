@@ -182,7 +182,7 @@ const ParticlePortrait: React.FC = () => {
       py[i] = (y - 125) / 125;
       pb[i] = b;
       ph[i] = (i * 0.37) % 6.2832;
-      pz[i] = b * 0.6 + (i % 23) / 140;
+      pz[i] = b * 0.16 + (i % 23) / 300;
     }
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -227,7 +227,7 @@ const ParticlePortrait: React.FC = () => {
       ctx.clearRect(0, 0, width, height);
       curX += (targetX - curX) * 0.08;
       curY += (targetY - curY) * 0.08;
-      const idle = reduceMotion ? 0 : Math.sin(t * 0.0005) * 0.09;
+      const idle = reduceMotion ? 0 : Math.sin(t * 0.0005) * 0.075;
       const rotY = curX + idle;
       const rotX = curY * 0.7;
       const cosY = Math.cos(rotY);
@@ -238,12 +238,12 @@ const ParticlePortrait: React.FC = () => {
         const drift = reduceMotion ? 0 : Math.sin(t * 0.0009 + ph[i]) * 0.012;
         const x0 = px[i];
         const y0 = py[i] + drift;
-        const z0 = pz[i] - 0.42;
+        const z0 = pz[i] - 0.08;
         const x1 = x0 * cosY + z0 * sinY;
         const z1 = -x0 * sinY + z0 * cosY;
         const y1 = y0 * cosX - z1 * sinX;
         const z2 = y0 * sinX + z1 * cosX;
-        const persp = 1.65 / (1.65 + z2 * 0.85);
+        const persp = 1.75 / (1.75 + z2 * 0.45);
         const sx = cx + x1 * unit * persp;
         const sy = cy + y1 * unit * persp;
         const b = pb[i];
