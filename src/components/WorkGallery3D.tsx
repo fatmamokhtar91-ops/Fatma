@@ -356,6 +356,13 @@ const TiltCard: React.FC<{ className?: string; children: React.ReactNode }> = ({
 };
 
 // The type of ad, shown as a small label on every card.
+// Preview only: ?hero=a|b|c picks a hero layout so she can compare.
+const HERO_VARIANT: 'a' | 'b' | 'c' = (() => {
+  if (typeof window === 'undefined') return 'b';
+  const value = new URLSearchParams(window.location.search).get('hero');
+  return value === 'a' || value === 'c' ? value : 'b';
+})();
+
 const SECTION_AD_TYPE: Record<WorkSectionId, Record<Language, string>> = {
   'product-ads': { ar: 'إعلان منتج', en: 'Product Ad' },
   'food-ads': { ar: 'إعلان أكل', en: 'Food Ad' },
@@ -553,32 +560,80 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ lang, onRequestSim
           </span>
         </div>
 
-        <div className="mt-4 grid grid-cols-12 items-start gap-x-4 gap-y-3 sm:gap-x-6">
-          <div className="col-span-7 lg:col-span-6">
-            <h2
-              className="text-[#121211]"
-              style={{
-                fontSize: 'clamp(1.45rem, 5.4vw, 3.9rem)',
-                fontWeight: 900,
-                letterSpacing: '-0.045em',
-                lineHeight: 1.08,
-              }}
-            >
-              {UI_COPY.portfolio.title[lang]}
-            </h2>
-            <span className="wg3d-rule" aria-hidden="true" />
-            <p className="mt-3 max-w-[46ch] text-[12.5px] leading-[1.8] text-[#52504B] sm:text-[15px]">
-              {UI_COPY.portfolio.subtitle[lang]}
-            </p>
+        {HERO_VARIANT === 'a' ? (
+          <div className="relative mt-4 overflow-hidden rounded-3xl border border-[#E6E1D6] bg-[#FAF8F4]">
+            <div className="relative aspect-[4/5] w-full sm:aspect-[16/11]">
+              <ParticlePortrait />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#FAF8F4] via-[#FAF8F4]/85 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
+                <p className="text-[11px] font-bold tracking-[0.18em] text-[#A9822F]">
+                  {UI_COPY.portfolio.kicker[lang]}
+                </p>
+                <h2
+                  className="mt-1 text-[#121211]"
+                  style={{ fontSize: 'clamp(2.4rem, 9vw, 5.2rem)', fontWeight: 900, letterSpacing: '-0.05em', lineHeight: 1 }}
+                >
+                  {isRtl ? 'فاطمة عمر' : 'Fatma Omar'}
+                </h2>
+                <p className="mt-1 text-sm font-bold text-[#7A5B14]">AI CREATOR · AIGC</p>
+              </div>
+            </div>
           </div>
+        ) : null}
 
-          <div className="col-span-5 lg:col-span-4 lg:col-start-9">
-            <ParticlePortrait />
-            <p className="mt-2 text-center text-[9px] font-bold tracking-[0.18em] text-[#8A8578] sm:text-[10.5px]">
-              FATMA OMAR · AI CREATOR
-            </p>
+        {HERO_VARIANT === 'b' ? (
+          <div className="mt-4 grid grid-cols-12 items-start gap-x-4 gap-y-3 sm:gap-x-6">
+            <div className="col-span-7 lg:col-span-6">
+              <p className="text-[11px] font-bold tracking-[0.16em] text-[#A9822F]">
+                {UI_COPY.portfolio.kicker[lang]}
+              </p>
+              <h2
+                className="mt-2 text-[#121211]"
+                style={{ fontSize: 'clamp(1.6rem, 5.4vw, 3.6rem)', fontWeight: 900, letterSpacing: '-0.045em', lineHeight: 1.05 }}
+              >
+                {isRtl ? 'فاطمة عمر' : 'Fatma Omar'}
+              </h2>
+              <span className="wg3d-rule" aria-hidden="true" />
+              <p className="mt-3 text-[12px] font-semibold leading-[1.9] text-[#52504B] sm:text-[14px]">
+                {isRtl
+                  ? 'إعلانات فيديو بالذكاء الاصطناعي · منيو QR · صفحات هبوط'
+                  : 'AI video ads · QR menus · landing pages'}
+              </p>
+            </div>
+            <div className="col-span-5 lg:col-span-4 lg:col-start-9">
+              <ParticlePortrait />
+              <p className="mt-2 text-center text-[9px] font-bold tracking-[0.18em] text-[#8A8578] sm:text-[10.5px]">
+                FATMA OMAR · AI CREATOR
+              </p>
+            </div>
           </div>
-        </div>
+        ) : null}
+
+        {HERO_VARIANT === 'c' ? (
+          <div className="mt-4">
+            <p className="text-[11px] font-bold tracking-[0.18em] text-[#A9822F]">
+              {UI_COPY.portfolio.kicker[lang]}
+            </p>
+            <h2
+              className="mt-1 text-[#121211]"
+              style={{ fontSize: 'clamp(2.6rem, 11vw, 6rem)', fontWeight: 900, letterSpacing: '-0.055em', lineHeight: 0.95 }}
+            >
+              {isRtl ? 'فاطمة عمر' : 'Fatma Omar'}
+            </h2>
+            <div className="mt-3 flex items-end gap-4">
+              <div className="w-[38%] max-w-[190px] [perspective:900px]">
+                <div className="rounded-2xl border border-[#E6E1D6] bg-white p-1.5 shadow-[0_28px_50px_-26px_rgba(18,18,17,.5)] [transform:rotateY(-14deg)_rotateZ(-3deg)]">
+                  <ParticlePortrait />
+                </div>
+              </div>
+              <p className="flex-1 pb-2 text-[12px] font-semibold leading-[1.9] text-[#52504B] sm:text-[14px]">
+                {isRtl
+                  ? 'إعلانات فيديو بالذكاء الاصطناعي · منيو QR · صفحات هبوط'
+                  : 'AI video ads · QR menus · landing pages'}
+              </p>
+            </div>
+          </div>
+        ) : null}
 
         {/* Stats */}
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-[#E6E1D6] py-3.5 text-xs text-[#52504B]">
