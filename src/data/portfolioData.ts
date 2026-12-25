@@ -262,6 +262,7 @@ export type WorkSectionId =
   | 'animation3d'
   | 'cinematic'
   | 'education'
+  | 'tourism'
   | 'reels'
   | 'digital-projects';
 
@@ -338,8 +339,17 @@ export const WORK_SECTIONS: WorkSection[] = [
     },
   },
   {
-    id: 'reels',
+    id: 'tourism',
     number: '08',
+    title: { ar: 'سياحة وسفر', en: 'Tourism & Travel' },
+    subtitle: {
+      ar: 'فنادق وشركات سياحة: مشاهد واسعة وإيقاع هادي يبيع المكان.',
+      en: 'Hotels and travel operators: wide frames and a calm rhythm that sells the place.',
+    },
+  },
+  {
+    id: 'reels',
+    number: '09',
     title: { ar: 'ريلز قصيرة', en: 'Short Reels' },
     subtitle: {
       ar: 'هوك في أول ثانية، وقفلة في الآخر.',
@@ -348,7 +358,7 @@ export const WORK_SECTIONS: WorkSection[] = [
   },
   {
     id: 'digital-projects',
-    number: '09',
+    number: '10',
     title: { ar: 'منيو QR وصفحات هبوط', en: 'QR Menus & Landing Pages' },
     subtitle: {
       ar: 'منيو إلكتروني بمسح كود وطلب على واتساب، وصفحات هبوط سريعة على الموبايل.',
