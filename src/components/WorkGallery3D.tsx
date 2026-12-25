@@ -593,9 +593,7 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ lang, onRequestSim
         {/* Hero: the portrait fills the first screen on its own */}
         <div className="wg3d-hero-screen">
           <div className="wg3d-hero-card relative overflow-hidden rounded-3xl border border-[#E6E1D6] bg-[#FAF8F4]">
-            <div className="relative aspect-[4/5] w-full sm:aspect-[16/11]">
-              <ParticlePortrait />
-            </div>
+            <ParticlePortrait />
           </div>
         </div>
 
