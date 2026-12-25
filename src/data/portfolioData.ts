@@ -132,7 +132,7 @@ export const STUDIO_INFO = {
 
 export const PROOF_METRICS: { value: string; label: Record<Language, string> }[] = [
   {
-    value: '15',
+    value: '14',
     label: {
       ar: 'عمل في المعرض — إعلانات منتجات وأكل، طبي، أنيميشن 3D وسينمائي',
       en: 'works in the gallery — product, food, clinic, 3D animation & cinematic',
@@ -338,7 +338,6 @@ export const WORK_SECTION_MAP: Record<string, WorkSectionId> = {
   'luxury-perfume-ad': 'product-ads',
   'fried-chicken-ad': 'food-ads',
   'luxury-desserts-ad': 'food-ads',
-  'strawberry-jam-ad': 'food-ads',
   'bakery-pastries-ad': 'food-ads',
   'dental-clinic-ad': 'clinic-ads',
   'ml-mahshi-war': 'animation3d',
@@ -475,44 +474,6 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     execution: {
       ar: 'إضاءة ذهبية دافئة وزوايا تصوير قريبة مع إيقاع مونتاج سلس يبرز كل طبقة وتفصيلة شهية.',
       en: 'Crafted warm golden lighting and close-up food motion with smooth pacing that accentuates every layer.',
-    },
-    serviceKey: 'ai-commercials',
-  },
-  {
-    id: 'strawberry-jam-ad',
-    editingType: 'creative',
-    category: 'products',
-    categoryLabel: { ar: 'منتجات غذائية', en: 'Food Products' },
-    contentTypes: ['ugc-content', 'tiktok-ads'],
-    contentTypeLabel: { ar: 'محتوى UGC · إعلانات تيك توك', en: 'UGC Content · TikTok Ads' },
-    badge: { ar: 'نموذج إعلاني', en: 'Ad Sample' },
-    title: {
-      ar: 'إعلان مربى الفراولة الإبداعي',
-      en: 'Strawberry Jam Creative Ad',
-    },
-    client: { ar: 'نموذج إعلاني بالذكاء الاصطناعي', en: 'AI Commercial Sample' },
-    year: '2026',
-    format: '9:16 Vertical',
-    duration: 'AI Ad',
-    platform: 'Reels · TikTok · Shorts',
-    video: '/videos/video-3.mp4',
-    videoFileName: 'video-3.mp4',
-    poster: workVideo3Jam,
-    imageAlt: {
-      ar: 'لقطة من إعلان مربى الفراولة الإبداعي على لوحة إعلانية',
-      en: 'Frame from the creative strawberry jam billboard commercial concept',
-    },
-    summary: {
-      ar: 'فكرة بصرية تُخرج المنتج من اللوحة الإعلانية إلى يد المشاهد في لقطة لافتة.',
-      en: 'An inventive visual concept bringing the product from a street billboard into hand.',
-    },
-    challenge: {
-      ar: 'تقديم منتج غذائي يومي بفكرة بصرية غير تقليدية توقف التمرير السريع على تيك توك وإنستغرام.',
-      en: 'Present an everyday food staple with a thumb-stopping visual hook designed for TikTok and Reels.',
-    },
-    execution: {
-      ar: 'تنفيذ خدعة بصرية بالذكاء الاصطناعي تدمج الواقع باللوحة الإعلانية بأسلوب حيوي ومبهج.',
-      en: 'Directed an AI-driven mixed-reality transition seamlessly bridging out-of-home framing with tactile hand interaction.',
     },
     serviceKey: 'ai-commercials',
   },
