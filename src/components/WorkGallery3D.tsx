@@ -132,8 +132,7 @@ const STAGE_STYLES = `
 .wg3d-portrait{position:relative;aspect-ratio:1/1;width:100%;overflow:hidden;border-radius:22px;touch-action:pan-y;background:#F7F3EA}
 .wg3d-portrait-img{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
-  -webkit-mask-image:linear-gradient(100deg,#000 62%,rgba(0,0,0,.4) 84%,transparent 99%);
-  mask-image:linear-gradient(100deg,#000 62%,rgba(0,0,0,.4) 84%,transparent 99%);
+  opacity:.62;filter:saturate(1.05) contrast(1.02);
 }
 .wg3d-portrait-glow{
   position:absolute;left:50%;top:52%;width:86%;aspect-ratio:1;transform:translate(-50%,-50%);
@@ -221,7 +220,7 @@ const ParticlePortrait: React.FC = () => {
           const g = data[i4 + 1];
           const b = data[i4 + 2];
           const lum = (r * 0.3 + g * 0.59 + b * 0.11) / 255;
-          if (lum < 0.17) continue;
+          if (lum < 0.22) continue;
           xs.push((x / (GRID - 1) - 0.5) * 2);
           ys.push((y / (GRID - 1) - 0.5) * 2);
           bs.push(lum);
@@ -259,8 +258,8 @@ const ParticlePortrait: React.FC = () => {
         const persp = 1.7 / (1.7 + z2 * 0.55);
         const sx = cx + x1 * unit * persp;
         const sy = cy + y1 * unit * persp;
-        const alpha = Math.min(0.98, (0.34 + b * 0.66) * persp);
-        const size = (0.85 + b * 1.5) * persp;
+        const alpha = Math.min(0.95, (0.22 + b * 0.72) * persp);
+        const size = (0.7 + b * 1.25) * persp;
         ctx.fillStyle = colors[i] + alpha.toFixed(3) + ')';
         ctx.fillRect(sx, sy, size, size);
       }
@@ -310,9 +309,9 @@ const ParticlePortrait: React.FC = () => {
 
   return (
     <div ref={wrapRef} className="wg3d-portrait">
+      <img src={PORTRAIT_SRC} alt="Fatma Omar" className="wg3d-portrait-img" />
       <span className="wg3d-portrait-glow" aria-hidden="true" />
       <canvas ref={canvasRef} className="wg3d-particle" aria-hidden="true" />
-      <img src={PORTRAIT_SRC} alt="Fatma Omar" className="sr-only" />
     </div>
   );
 };
