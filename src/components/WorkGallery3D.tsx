@@ -116,7 +116,13 @@ const STAGE_STYLES = `
   background-size:220% 100%;animation:wg3d-rule-sweep 5s linear infinite;
 }
 @keyframes wg3d-rule-sweep{0%{background-position:0% 50%}100%{background-position:220% 50%}}
-.wg3d-particle{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.85}
+.wg3d-particle{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.95}
+.wg3d-glow{
+  position:absolute;left:50%;top:50%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%);
+  border-radius:999px;pointer-events:none;
+  background:radial-gradient(circle,rgba(223,185,98,.30) 0%,rgba(223,185,98,.10) 45%,transparent 70%);
+  filter:blur(6px);
+}
 .wg3d-body{position:absolute;inset-inline:0;bottom:0;z-index:3;padding:12px 12px 14px;background:linear-gradient(180deg,transparent,rgba(6,6,6,.45) 32%,rgba(6,6,6,.9))}
 @media (prefers-reduced-motion: reduce){
   .wg3d-tilt{transition:none;transform:none}
@@ -167,7 +173,7 @@ const ParticleField: React.FC = () => {
       ctx.clearRect(0, 0, width, height);
       const cx = width / 2;
       const cy = height / 2;
-      const radius = Math.min(width, height) * 0.44;
+      const radius = Math.min(width, height) * 0.33;
       const cosA = Math.cos(angle * 0.0032);
       const sinA = Math.sin(angle * 0.0032);
       const cosB = Math.cos(angle * 0.0015);
@@ -180,8 +186,8 @@ const ParticleField: React.FC = () => {
         const perspective = 1.9 / (1.9 + z * 0.6);
         const sx = cx + x * radius * perspective;
         const sy = cy + y * radius * perspective;
-        const alpha = Math.max(0.06, Math.min(0.7, perspective * 0.46));
-        const size = Math.max(0.7, 2 * perspective);
+        const alpha = Math.max(0.08, Math.min(0.9, perspective * 0.62));
+        const size = Math.max(0.8, 2.3 * perspective);
         ctx.beginPath();
         ctx.fillStyle = `rgba(169,130,47,${alpha.toFixed(3)})`;
         ctx.arc(sx, sy, size, 0, Math.PI * 2);
@@ -444,6 +450,7 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ lang, onRequestSim
           {/* 3D poster cluster */}
           <div className="wg3d-persp lg:col-span-5">
             <div className="wg3d-cluster" aria-hidden="true">
+              <span className="wg3d-glow" />
               <ParticleField />
               {clusterWorks[0] ? (
                 <div className="wg3d-plate wg3d-plate--r">
