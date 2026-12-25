@@ -50,7 +50,9 @@ const Mascot: React.FC = () => {
   const [hidden, setHidden] = useState(true);
   const [line, setLine] = useState<string | null>(null);
   const [hi, setHi] = useState(false);
-  const [walk, setWalk] = useState(120);
+  const [x, setX] = useState(LEFT_PAD);
+  const [dir, setDir] = useState(1);
+  const walkMax = useRef(120);
   const hideTimer = useRef<number | undefined>(undefined);
   const hiTimer = useRef<number | undefined>(undefined);
 
@@ -72,15 +74,54 @@ const Mascot: React.FC = () => {
     return () => observer.disconnect();
   }, []);
 
-  // How far the character may stroll: keeps it in the left half, clear of the bot.
+  // Stroll back and forth along the bottom edge, clear of the bot on the right.
   useEffect(() => {
     const measure = () => {
       const max = Math.min(window.innerWidth * 0.5 - MASCOT_SIZE, window.innerWidth - 150);
-      setWalk(Math.max(24, max - LEFT_PAD));
+      walkMax.current = Math.max(24, max - LEFT_PAD);
     };
     measure();
     window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
+
+    const reduced =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      return () => window.removeEventListener('resize', measure);
+    }
+
+    let raf = 0;
+    let last = 0;
+    let pos = LEFT_PAD;
+    let direction = 1;
+    const SPEED = 14; // px per second: a calm stroll
+
+    const step = (now: number) => {
+      raf = window.requestAnimationFrame(step);
+      if (!last) {
+        last = now;
+        return;
+      }
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (document.hidden) return;
+      pos += direction * SPEED * dt;
+      if (pos >= LEFT_PAD + walkMax.current) {
+        pos = LEFT_PAD + walkMax.current;
+        direction = -1;
+        setDir(-1);
+      } else if (pos <= LEFT_PAD) {
+        pos = LEFT_PAD;
+        direction = 1;
+        setDir(1);
+      }
+      setX(pos);
+    };
+    raf = window.requestAnimationFrame(step);
+    return () => {
+      window.removeEventListener('resize', measure);
+      window.cancelAnimationFrame(raf);
+    };
   }, []);
 
   // Rotate a short line every so often, one at a time.
@@ -133,7 +174,7 @@ const Mascot: React.FC = () => {
     <div
       className="mascot"
       data-hidden={hidden ? 'true' : 'false'}
-      style={{ ['--mascot-walk' as string]: `${walk.toFixed(0)}px` } as React.CSSProperties}
+      style={{ left: 0 }}
     >
       <style>{`
         .mascot{
@@ -145,11 +186,7 @@ const Mascot: React.FC = () => {
           transition:opacity .35s ease;
         }
         .mascot[data-hidden="true"]{opacity:0;pointer-events:none}
-        .mascot-walker{
-          transform:translateX(0) scaleX(1);
-          animation:mascot-walk 26s ease-in-out infinite alternate;
-          will-change:transform;
-        }
+        .mascot-walker{will-change:transform}
         .mascot-btn{
           pointer-events:auto;
           display:block;
@@ -170,13 +207,6 @@ const Mascot: React.FC = () => {
           animation:mascot-bob .52s ease-in-out infinite;
         }
         .mascot-btn[data-hi="true"] .mascot-sprite{animation:mascot-hop .6s ease}
-        @keyframes mascot-walk{
-          0%{transform:translateX(0) scaleX(1)}
-          48%{transform:translateX(var(--mascot-walk)) scaleX(1)}
-          50%{transform:translateX(var(--mascot-walk)) scaleX(-1)}
-          98%{transform:translateX(0) scaleX(-1)}
-          100%{transform:translateX(0) scaleX(1)}
-        }
         @keyframes mascot-bob{
           0%,100%{transform:translateY(0) rotate(-2deg)}
           50%{transform:translateY(-3px) rotate(2deg)}
@@ -189,7 +219,6 @@ const Mascot: React.FC = () => {
         .mascot-bubble{
           position:absolute;
           bottom:${MASCOT_SIZE + 6}px;
-          left:0;
           white-space:nowrap;
           border-radius:999px;
           border:1px solid #C5A048;
@@ -207,11 +236,10 @@ const Mascot: React.FC = () => {
           to{opacity:1;transform:translateY(0) scale(1)}
         }
         @media (prefers-reduced-motion: reduce){
-          .mascot-walker{animation:none}
           .mascot-sprite{animation:none}
         }
       `}</style>
-      <div className="mascot-walker">
+      <div className="mascot-walker" style={{ transform: `translate3d(${x.toFixed(1)}px,0,0) scaleX(${dir})` }}>
         <button
           type="button"
           className="mascot-btn"
@@ -222,7 +250,11 @@ const Mascot: React.FC = () => {
           <img src="/images/mascot.png" alt="" className="mascot-sprite" width={194} height={256} />
         </button>
       </div>
-      {line ? <span className="mascot-bubble">{line}</span> : null}
+      {line ? (
+        <span className="mascot-bubble" style={{ left: `${Math.min(x, Math.max(0, window.innerWidth - 150)).toFixed(0)}px` }}>
+          {line}
+        </span>
+      ) : null}
     </div>
   );
 };
