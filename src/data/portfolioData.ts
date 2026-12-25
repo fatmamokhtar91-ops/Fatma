@@ -726,7 +726,7 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     categoryLabel: { ar: 'إعلان خدمي', en: 'Service Ad' },
     contentTypes: ['ugc-content'],
     contentTypeLabel: { ar: 'فيديو UGC', en: 'UGC Video' },
-    badge: { ar: 'نموذج UGC', en: 'UGC Sample' },
+    badge: { ar: 'عمل عميل · ColiSense', en: 'Client Work · ColiSense' },
     note: {
       ar: 'فيديو UGC كامل: سكريبت، إعداد المشاهد، ومونتاج مع كابشن — من اللابتوب للدكتور للجهاز والتطبيق.',
       en: 'Full UGC video: script, scene setup, and an edit with on-screen captions — laptop, doctor, device and app.',
