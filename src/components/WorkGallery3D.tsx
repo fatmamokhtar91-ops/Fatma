@@ -102,12 +102,113 @@ const STAGE_STYLES = `
 }
 .wg3d-tilt:hover .wg3d-play{transform:scale(1.08);background:#DFB962;color:#121211}
 .wg3d-card-link{display:block;width:100%;text-align:start;cursor:pointer;background:transparent;border:0;padding:0;color:inherit;font:inherit}
+.wg3d-sheen{
+  position:absolute;inset:-40% -70%;z-index:2;pointer-events:none;opacity:0;
+  background:linear-gradient(115deg,transparent 36%,rgba(255,255,255,.35) 46%,rgba(223,185,98,.6) 51%,rgba(255,255,255,.28) 56%,transparent 66%);
+  transform:translateX(-70%);
+  transition:opacity .3s ease;
+}
+.wg3d-tilt:hover .wg3d-sheen{opacity:1;animation:wg3d-sheen 1.15s cubic-bezier(.4,0,.2,1)}
+@keyframes wg3d-sheen{0%{transform:translateX(-70%)}100%{transform:translateX(70%)}}
+.wg3d-rule{
+  display:block;width:72px;height:3px;border-radius:999px;margin-top:14px;
+  background:linear-gradient(90deg,#C5A048,#DFB962,#F3E3B6,#C5A048);
+  background-size:220% 100%;animation:wg3d-rule-sweep 5s linear infinite;
+}
+@keyframes wg3d-rule-sweep{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+.wg3d-particle{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.85}
 .wg3d-body{position:absolute;inset-inline:0;bottom:0;z-index:3;padding:12px 12px 14px;background:linear-gradient(180deg,transparent,rgba(6,6,6,.45) 32%,rgba(6,6,6,.9))}
 @media (prefers-reduced-motion: reduce){
   .wg3d-tilt{transition:none;transform:none}
   .wg3d-float{animation:none}
+  .wg3d-rule{animation:none}
+  .wg3d-tilt:hover .wg3d-sheen{animation:none;opacity:0}
 }
 `;
+
+const ParticleField: React.FC = () => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const count = window.innerWidth < 640 ? 240 : 420;
+    const points: { x: number; y: number; z: number }[] = [];
+    for (let i = 0; i < count; i += 1) {
+      const y = 1 - (i / (count - 1)) * 2;
+      const radius = Math.sqrt(Math.max(0, 1 - y * y));
+      const theta = Math.PI * (3 - Math.sqrt(5)) * i;
+      points.push({ x: Math.cos(theta) * radius, y, z: Math.sin(theta) * radius });
+    }
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+
+    let angle = 0;
+    let frame = 0;
+
+    const draw = () => {
+      ctx.clearRect(0, 0, width, height);
+      const cx = width / 2;
+      const cy = height / 2;
+      const radius = Math.min(width, height) * 0.44;
+      const cosA = Math.cos(angle * 0.0032);
+      const sinA = Math.sin(angle * 0.0032);
+      const cosB = Math.cos(angle * 0.0015);
+      const sinB = Math.sin(angle * 0.0015);
+      for (const point of points) {
+        let x = point.x * cosA - point.z * sinA;
+        let z = point.x * sinA + point.z * cosA;
+        let y = point.y * cosB - z * sinB;
+        z = point.y * sinB + z * cosB;
+        const perspective = 1.9 / (1.9 + z * 0.6);
+        const sx = cx + x * radius * perspective;
+        const sy = cy + y * radius * perspective;
+        const alpha = Math.max(0.06, Math.min(0.7, perspective * 0.46));
+        const size = Math.max(0.7, 2 * perspective);
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(169,130,47,${alpha.toFixed(3)})`;
+        ctx.arc(sx, sy, size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+
+    const loop = () => {
+      if (!document.hidden) {
+        angle += 16;
+        draw();
+      }
+      frame = window.requestAnimationFrame(loop);
+    };
+
+    draw();
+    if (!reduceMotion) frame = window.requestAnimationFrame(loop);
+
+    window.addEventListener('resize', resize);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener('resize', resize);
+    };
+  }, []);
+
+  return <canvas ref={canvasRef} className="wg3d-particle" aria-hidden="true" />;
+};
 
 const TiltCard: React.FC<{ className?: string; children: React.ReactNode }> = ({
   className,
@@ -181,6 +282,7 @@ const WorkCard: React.FC<WorkCardProps> = ({ work, lang, wide = false, onOpen })
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/5 to-black/20" />
             <span className="wg3d-shine" />
+            <span className="wg3d-sheen" aria-hidden="true" />
 
             {badge ? (
               <span className="absolute top-2.5 start-2.5 z-[3] inline-flex max-w-[88%] items-center gap-1 rounded-full border border-[#DFB962]/60 bg-black/60 px-2.5 py-1 text-[10px] font-semibold leading-tight text-[#F6E7C2] backdrop-blur-sm">
@@ -323,11 +425,17 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ lang, onRequestSim
         <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <h2
-              className="font-bold leading-[1.2] text-[#121211]"
-              style={{ fontSize: 'clamp(1.65rem, 4.6vw, 2.9rem)' }}
+              className="text-[#121211]"
+              style={{
+                fontSize: 'clamp(1.9rem, 5.6vw, 3.4rem)',
+                fontWeight: 800,
+                letterSpacing: '-0.035em',
+                lineHeight: 1.12,
+              }}
             >
               {UI_COPY.portfolio.title[lang]}
             </h2>
+            <span className="wg3d-rule" aria-hidden="true" />
             <p className="mt-3 max-w-[58ch] text-sm leading-[1.85] text-[#52504B] sm:text-[15px]">
               {UI_COPY.portfolio.subtitle[lang]}
             </p>
@@ -336,6 +444,7 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ lang, onRequestSim
           {/* 3D poster cluster */}
           <div className="wg3d-persp lg:col-span-5">
             <div className="wg3d-cluster" aria-hidden="true">
+              <ParticleField />
               {clusterWorks[0] ? (
                 <div className="wg3d-plate wg3d-plate--r">
                   <img src={clusterWorks[0].poster} alt="" loading="lazy" decoding="async" />
