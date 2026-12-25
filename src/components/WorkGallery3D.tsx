@@ -27,7 +27,8 @@ const STAGE_STYLES = `
   justify-content:center;
   min-height:calc(100vh - 90px);
   min-height:calc(100svh - 90px);
-  padding:4px 0 10px;
+  padding:6px 0 10px;
+  margin-inline:-20px;
 }
 .wg3d-card-link{
   transition:transform .18s cubic-bezier(.16,1,.3,1),filter .18s ease;
@@ -42,9 +43,13 @@ html{scroll-behavior:smooth}
   .wg3d-card-link:active,.wg3d-chip:active{transform:none}
 }
 .wg3d-hero-card{
-  width:100%;
-  max-width:760px;
+  width:calc(100% - 24px);
+  max-width:430px;
   margin:0 auto;
+  border-radius:50%;
+  border:2px solid #C5A048;
+  box-shadow:0 0 0 6px #FAF8F4, 0 0 0 7px rgba(197,160,72,.32), 0 30px 64px -34px rgba(18,18,17,.55);
+  overflow:hidden;
 }
 @media(min-width:640px){
   .wg3d-hero-screen{min-height:calc(100vh - 150px);min-height:calc(100svh - 150px)}
@@ -158,7 +163,7 @@ html{scroll-behavior:smooth}
 }
 @keyframes wg3d-rule-sweep{0%{background-position:0% 50%}100%{background-position:220% 50%}}
 .wg3d-particle{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.95}
-.wg3d-portrait{position:relative;aspect-ratio:1/1;width:100%;overflow:hidden;border-radius:22px;touch-action:pan-y;background:#F7F3EA}
+.wg3d-portrait{position:relative;aspect-ratio:1/1;width:100%;overflow:hidden;border-radius:50%;touch-action:pan-y;background:#F7F3EA}
 .wg3d-portrait-img{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
   opacity:1;
@@ -186,7 +191,7 @@ html{scroll-behavior:smooth}
 `;
 
 // Her portrait built out of 3D particles, sampled from the real photo.
-const PORTRAIT_SRC = '/images/fatma-portrait.jpg';
+const PORTRAIT_SRC = '/images/fatma-portrait-circle.jpg';
 
 const ParticlePortrait: React.FC = () => {
   const wrapRef = useRef<HTMLDivElement>(null);
