@@ -25,10 +25,9 @@ const STAGE_STYLES = `
   display:flex;
   align-items:center;
   justify-content:center;
-  min-height:calc(100vh - 90px);
-  min-height:calc(100svh - 90px);
-  padding:6px 0 10px;
-  margin-inline:-20px;
+  margin:-56px -20px 0;
+  min-height:calc(100vh - 64px);
+  min-height:calc(100svh - 64px);
 }
 .wg3d-card-link{
   transition:transform .18s cubic-bezier(.16,1,.3,1),filter .18s ease;
@@ -43,7 +42,7 @@ html{scroll-behavior:smooth}
   .wg3d-card-link:active,.wg3d-chip:active{transform:none}
 }
 .wg3d-hero-card{
-  width:calc(100% - 24px);
+  width:calc(100% - 12px);
   max-width:430px;
   margin:0 auto;
   border-radius:50%;
@@ -52,7 +51,7 @@ html{scroll-behavior:smooth}
   overflow:hidden;
 }
 @media(min-width:640px){
-  .wg3d-hero-screen{min-height:calc(100vh - 150px);min-height:calc(100svh - 150px)}
+  .wg3d-hero-screen{margin:-80px -32px 0;min-height:calc(100vh - 88px);min-height:calc(100svh - 88px)}
 }
 .wg3d-stage{
   position:relative;
