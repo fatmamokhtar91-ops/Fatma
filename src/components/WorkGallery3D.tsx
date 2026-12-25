@@ -571,11 +571,13 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ lang, onRequestSim
                 </p>
                 <h2
                   className="mt-1 text-[#121211]"
-                  style={{ fontSize: 'clamp(2.4rem, 9vw, 5.2rem)', fontWeight: 900, letterSpacing: '-0.05em', lineHeight: 1 }}
+                  style={{ fontSize: 'clamp(2.3rem, 8.4vw, 4.8rem)', fontWeight: 900, letterSpacing: '-0.05em', lineHeight: 1 }}
                 >
-                  {isRtl ? 'فاطمة عمر' : 'Fatma Omar'}
+                  {UI_COPY.portfolio.title[lang]}
                 </h2>
-                <p className="mt-1 text-sm font-bold text-[#7A5B14]">AI CREATOR · AIGC</p>
+                <p className="mt-1.5 text-[12px] font-bold text-[#7A5B14]">
+                  {isRtl ? 'فاطمة عمر · AI Creator' : 'Fatma Omar · AI Creator'}
+                </p>
               </div>
             </div>
           </div>
@@ -589,15 +591,13 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ lang, onRequestSim
               </p>
               <h2
                 className="mt-2 text-[#121211]"
-                style={{ fontSize: 'clamp(1.6rem, 5.4vw, 3.6rem)', fontWeight: 900, letterSpacing: '-0.045em', lineHeight: 1.05 }}
+                style={{ fontSize: 'clamp(1.7rem, 5.8vw, 3.8rem)', fontWeight: 900, letterSpacing: '-0.045em', lineHeight: 1.05 }}
               >
-                {isRtl ? 'فاطمة عمر' : 'Fatma Omar'}
+                {UI_COPY.portfolio.title[lang]}
               </h2>
               <span className="wg3d-rule" aria-hidden="true" />
-              <p className="mt-3 text-[12px] font-semibold leading-[1.9] text-[#52504B] sm:text-[14px]">
-                {isRtl
-                  ? 'إعلانات فيديو بالذكاء الاصطناعي · منيو QR · صفحات هبوط'
-                  : 'AI video ads · QR menus · landing pages'}
+              <p className="mt-3 text-[12px] font-bold leading-[1.9] text-[#7A5B14] sm:text-[13.5px]">
+                {isRtl ? 'فاطمة عمر · AI Creator' : 'Fatma Omar · AI Creator'}
               </p>
             </div>
             <div className="col-span-5 lg:col-span-4 lg:col-start-9">
@@ -616,9 +616,9 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ lang, onRequestSim
             </p>
             <h2
               className="mt-1 text-[#121211]"
-              style={{ fontSize: 'clamp(2.6rem, 11vw, 6rem)', fontWeight: 900, letterSpacing: '-0.055em', lineHeight: 0.95 }}
+              style={{ fontSize: 'clamp(2.4rem, 10vw, 5.4rem)', fontWeight: 900, letterSpacing: '-0.055em', lineHeight: 0.95 }}
             >
-              {isRtl ? 'فاطمة عمر' : 'Fatma Omar'}
+              {UI_COPY.portfolio.title[lang]}
             </h2>
             <div className="mt-3 flex items-end gap-4">
               <div className="w-[38%] max-w-[190px] [perspective:900px]">
@@ -626,10 +626,8 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ lang, onRequestSim
                   <ParticlePortrait />
                 </div>
               </div>
-              <p className="flex-1 pb-2 text-[12px] font-semibold leading-[1.9] text-[#52504B] sm:text-[14px]">
-                {isRtl
-                  ? 'إعلانات فيديو بالذكاء الاصطناعي · منيو QR · صفحات هبوط'
-                  : 'AI video ads · QR menus · landing pages'}
+              <p className="flex-1 pb-2 text-[12px] font-bold leading-[1.9] text-[#7A5B14] sm:text-[13.5px]">
+                {isRtl ? 'فاطمة عمر · AI Creator' : 'Fatma Omar · AI Creator'}
               </p>
             </div>
           </div>
