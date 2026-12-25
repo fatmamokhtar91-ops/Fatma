@@ -40,6 +40,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, prefill })
   const [brand, setBrand] = useState('');
   const [selectedService, setSelectedService] = useState(SERVICES[0].title[lang]);
   const [budget, setBudget] = useState(isRtl ? '300 – 900 ج.م' : '300 – 900 EGP');
+  const [deadline, setDeadline] = useState('');
   const [details, setDetails] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
@@ -127,6 +128,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, prefill })
       brand.trim() ? `${copy.form.brand[lang]}: ${brand.trim()}` : null,
       `${copy.form.service[lang]}: ${selectedService}`,
       `${copy.form.budget[lang]}: ${budget}`,
+      deadline.trim() ? `${isRtl ? 'الموعد النهائي' : 'Deadline'}: ${deadline.trim()}` : null,
       `${copy.form.details[lang]}: ${details}`,
     ]
       .filter(Boolean)
@@ -456,6 +458,23 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, prefill })
                       value={brand}
                       onChange={(e) => setBrand(e.target.value)}
                       placeholder={copy.form.brandPlaceholder[lang]}
+                      className="w-full px-4 py-3 text-sm bg-white border border-[#D6CFC2] rounded-md text-[#121211] placeholder:text-[#8C877B] focus:outline-none focus:border-[#121211] transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="brief-deadline"
+                      className="block text-xs font-semibold text-[#121211] mb-2"
+                    >
+                      {isRtl ? 'الموعد النهائي' : 'Deadline'}
+                    </label>
+                    <input
+                      id="brief-deadline"
+                      type="text"
+                      value={deadline}
+                      onChange={(e) => setDeadline(e.target.value)}
+                      placeholder={isRtl ? 'مثال: خلال أسبوع' : 'e.g. within a week'}
                       className="w-full px-4 py-3 text-sm bg-white border border-[#D6CFC2] rounded-md text-[#121211] placeholder:text-[#8C877B] focus:outline-none focus:border-[#121211] transition-colors"
                     />
                   </div>

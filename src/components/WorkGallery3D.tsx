@@ -129,11 +129,11 @@ const STAGE_STYLES = `
 }
 @keyframes wg3d-rule-sweep{0%{background-position:0% 50%}100%{background-position:220% 50%}}
 .wg3d-particle{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.95}
-.wg3d-portrait{position:relative;aspect-ratio:4/5;width:100%;overflow:hidden;border-radius:22px;touch-action:pan-y;background:#F7F3EA}
+.wg3d-portrait{position:relative;aspect-ratio:1/1;width:100%;overflow:hidden;border-radius:22px;touch-action:pan-y;background:#F7F3EA}
 .wg3d-portrait-img{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
-  -webkit-mask-image:linear-gradient(102deg,#000 46%,rgba(0,0,0,.35) 74%,transparent 96%);
-  mask-image:linear-gradient(102deg,#000 46%,rgba(0,0,0,.35) 74%,transparent 96%);
+  -webkit-mask-image:linear-gradient(100deg,#000 62%,rgba(0,0,0,.4) 84%,transparent 99%);
+  mask-image:linear-gradient(100deg,#000 62%,rgba(0,0,0,.4) 84%,transparent 99%);
 }
 .wg3d-portrait-glow{
   position:absolute;left:50%;top:52%;width:86%;aspect-ratio:1;transform:translate(-50%,-50%);
@@ -213,7 +213,7 @@ const ParticlePortrait: React.FC = () => {
         for (let x = 0; x < cols; x += 1) {
           const fx = x / cols;
           const fy = y / rows;
-          const edge = Math.max((fx - 0.5) / 0.5, (fy - 0.5) / 0.5);
+          const edge = Math.max((fx - 0.58) / 0.42, (fy - 0.82) / 0.18);
           if (edge <= 0.02) continue;
           if (Math.random() > 0.18 + edge * 0.75) continue;
           const i4 = (y * cols + x) * 4;
