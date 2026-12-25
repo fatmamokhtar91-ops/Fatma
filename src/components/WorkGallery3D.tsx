@@ -413,6 +413,7 @@ const SECTION_AD_TYPE: Record<WorkSectionId, Record<Language, string>> = {
   'food-ads': { ar: 'إعلان أكل', en: 'Food Ad' },
   'real-estate': { ar: 'إعلان عقارات', en: 'Real Estate Ad' },
   'clinic-ads': { ar: 'إعلان طبي', en: 'Clinic Ad' },
+  tourism: { ar: 'إعلان سفريات', en: 'Travel Ad' },
   animation3d: { ar: 'أنيميشن 3D', en: '3D Animation' },
   cinematic: { ar: 'سينمائي', en: 'Cinematic' },
   education: { ar: 'تعليمي', en: 'Educational' },
