@@ -732,7 +732,7 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
       en: 'Full UGC video: script, scene setup, and an edit with on-screen captions — laptop, doctor, device and app.',
     },
     title: { ar: 'فيديو UGC طبي — من الأعراض للتطبيق', en: 'UGC Video — From Symptoms to the App' },
-    client: { ar: 'نموذج إعلاني بالذكاء الاصطناعي', en: 'AI Commercial Sample' },
+    client: { ar: 'ColiSense', en: 'ColiSense' },
     year: '2026',
     format: '9:16 Vertical',
     duration: '1:03',
