@@ -101,6 +101,17 @@ const STAGE_STYLES = `
   backdrop-filter:blur(6px);transition:transform .25s ease,background .25s ease,color .25s ease;
 }
 .wg3d-tilt:hover .wg3d-play{transform:scale(1.08);background:#DFB962;color:#121211}
+@supports (animation-timeline: view()){
+  .wg3d-persp{
+    animation:wg3d-enter linear both;
+    animation-timeline:view();
+    animation-range:entry 8% cover 38%;
+  }
+}
+@keyframes wg3d-enter{
+  from{transform:perspective(900px) rotateX(10deg) translateY(20px) scale(.955);opacity:.55}
+  to{transform:perspective(900px) rotateX(0deg) translateY(0) scale(1);opacity:1}
+}
 .wg3d-card-link{display:block;width:100%;text-align:start;cursor:pointer;background:transparent;border:0;padding:0;color:inherit;font:inherit}
 .wg3d-sheen{
   position:absolute;inset:-40% -70%;z-index:2;pointer-events:none;opacity:0;
@@ -128,6 +139,7 @@ const STAGE_STYLES = `
   .wg3d-tilt{transition:none;transform:none}
   .wg3d-float{animation:none}
   .wg3d-rule{animation:none}
+  .wg3d-persp{animation:none}
   .wg3d-tilt:hover .wg3d-sheen{animation:none;opacity:0}
 }
 `;
