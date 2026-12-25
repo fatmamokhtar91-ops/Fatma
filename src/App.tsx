@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { ContactSection, PrefillBrief } from './components/ContactSection';
 import { FAQSection } from './components/FAQSection';
 import { Footer } from './components/Footer';
-import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
 import { PackagesSection } from './components/PackagesSection';
 import { WorkGallery3D } from './components/WorkGallery3D';
@@ -68,18 +67,12 @@ export default function App() {
       <Navbar lang={lang} onStartProject={scrollToContact} />
 
       <main className="flex-1">
-        <HeroSection
-          lang={lang}
-          onToggleLang={handleToggleLang}
-          onStartProject={scrollToContact}
-        />
-
-        <TrustedBySection lang={lang} />
-
         <WorkGallery3D
           lang={lang}
           onRequestSimilar={handleRequestSimilar}
         />
+
+        <TrustedBySection lang={lang} />
 
         <ServicesSection
           lang={lang}
