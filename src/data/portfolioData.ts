@@ -378,6 +378,7 @@ export const WORK_SECTION_MAP: Record<string, WorkSectionId> = {
   'love-fell-ep10': 'cinematic',
   'tabea-court-film': 'education',
   'reel-hair-tie': 'reels',
+  'reel-travel-sample': 'reels',
 };
 
 export interface StudioProject {
