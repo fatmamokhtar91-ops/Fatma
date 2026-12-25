@@ -20,6 +20,22 @@ interface WorkGallery3DProps {
 }
 
 const STAGE_STYLES = `
+.wg3d-hero-screen{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:calc(100vh - 90px);
+  min-height:calc(100svh - 90px);
+  padding:4px 0 10px;
+}
+.wg3d-hero-card{
+  width:100%;
+  max-width:760px;
+  margin:0 auto;
+}
+@media(min-width:640px){
+  .wg3d-hero-screen{min-height:calc(100vh - 150px);min-height:calc(100svh - 150px)}
+}
 .wg3d-stage{
   position:relative;
   border-top:1px solid #E6E1D6;
@@ -561,39 +577,45 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ lang, onRequestSim
       <div className="wg3d-grid" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8">
-        {/* Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-[#7A5B14]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#C5A048]" />
-            {UI_COPY.portfolio.kicker[lang]}
-          </p>
-          <span className="font-mono text-[11px] tracking-[0.18em] text-[#8A8578]" dir="ltr">
-            SELECTED WORK · 2026
-          </span>
-        </div>
-
-        <div className="relative mt-4 overflow-hidden rounded-3xl border border-[#E6E1D6] bg-[#FAF8F4]">
-          <div className="relative aspect-[4/5] w-full sm:aspect-[16/11]">
-            <ParticlePortrait />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#FAF8F4] via-[#FAF8F4]/85 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
-              <p className="text-[11px] font-bold tracking-[0.18em] text-[#A9822F]">
-                {UI_COPY.portfolio.kicker[lang]}
-              </p>
-              <h2
-                className="mt-1 text-[#121211]"
-                style={{ fontSize: 'clamp(2.3rem, 8.4vw, 4.8rem)', fontWeight: 900, letterSpacing: '-0.05em', lineHeight: 1 }}
-              >
-                {UI_COPY.portfolio.title[lang]}
-              </h2>
-              <p className="mt-1.5 text-[12px] font-bold text-[#7A5B14]">
-                {isRtl ? 'فاطمة عمر · AI Creator' : 'Fatma Omar · AI Creator'}
-              </p>
+        {/* Hero: the portrait fills the first screen on its own */}
+        <div className="wg3d-hero-screen">
+          <div className="wg3d-hero-card relative overflow-hidden rounded-3xl border border-[#E6E1D6] bg-[#FAF8F4]">
+            <div className="relative aspect-[4/5] w-full sm:aspect-[16/11]">
+              <ParticlePortrait />
             </div>
           </div>
         </div>
 
+        {/* Title block: starts below the fold, reveals on scroll */}
+        <Reveal>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-[#7A5B14]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#C5A048]" />
+              {UI_COPY.portfolio.kicker[lang]}
+            </p>
+            <span className="font-mono text-[11px] tracking-[0.18em] text-[#8A8578]" dir="ltr">
+              SELECTED WORK · 2026
+            </span>
+          </div>
+
+          <div className="mt-5">
+            <p className="text-[11px] font-bold tracking-[0.18em] text-[#A9822F]">
+              {UI_COPY.portfolio.kicker[lang]}
+            </p>
+            <h2
+              className="mt-1 text-[#121211]"
+              style={{ fontSize: 'clamp(2.3rem, 8.4vw, 4.8rem)', fontWeight: 900, letterSpacing: '-0.05em', lineHeight: 1 }}
+            >
+              {UI_COPY.portfolio.title[lang]}
+            </h2>
+            <p className="mt-2 text-[12px] font-bold text-[#7A5B14]">
+              {isRtl ? 'فاطمة عمر · AI Creator' : 'Fatma Omar · AI Creator'}
+            </p>
+          </div>
+        </Reveal>
+
         {/* Stats */}
+        <Reveal delay={0.06}>
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-[#E6E1D6] py-3.5 text-xs text-[#52504B]">
           <span className="inline-flex items-baseline gap-1.5">
             <b className="font-mono text-lg font-semibold text-[#121211]" dir="ltr">
@@ -614,6 +636,8 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ lang, onRequestSim
             {isRtl ? 'فيديو رأسي للموبايل' : 'vertical video for mobile'}
           </span>
         </div>
+
+        </Reveal>
 
         {/* Section rail */}
         <nav className="wg3d-rail mt-4" aria-label={UI_COPY.portfolio.sectionsLabel[lang]}>
