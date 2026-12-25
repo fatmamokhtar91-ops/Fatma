@@ -1324,7 +1324,7 @@ export const UI_COPY = {
   },
   portfolio: {
     kicker: { ar: 'أعمالي', en: 'My Work' },
-    title: { ar: 'شغلي مرتب بأقسام — كل قسم نوع شغل', en: 'My work, organised by type of work.' },
+    title: { ar: 'نماذج أعمالنا', en: 'Samples of our work' },
     subtitle: {
       ar: 'إعلانات منتجات وأكل، إعلانات طبية، أنيميشن 3D، سينمائي، ريلز، ومنيو QR وصفحات هبوط. اضغطي أي نموذج تشوفيه، أو اطلبي شغلاً مشابهاً.',
       en: 'Product and food ads, clinic ads, 3D animation, cinematic, reels, and QR menus with landing pages. Open any piece, or request similar work.',
