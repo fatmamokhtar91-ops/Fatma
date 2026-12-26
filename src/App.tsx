@@ -13,8 +13,12 @@ import AssistantBot from './components/AssistantBot';
 import Mascot from './components/Mascot';
 import { Language, SERVICES } from './data/portfolioData';
 
-export default function App() {
-  const [lang, setLang] = useState<Language>('ar');
+interface AppProps {
+  initialLang?: Language;
+}
+
+export default function App({ initialLang = 'ar' }: AppProps) {
+  const [lang, setLang] = useState<Language>(initialLang);
   const [prefill, setPrefill] = useState<PrefillBrief | null>(null);
 
   useEffect(() => {
@@ -29,8 +33,11 @@ export default function App() {
     }
   };
 
+  // Arabic lives at / and English at /en, so the switch is a real navigation.
   const handleToggleLang = () => {
-    setLang((prev) => (prev === 'ar' ? 'en' : 'ar'));
+    const next: Language = lang === 'ar' ? 'en' : 'ar';
+    const hash = window.location.hash;
+    window.location.href = next === 'en' ? `/en${hash}` : `/${hash}`;
   };
 
   const handleRequestSimilar = (serviceKey: string, referenceTitle: string) => {
@@ -65,7 +72,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#FAF8F4] text-[#121211] flex flex-col">
-      <Navbar lang={lang} onStartProject={scrollToContact} />
+      <Navbar lang={lang} onStartProject={scrollToContact} onToggleLang={handleToggleLang} />
 
       <main className="flex-1">
         <WorkGallery3D
@@ -96,7 +103,7 @@ export default function App() {
 
       <WhatsAppFab lang={lang} />
       <AssistantBot lang={lang} />
-      <Mascot />
+      {lang === 'ar' && <Mascot />}
     </div>
   );
 }
