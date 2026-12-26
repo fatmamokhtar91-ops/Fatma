@@ -697,8 +697,8 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ lang, onRequestSim
                     </div>
                     <span className="shrink-0 rounded-full border border-[#E6E1D6] bg-white px-2.5 py-1 font-mono text-[10.5px] text-[#52504B]">
                       {isProjects
-                        ? `${STUDIO_PROJECTS.length} ${isRtl ? 'مشاريع' : 'projects'}`
-                        : `${works.length} ${UI_COPY.portfolio.worksCount[lang]}`}
+                        ? `${STUDIO_PROJECTS.length} ${isRtl ? 'مشاريع' : STUDIO_PROJECTS.length === 1 ? 'project' : 'projects'}`
+                        : `${works.length} ${works.length === 1 ? 'work' : 'works'}`}
                     </span>
                   </div>
                 </Reveal>
