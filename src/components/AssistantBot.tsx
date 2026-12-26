@@ -117,18 +117,20 @@ const AssistantBot: React.FC<AssistantBotProps> = ({ lang }) => {
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        aria-label="مساعدة Fatma Omar"
+        aria-label={isRtl ? 'مساعدة Fatma Omar' : 'Ask about the work'}
         className="fixed bottom-5 start-4 z-40 inline-flex items-center gap-2 rounded-full border border-[#C5A048] bg-[#121211] px-4 py-3 text-xs font-bold text-[#F3E3B6] shadow-[0_14px_30px_-12px_rgba(18,18,17,.6)] transition-colors hover:bg-[#1F1E1B] sm:text-sm"
       >
         {open ? <X className="h-4 w-4" /> : <MessageCircle className="h-4 w-4" />}
-        مساعدة Fatma Omar
+        {isRtl ? 'مساعدة Fatma Omar' : 'Ask about the work'}
       </button>
 
       {open ? (
         <div className="fixed bottom-20 start-4 z-40 flex h-[420px] w-[calc(100vw-2rem)] max-w-[360px] flex-col overflow-hidden rounded-2xl border border-[#E6E1D6] bg-white shadow-[0_26px_60px_-24px_rgba(18,18,17,.5)]">
           <div className="flex items-center justify-between border-b border-[#E6E1D6] bg-[#FAF8F4] px-4 py-3">
             <div>
-              <p className="text-[13px] font-bold text-[#121211]">مساعدة Fatma Omar</p>
+              <p className="text-[13px] font-bold text-[#121211]">
+                {isRtl ? 'مساعدة Fatma Omar' : 'Fatma Omar assistant'}
+              </p>
               <p className="text-[10.5px] text-[#7A5B14]">
                 {isRtl ? 'أسئلة سريعة عن الشغل' : 'Quick answers about the work'}
               </p>

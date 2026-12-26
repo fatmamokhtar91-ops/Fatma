@@ -39,7 +39,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, prefill })
   const [contact, setContact] = useState('');
   const [brand, setBrand] = useState('');
   const [selectedService, setSelectedService] = useState(SERVICES[0].title[lang]);
-  const [budget, setBudget] = useState(isRtl ? '300 – 900 ج.م' : '300 – 900 EGP');
+  const [budget, setBudget] = useState(isRtl ? '300 – 900 ج.م' : 'Request a quote');
   const [deadline, setDeadline] = useState('');
   const [details, setDetails] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
@@ -57,7 +57,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, prefill })
   }, [prefill]);
 
   const serviceOptions = [
-    ...PACKAGES.map((p) => `${p.name[lang]} — ${p.price[lang]}`),
+    ...PACKAGES.map((p) => (isRtl ? `${p.name[lang]} — ${p.price[lang]}` : `${p.name.en} package`)),
     ...SERVICES.map((s) => s.title[lang]),
   ];
 
@@ -67,7 +67,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, prefill })
 
   const budgetOptions = isRtl
     ? ['300 ج.م (الأساسية)', '600 ج.م (الإبداعية)', '900 ج.م (المميزة)', '300 – 900 ج.م', '+1,000 ج.م']
-    : ['300 EGP (Basic)', '600 EGP (Creative)', '900 EGP (Premium)', '300 – 900 EGP', '1,000+ EGP'];
+    : ['Request a quote'];
 
   const validate = (): FormErrors => {
     const nextErrors: FormErrors = {};
@@ -190,7 +190,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, prefill })
                 </button>
               </div>
 
-              {/* 2. Cash / InstaPay (for payment): 01110082595 */}
+              {/* 2. Cash / InstaPay (for payment): 01110082595 — Egypt-only, Arabic site only */}
+              {isRtl && (
               <div className="flex items-center justify-between gap-4 py-3 border-b border-[#EAE5DA]">
                 <div className="flex items-center gap-3 min-w-0">
                   <CreditCard className="w-4 h-4 text-[#121211] shrink-0" aria-hidden="true" />
@@ -222,6 +223,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, prefill })
                   )}
                 </button>
               </div>
+
+              )}
 
               {/* 3. Email: fatma.mokhtar91@gmail.com */}
               <div className="flex items-center justify-between gap-4 py-3 border-b border-[#EAE5DA]">
@@ -486,18 +489,37 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, prefill })
                     >
                       {copy.form.budget[lang]}
                     </label>
-                    <select
-                      id="brief-budget"
-                      value={budget}
-                      onChange={(e) => setBudget(e.target.value)}
-                      className="w-full px-4 py-3 text-sm bg-white border border-[#D6CFC2] rounded-md text-[#121211] focus:outline-none focus:border-[#121211] transition-colors tabular-nums"
-                    >
-                      {budgetOptions.map((opt) => (
-                        <option key={opt} value={opt}>
-                          {opt}
-                        </option>
-                      ))}
-                    </select>
+                    {isRtl ? (
+                      <select
+                        id="brief-budget"
+                        value={budget}
+                        onChange={(e) => setBudget(e.target.value)}
+                        className="w-full px-4 py-3 text-sm bg-white border border-[#D6CFC2] rounded-md text-[#121211] focus:outline-none focus:border-[#121211] transition-colors tabular-nums"
+                      >
+                        {budgetOptions.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
+                    ) : (
+                      <div
+                        id="brief-budget"
+                        className="w-full px-4 py-3 text-sm leading-relaxed bg-[#FAF8F4] border border-[#D6CFC2] rounded-md text-[#52504B]"
+                      >
+                        Request a quote. I confirm scope and pricing once I have read your brief,
+                        or send it directly on{' '}
+                        <a
+                          href={STUDIO_INFO.whatsappUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-medium text-[#121211] underline decoration-[#C5A048] underline-offset-4"
+                        >
+                          WhatsApp
+                        </a>
+                        .
+                      </div>
+                    )}
                   </div>
                 </div>
 

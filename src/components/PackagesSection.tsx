@@ -39,6 +39,10 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({
       : `Hello Fatma | AIGC Creator, I would like ${quantity} video(s) with the ${selectedCalcPack.name.en} package (${selectedCalcPack.turnaround.en}). Estimated total: ${fmt(totalEgp)} EGP.`
   )}`;
 
+  const quoteHref = `${STUDIO_INFO.whatsappUrl}?text=${encodeURIComponent(
+    'Hello Fatma, I would like a quote for a video project.'
+  )}`;
+
   return (
     <section id="packages" className="py-16 lg:py-24 border-t border-[#E6E1D6] bg-[#FAF8F4]">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
@@ -91,19 +95,37 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({
                   </p>
 
                   <div
-                    className={`mt-7 pt-6 border-t flex items-baseline gap-2.5 ${
+                    className={`mt-7 pt-6 border-t ${
                       isHighlighted ? 'border-white/15' : 'border-[#E6E1D6]'
                     }`}
                   >
-                    <span
-                      className="text-3xl sm:text-4xl font-semibold tabular-nums tracking-tight"
-                      style={{ fontFamily: 'var(--font-mono)' }}
-                    >
-                      {pkg.price[lang]}
-                    </span>
-                    <span className={`text-xs ${isHighlighted ? 'text-white/65' : 'text-[#6E695E]'}`}>
-                      / {pkg.period[lang]}
-                    </span>
+                    {isRtl ? (
+                      <div className="flex items-baseline gap-2.5">
+                        <span
+                          className="text-3xl sm:text-4xl font-semibold tabular-nums tracking-tight"
+                          style={{ fontFamily: 'var(--font-mono)' }}
+                        >
+                          {pkg.price[lang]}
+                        </span>
+                        <span
+                          className={`text-xs ${isHighlighted ? 'text-white/65' : 'text-[#6E695E]'}`}
+                        >
+                          / {pkg.period[lang]}
+                        </span>
+                      </div>
+                    ) : (
+                      <a
+                        href={quoteHref}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={`inline-flex items-center gap-2 text-xl sm:text-2xl font-semibold tracking-tight underline-offset-4 hover:underline decoration-[#C5A048] decoration-2 ${
+                          isHighlighted ? 'text-[#DFB962]' : 'text-[#121211]'
+                        }`}
+                      >
+                        {UI_COPY.packages.quoteLabel.en}
+                        <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
 
                   <ul className="mt-7 space-y-3.5">
@@ -129,7 +151,14 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({
 
                 <button
                   type="button"
-                  onClick={() => onSelectPackage(pkg.name[lang], `${pkg.price[lang]} (${pkg.turnaround[lang]})`)}
+                  onClick={() =>
+                    onSelectPackage(
+                      pkg.name[lang],
+                      isRtl
+                        ? `${pkg.price[lang]} (${pkg.turnaround[lang]})`
+                        : `${UI_COPY.packages.quoteLabel.en} (${pkg.turnaround[lang]})`
+                    )
+                  }
                   className={`mt-8 w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 text-sm font-semibold rounded-md transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
                     isHighlighted
                       ? 'bg-[#DFB962] hover:bg-[#C9A24B] text-[#121211]'
@@ -145,6 +174,8 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({
           })}
         </div>
 
+        {isRtl ? (
+        <>
         {/* Interactive EGP Order & 50% Deposit Calculator */}
         <Reveal delay={0.1}>
           <div className="mt-10 bg-white border border-[#E6E1D6] rounded-xl p-6 sm:p-8">
@@ -280,6 +311,43 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({
           </div>
           </div>
         </Reveal>
+        </>
+        ) : (
+        <Reveal delay={0.1}>
+          <div className="mt-10 bg-white border border-[#E6E1D6] rounded-xl p-6 sm:p-8">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="max-w-[58ch]">
+                <h3 className="text-lg sm:text-xl font-bold text-[#121211]">
+                  {UI_COPY.packages.quoteLabel.en}
+                </h3>
+                <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#52504B]">
+                  Send the concept, the number of videos and your launch date, and you will receive
+                  a fixed quote. Production starts with a 50% deposit; the balance is due before
+                  final delivery.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 self-start lg:self-center">
+                <a
+                  href={quoteHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 text-xs sm:text-sm font-semibold text-white bg-[#121211] hover:bg-[#DFB962] hover:text-[#121211] rounded-md transition-colors whitespace-nowrap shrink-0"
+                >
+                  <span>Request a quote on WhatsApp</span>
+                  <ExternalIcon className="w-4 h-4" aria-hidden="true" />
+                </a>
+                <a
+                  href="#contact"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 text-xs sm:text-sm font-semibold text-[#121211] bg-white border border-[#121211] hover:bg-[#121211] hover:text-white rounded-md transition-colors whitespace-nowrap shrink-0"
+                >
+                  <span>Use the brief form</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+        )}
       </div>
     </section>
   );

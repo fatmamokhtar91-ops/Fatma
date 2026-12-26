@@ -5,9 +5,10 @@ import { Language, UI_COPY } from '../data/portfolioData';
 interface NavbarProps {
   lang: Language;
   onStartProject: () => void;
+  onToggleLang: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ lang, onStartProject }) => {
+export const Navbar: React.FC<NavbarProps> = ({ lang, onStartProject, onToggleLang }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navItems = [
@@ -69,7 +70,16 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onStartProject }) => {
         </nav>
 
         {/* Zone 3: Single Primary Action + Mobile Menu Trigger */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={onToggleLang}
+            aria-label={lang === 'ar' ? 'Switch to English' : 'Switch to Arabic'}
+            className="inline-flex items-center justify-center h-9 px-2.5 sm:px-3 text-[11px] font-semibold tracking-[0.08em] text-[#121211] border border-[#E6E1D6] rounded-md hover:bg-[#EFECE4] transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
+          >
+            {lang === 'ar' ? 'EN' : 'عربي'}
+          </button>
+
           <button
             type="button"
             onClick={onStartProject}

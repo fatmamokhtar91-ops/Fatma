@@ -90,14 +90,16 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ lang }
                       {STUDIO_INFO.whatsappDisplay}
                     </a>
                   </div>
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-[#6E695E]">
-                      {isRtl ? 'كاش وإنستا باي' : 'Cash / InstaPay'}
-                    </span>
-                    <span className="font-medium text-[#121211] tabular-nums" dir="ltr">
-                      {STUDIO_INFO.cashInstapayDisplay}
-                    </span>
-                  </div>
+                  {isRtl && (
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-[#6E695E]">
+                        {isRtl ? 'كاش وإنستا باي' : 'Cash / InstaPay'}
+                      </span>
+                      <span className="font-medium text-[#121211] tabular-nums" dir="ltr">
+                        {STUDIO_INFO.cashInstapayDisplay}
+                      </span>
+                    </div>
+                  )}
                   <div className="pt-2 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#EAE5DA]">
                     <a
                       href={STUDIO_INFO.behanceUrl}

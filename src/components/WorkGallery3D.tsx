@@ -625,7 +625,7 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ lang, onRequestSim
               {UI_COPY.portfolio.title[lang]}
             </h1>
             <p className="mt-2 text-[12px] font-bold text-[#7A5B14]">
-              {isRtl ? 'فاطمة عمر · AI Creator' : 'Fatma Omar · AI Creator'}
+              {isRtl ? 'فاطمة عمر · AI Creator' : 'Fatma Omar · AI Video Creator'}
             </p>
           </div>
         </Reveal>
@@ -689,7 +689,7 @@ export const WorkGallery3D: React.FC<WorkGallery3DProps> = ({ lang, onRequestSim
                         {isProjects
                           ? isRtl
                             ? 'نماذج تجريبية'
-                            : 'Demo samples'
+                            : 'Samples'
                           : isRtl
                             ? 'نماذج من شغلنا'
                             : 'Samples of our work'}
