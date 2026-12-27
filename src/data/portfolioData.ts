@@ -6,6 +6,7 @@ import workVideo3Jam from '../assets/images/work_video_3_jam.jpg';
 import workVideo4Bakery from '../assets/images/work_video_4_bakery.jpg';
 import workVideo5Perfume from '../assets/images/work_video_5_perfume.jpg';
 import workVideo7Dental from '../assets/images/work_video_7_dental.jpg';
+import workVideo8Sweets from '../assets/images/work_video_8_sweets.jpg';
 
 export type Language = 'ar' | 'en';
 
@@ -371,6 +372,7 @@ export const WORK_SECTION_MAP: Record<string, WorkSectionId> = {
   'wadi-coffee-ad': 'product-ads',
   'luxury-perfume-ad': 'product-ads',
   'bakery-pastries-ad': 'food-ads',
+  'sweets-shop-ad': 'food-ads',
   'real-estate-ad': 'real-estate',
   'dental-clinic-ad': 'clinic-ads',
   'ugc-medical-video': 'clinic-ads',
@@ -514,6 +516,45 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     execution: {
       ar: 'تسلسل مشاهد متدرج يبدأ من التحضير والعجن وصولاً إلى التقديم النهائي مع مؤثرات صوتية وبصرية متناسقة.',
       en: 'Structured a multi-scene arc from dough preparation to final plating with cohesive sound and color grading.',
+    },
+    serviceKey: 'ai-commercials',
+  },
+  {
+    id: 'sweets-shop-ad',
+    editingType: 'ads',
+    category: 'bakery',
+    categoryLabel: { ar: 'مخابز وحلويات', en: 'Bakery & Desserts' },
+    contentTypes: ['tiktok-ads', 'ugc-content'],
+    contentTypeLabel: { ar: 'إعلانات تيك توك · محتوى UGC', en: 'TikTok Ads · UGC Content' },
+    badge: { ar: 'ريل إعلاني', en: 'Ad Reel' },
+    note: {
+      ar: 'من العسل اللي بيتقطر على البقلاوة لحد المعروضات: لقطات مقربة بإيقاع سريع يفتح الشهية.',
+      en: 'From honey drizzling over baklava to the shop display: macro shots cut at an appetite-first pace.',
+    },
+    title: { ar: 'إعلان حلويات', en: 'Dessert Shop Ad' },
+    client: { ar: 'عمل إعلاني', en: 'Commercial Work' },
+    year: '2026',
+    format: '9:16 Vertical',
+    duration: '0:23',
+    platform: 'Reels · TikTok · Stories',
+    video: '/videos/sweets-ad.mp4',
+    videoFileName: 'sweets-ad.mp4',
+    poster: workVideo8Sweets,
+    imageAlt: {
+      ar: 'لقطة من إعلان حلويات: بقلاوة بالفستق وعسل بيتقطر في محل حلويات',
+      en: 'Frame from a dessert shop ad: pistachio baklava with honey drizzling',
+    },
+    summary: {
+      ar: 'إعلان حلويات شرقية يبرز الفستق والعسل وقرمشة العجين في لقطات مقربة جاهزة للريلز والتيك توك.',
+      en: 'An oriental sweets commercial highlighting pistachio, honey and pastry crunch in macro shots built for Reels and TikTok.',
+    },
+    challenge: {
+      ar: 'إظهار لمعة العسل وتفاصيل الفستق والقرمشة في لقطات قريبة تشد المشاهد من أول ثانية.',
+      en: 'Bring out the honey shine, pistachio detail and crunch in close shots that hook viewers from the first second.',
+    },
+    execution: {
+      ar: 'مونتاج سريع بين لقطات مقربة للحلويات والعسل، بافتتاحية على المنتج قبل ما المشهد يتوسع على المعروضات.',
+      en: 'Fast cutting between macro sweets and honey shots, opening on the product before the scene opens up to the display.',
     },
     serviceKey: 'ai-commercials',
   },
